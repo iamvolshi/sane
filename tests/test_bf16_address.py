@@ -34,7 +34,7 @@ class TestStateAddress(unittest.TestCase):
         with self.assertRaises(ValueError):
             AddressTable.from_codes((0x3F80, 0x3F80))
         with self.assertRaises(ValueError):
-            AddressTable.from_codes(range(65536) + range(65536))
+            AddressTable.from_codes(list(range(65536)) + [0])
 
     def test_bitpatterns(self):
         # Address all 16-bit BF16 codes as bits, including signed zero and NaNs.
