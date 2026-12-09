@@ -1,5 +1,5 @@
 {
-  "gate": 2,
+  "gate": "spec Gate 2 (native tensor proof); README layer-path gate remains open",
   "spec": "docs/native-integration-math.md",
   "tensor": "model.language_model.layers.0.mlp.gate_proj.weight",
   "shape": [
@@ -12,10 +12,13 @@
     "model-frozen-shared-kv.safetensors": "d2bc44c8d46c59de46f8a6c8ecd1db734a7292e812e14cd066b478352b52148e"
   },
   "distinct_bf16_global": 16633,
+  "table_sha256": "2ca69123f46139c9577f1f103fa59ebfc4bd888f0a302cabda62b603ce7aa7b0",
   "native_tensor_proof": {
+    "path": "numpy tensor proof: ticks derived from codes by table rank, resolution w=T[k-1]; no KTNeuron/KRecord/authority/scar in this path",
     "tile_rows": 64,
     "tiles": 96,
     "resolved_bf16_bit_mismatches": 0,
+    "bit_comparisons": 9437184,
     "bf16_bits_exact": true,
     "vectors": 8,
     "seed": 29,
@@ -23,24 +26,75 @@
     "accumulation": "float64 sequential over input dim, identical order tiled and dense",
     "output_max_abs_diff": 0.0,
     "output_exact_equality": true,
-    "blas_float32_variant_max_abs_diff": 0.0,
+    "blas_float32_tiling_invariance_check_max_abs_diff": 0.0,
+    "chunked_float32_partials_max_abs_diff_vs_f64_ref": 6.229301403593013e-07,
+    "bf16_rounded_accumulation_max_abs_diff_vs_f64_ref": 0.3125009240377743,
+    "bf16_accumulation_choice": "running sum rounded to BF16 (round-to-nearest-even) after every step",
     "dense_bf16_bytes": 18874368,
     "tile_bf16_workspace_bytes_measured": 196608,
     "tile_f32_workspace_bytes_measured": 393216,
-    "note": "Tile workspace reduction is temporary workspace only; algebraic equivalence is not floating-point parity in general. Under the pinned accumulation the tiled and dense outputs are compared exactly above; the BLAS variant diff is reported separately."
+    "note": "Tile workspace reduction is temporary workspace only. The 0.0 tiled-vs-dense result holds under the pinned float64 sequential accumulation; it is not floating-point parity for production kernels. Accumulation sensitivity is measured by the chunked-float32 and BF16-rounded variants above. The BLAS figure is a tiling-invariance check (per-row sgemv cannot change under row tiling), not parity evidence."
+  },
+  "record_metadata_accounting": {
+    "formula": "M_SANA = M_state + M_table + M_record + M_metadata",
+    "record_sample": {
+      "sample": "gate_proj row 0: 1536 states seated through KTNeuron/KRecord (birth beliefs replaced at authority 0.8, source 'checkpoint', bias seated), record verify() OK",
+      "record_rows_total": 3074,
+      "full_record_json_bytes": 1257189,
+      "standing_rows_json_bytes": 622725,
+      "bytes_per_state_full_record": 818.482421875,
+      "bytes_per_state_standing_only": 405.419921875,
+      "gate_proj_record_bytes_extrapolated_full": 7724169216,
+      "gate_proj_record_bytes_extrapolated_standing": 3826022400,
+      "extrapolation": "bytes_per_state x 9437184 weights; a bound under the current KRecord JSON row form. Tensor-scale record design (shared entries, pattern-level records) is open layer work and could change this by orders of magnitude; the sample measurement is what is claimed."
+    },
+    "metadata": {
+      "manifest": {
+        "tensor": "model.language_model.layers.0.mlp.gate_proj.weight",
+        "shape": [
+          6144,
+          1536
+        ],
+        "dtype": "BF16",
+        "grid": 100000,
+        "table_sha256": "2ca69123f46139c9577f1f103fa59ebfc4bd888f0a302cabda62b603ce7aa7b0",
+        "table_entries": 16633,
+        "source_sha256": {
+          "model-00001-of-00001.safetensors": "c6781838e60447855dd8e56f5de8f887d7a574c1ed411b91a59306481f7c1ee9",
+          "model-frozen-shared-kv.safetensors": "d2bc44c8d46c59de46f8a6c8ecd1db734a7292e812e14cd066b478352b52148e"
+        },
+        "tile_rows": 64,
+        "state_mapping": "tick = rank of BF16 code in sorted table (1-based); tick 0 reserved unaddressed zero"
+      },
+      "metadata_bytes": 579
+    }
   },
   "state_accounting_measured_gate_proj": {
     "marginal_entropy_bits_per_weight": 10.529959148211523,
     "table_bytes": 33266,
     "naive_15bit_rank_stream": {
+      "state_bytes": 17694720,
+      "table_bytes": 33266,
+      "state_plus_table_bytes": 17727986,
+      "record_bytes_extrapolated_full_record": 7724169216,
+      "metadata_bytes": 579,
+      "combined_total_bytes": 7741897781,
+      "effective_bits_per_weight_state_plus_table": 15.028199937608507,
+      "effective_bits_per_weight_combined": 6562.88806576199,
       "packed_bytes": 17694720,
-      "total_bytes": 17727986,
-      "effective_bits_per_weight": 15.028199937608507
+      "serialized_decode_verified": true
     },
     "naive_17bit_tick_stream": {
+      "state_bytes": 20054016,
+      "table_bytes": 33266,
+      "state_plus_table_bytes": 20087282,
+      "record_bytes_extrapolated_full_record": 7724169216,
+      "metadata_bytes": 579,
+      "combined_total_bytes": 7744257077,
+      "effective_bits_per_weight_state_plus_table": 17.028199937608505,
+      "effective_bits_per_weight_combined": 6564.88806576199,
       "packed_bytes": 20054016,
-      "total_bytes": 20087282,
-      "effective_bits_per_weight": 17.028199937608505
+      "serialized_decode_verified": true
     },
     "structured_block64": {
       "block": 64,
@@ -49,10 +103,15 @@
       "pointer_bits": 18,
       "pattern_table_bytes": 17694720,
       "pointer_stream_bytes": 331776,
+      "state_bytes": 18026496,
       "table_bytes": 33266,
-      "total_bytes": 18059762,
-      "effective_bits_per_weight": 15.309449937608507,
-      "exact_reconstruction": true
+      "state_plus_table_bytes": 18059762,
+      "record_bytes_extrapolated_full_record": 7724169216,
+      "metadata_bytes": 579,
+      "combined_total_bytes": 7742229557,
+      "effective_bits_per_weight_state_plus_table": 15.309449937608507,
+      "effective_bits_per_weight_combined": 6563.16931576199,
+      "serialized_decode_verified": true
     },
     "structured_block32": {
       "block": 32,
@@ -61,10 +120,15 @@
       "pointer_bits": 19,
       "pattern_table_bytes": 17694720,
       "pointer_stream_bytes": 700416,
+      "state_bytes": 18395136,
       "table_bytes": 33266,
-      "total_bytes": 18428402,
-      "effective_bits_per_weight": 15.621949937608507,
-      "exact_reconstruction": true
+      "state_plus_table_bytes": 18428402,
+      "record_bytes_extrapolated_full_record": 7724169216,
+      "metadata_bytes": 579,
+      "combined_total_bytes": 7742598197,
+      "effective_bits_per_weight_state_plus_table": 15.621949937608507,
+      "effective_bits_per_weight_combined": 6563.48181576199,
+      "serialized_decode_verified": true
     },
     "structured_block16": {
       "block": 16,
@@ -73,35 +137,61 @@
       "pointer_bits": 20,
       "pattern_table_bytes": 17694720,
       "pointer_stream_bytes": 1474560,
+      "state_bytes": 19169280,
       "table_bytes": 33266,
-      "total_bytes": 19202546,
-      "effective_bits_per_weight": 16.278199937608505,
-      "exact_reconstruction": true
+      "state_plus_table_bytes": 19202546,
+      "record_bytes_extrapolated_full_record": 7724169216,
+      "metadata_bytes": 579,
+      "combined_total_bytes": 7743372341,
+      "effective_bits_per_weight_state_plus_table": 16.278199937608505,
+      "effective_bits_per_weight_combined": 6564.13806576199,
+      "serialized_decode_verified": true
     },
     "delta_block64": {
       "block": 64,
       "delta_width_bits": 15,
       "max_abs_delta": 11153,
-      "total_bytes": 18004466,
-      "effective_bits_per_weight": 15.262574937608507,
-      "exact_reconstruction": true
+      "base_stream_bytes": 276480,
+      "delta_stream_bytes": 17694720,
+      "state_bytes": 17971200,
+      "table_bytes": 33266,
+      "state_plus_table_bytes": 18004466,
+      "record_bytes_extrapolated_full_record": 7724169216,
+      "metadata_bytes": 579,
+      "combined_total_bytes": 7742174261,
+      "effective_bits_per_weight_state_plus_table": 15.262574937608507,
+      "effective_bits_per_weight_combined": 6563.12244076199,
+      "serialized_decode_verified": true
     },
     "zlib_packed_ranks": {
       "input": "15-bit packed rank stream",
       "compressed_bytes": 17372427,
-      "total_bytes": 17405693,
-      "effective_bits_per_weight": 14.754988776312935,
-      "exact_reconstruction": true
+      "state_bytes": 17372427,
+      "table_bytes": 33266,
+      "state_plus_table_bytes": 17405693,
+      "record_bytes_extrapolated_full_record": 7724169216,
+      "metadata_bytes": 579,
+      "combined_total_bytes": 7741575488,
+      "effective_bits_per_weight_state_plus_table": 14.754988776312935,
+      "effective_bits_per_weight_combined": 6562.614854600694,
+      "serialized_decode_verified": true
     },
     "zlib_raw_codes": {
       "input": "raw uint16 BF16 codes",
       "compressed_bytes": 15003459,
-      "total_bytes": 15036725,
-      "effective_bits_per_weight": 12.746789720323351,
-      "exact_reconstruction": true
+      "state_bytes": 15003459,
+      "table_bytes": 33266,
+      "state_plus_table_bytes": 15036725,
+      "record_bytes_extrapolated_full_record": 7724169216,
+      "metadata_bytes": 579,
+      "combined_total_bytes": 7739206520,
+      "effective_bits_per_weight_state_plus_table": 12.746789720323351,
+      "effective_bits_per_weight_combined": 6560.606655544705,
+      "serialized_decode_verified": true
     },
-    "finding": "Exact block-pattern sharing on tick states measured zero shared patterns at blocks 16/32/64 (every block unique); tick deltas need the full 15-bit width. Entropy coding is the only measured reduction so far and lands near the marginal entropy, far from the 0.16 bits/weight target. Structure beyond marginal statistics is unproven on this tensor at these block sizes.",
-    "target_99pct": {
+    "finding": "Measured structure on this tensor: exact block-pattern sharing on tick states measured zero shared patterns at blocks 16/32/64 (every block unique); tick deltas need the full 15-bit width. Entropy coding is the only measured reduction so far (12.75 bits/weight state+table on raw codes) and lands near the marginal entropy. Record bytes under the current KRecord JSON form dominate every combined total; tensor-scale record design is the open cost, stated as measured sample plus labeled extrapolation. Size is reported as measured structure; the 0.16 bits/weight figure from Darren's Dec 3 toy nets came from a model where about 2,000 weights carried 99.9% of the traffic and is not a Nemotron expectation (Darren, Dec 8, 8:21 PM EST).",
+    "reference_ratio_99pct": {
+      "kind": "arithmetic reference only (1% of BF16 bytes), not a chased target",
       "full_model_budget_bytes": 102463579,
       "effective_bits_per_weight_max": 0.16,
       "gate_proj_budget_bytes_at_same_ratio": 188743
@@ -110,8 +200,9 @@
   "full_model_projections": {
     "kind": "projection with arithmetic shown; gate_proj ratios scaled by N_full/N_gate. Not a measurement.",
     "N_full": 5123178979,
-    "naive_15bit_bytes": 9605993851,
-    "naive_17bit_bytes": 10886788596,
+    "naive_15bit_state_plus_table_bytes": 9605993851,
+    "naive_17bit_state_plus_table_bytes": 10886788596,
+    "record_bytes_extrapolated_full_record": 4193231938431,
     "structured_block64_scaled_bytes": 9804131512,
     "delta_block64_scaled_bytes": 9774112885,
     "budget_99pct_bytes": 102463579

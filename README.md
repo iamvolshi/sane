@@ -16,11 +16,23 @@ The Dec 8 reference experiment uses:
 
 ## Integration gates
 
-1. Reproduce the pinned Dec 8 KTN position/fire receipt.
-2. Implement state-addressed Nemotron tensors and a native layer integration path.
-3. Compare against original Nemotron layer operations with fixed inputs and strict byte/numerical metrics.
-4. Complete model loading and generation comparison.
-5. Measure sealed bundle size, resident memory, quality, and throughput.
+The spec gates in `docs/native-integration-math.md` govern; this list
+adopts them explicitly (reconciled Dec 8 after Cain's review):
+
+1. Reproduce original KTN experiment.
+2. Native tensor proof: exact resolved BF16 bits and compare actual operator outputs.
+3. Integrate all checkpoint tensor types and original model operations.
+4. Compare full logits and generation with original checkpoint.
+5. Report complete on-disk and peak resident bytes, throughput, quality.
+
+Mapping note: this README previously listed its own gate 2 as
+"state-addressed Nemotron tensors and a native layer integration
+path." Under the spec gates, the tensor proof is spec Gate 2
+(measured below); the native layer integration path, including
+KRecord seating at tensor scale, is part of spec Gate 3 and remains
+open. Darren's objective 2 (a complete native state-addressed
+Nemotron layer) is therefore **not yet met** by the Gate 2 tensor
+proof.
 
 Do not spend Vast funds until a runnable test package and falsifiable expected results are ready.
 
@@ -42,33 +54,73 @@ position = tick/100000, tick 0 reserved for unaddressed zero, so ticks
 discrimination (checks fail on a mutated table entry and on off-grid
 positions, pass on the true table).
 
-**Gate 2 — measured, receipt `receipts/gate2-receipt.json`.**
-Native tensor proof on `gate_proj` [6144, 1536]: weights resolved from
-standing states in 64-row tiles; resolved BF16 bits exact
-(0 mismatches over 9,437,184 weights); tiled linear output exactly equal
-to direct dense output under pinned float64 sequential accumulation
-(max abs diff 0.0, 8 vectors, seed 29; BLAS float32 variant also 0.0).
+**Spec Gate 2 (native tensor proof) — measured, receipt `receipts/gate2-receipt.json`.**
+Scope: this is the numpy tensor proof. Ticks are derived from
+checkpoint codes by table rank and resolved by table lookup
+(w = T[k-1]) in 64-row tiles; no KTNeuron, KRecord, authority, or
+scar takes part in this path, and no standing beliefs are seated at
+tensor scale. Standing-belief seating is demonstrated by Gate 1's
+PositionNeuron path; KRecord seating at tensor scale and the native
+layer integration path remain open (spec Gate 3).
+
+Native tensor proof on `gate_proj` [6144, 1536]: resolved BF16 bits
+exact (0 mismatches over 9,437,184 weights, counted once per weight);
+tiled linear output exactly equal to direct dense output under pinned
+float64 sequential accumulation (max abs diff 0.0, 8 vectors, seed 29).
+Caveat, measured: that 0.0 holds under the pinned accumulation only.
+Split-accumulation variants against the same float64 reference measure
+6.23e-07 max abs diff for chunked float32 partials (4 chunks of 384,
+pairwise sum) and 0.3125 for BF16-rounded accumulation (running sum
+rounded to BF16 after every step). Accumulation sensitivity is real;
+production-kernel floating-point parity remains an open test. The
+float32 BLAS figure (0.0) is a tiling-invariance check only: per-row
+sgemv cannot change under row tiling, so it is not parity evidence.
 Tile workspace measured: 196,608 bytes BF16 per 64-row tile vs
 18,874,368 bytes dense (temporary workspace only).
 
-State accounting, measured on gate_proj states with exact reconstruction
-verified in every arm: naive 15-bit rank stream 15.03 effective
-bits/weight; 17-bit tick stream 17.03; block-64 shared patterns measured
-**zero shared patterns** (147,456 of 147,456 blocks unique, 15.31
-bits/weight); tick deltas need the full 15-bit width (15.26); zlib entropy coding
-measures 14.75 bits/weight on the packed rank stream and 12.75 on raw
-codes, still above the measured marginal entropy of 10.53 bits/weight
-(zlib is byte-oriented; an order-0 arithmetic coder would approach
-10.53, which is a bound for marginal coding, not a measured result).
-The 99% target (<=0.16 effective bits/weight) is **not met** by any arm
-measured so far; structure beyond marginal statistics is unproven on
-this tensor at blocks 16/32/64. Full-model figures in the receipt are
-projections with arithmetic shown, not measurements.
+State accounting follows the spec formula
+M_SANA = M_state + M_table + M_record + M_metadata. Every serialized
+arm is decoded back to ticks and codes and verified equal to the
+tensor's codes (`serialized_decode_verified` per arm in the receipt).
+State+table effective bits/weight, measured: naive 15-bit rank stream
+15.03; 17-bit tick stream 17.03; block-64 shared patterns measured
+**zero shared patterns** (147,456 of 147,456 blocks unique, 15.31);
+tick deltas need the full 15-bit width (15.26); zlib entropy coding
+measures 14.75 on the packed rank stream and 12.75 on raw codes, still
+above the measured marginal entropy of 10.53 bits/weight (zlib is
+byte-oriented; an order-0 arithmetic coder would approach 10.53,
+which is a bound for marginal coding, not a measured result).
 
-**Next:** gate 3 (all tensor types through original operations), then
-gate 4 (logits/generation parity), gate 5 (on-disk and resident bytes,
-throughput, quality). The representation gap to 0.16 bits/weight is the
-open problem; no claim is made beyond the receipts above.
+Record and metadata bytes, measured: seating gate_proj row 0's 1,536
+states through the real KRecord path (birth beliefs replaced at
+authority 0.8, record verify OK) serializes to 1,257,189 bytes of
+full-record JSON (3,074 rows), 818.5 bytes per state; standing rows
+only are 622,725 bytes, 405.4 bytes per state. Extrapolated to
+gate_proj at the same per-state cost: 7,724,169,216 bytes full-record
+(labeled extrapolation with arithmetic in the receipt). Metadata
+(the serialized manifest: tensor, shape, table SHA-256, source pins,
+state mapping) measures 579 bytes. Under the current KRecord JSON row
+form, record bytes dominate every combined total (about 6,560
+effective bits/weight combined); tensor-scale record design (shared
+entries, pattern-level records) is the open cost and could change
+this by orders of magnitude. The sample measurement is what is
+claimed; the extrapolation is a bound under the current form, not an
+architecture requirement.
+
+Size is stated as measured structure. The 0.16 bits/weight figure
+from Darren's Dec 3 toy nets came from a model where about 2,000
+weights carried 99.9% of the traffic; it is not a Nemotron
+expectation (Darren, Dec 8, 8:21 PM EST) and is not chased here. The
+99% figure appears in the receipt only as an arithmetic reference
+(1% of BF16 bytes = 102,463,579 bytes full-model). Full-model figures
+in the receipt are projections with arithmetic shown, not
+measurements.
+
+**Next:** spec Gate 3 (all tensor types through original operations,
+including the native layer integration path and KRecord seating at
+tensor scale), then Gate 4 (logits/generation parity), Gate 5
+(on-disk and resident bytes, throughput, quality). No claim is made
+beyond the receipts above.
 
 ## Inputs required from Muse
 

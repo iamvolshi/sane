@@ -17,6 +17,20 @@ def resolution_mismatches(table, expected_codes):
     return bad
 
 
+def headline_mismatches(table, expected_codes):
+    """Headline-style check: seated position i+1 must resolve to the
+    expected direct code at that seat. Unlike roundtrip identity
+    (position_for_code then code_at_position), this compares against
+    ground truth per seat, so a mutated table entry is caught."""
+    bad = 0
+    for i, code in enumerate(expected_codes):
+        if table.code_at_position((i + 1) / GRID) != code:
+            bad += 1
+        if table.weight_at_position((i + 1) / GRID) != bf16_to_float(code):
+            bad += 1
+    return bad
+
+
 def weight_mismatches(table, expected_codes):
     bad = 0
     for code in expected_codes:
@@ -32,6 +46,7 @@ class TestMutationDiscrimination(unittest.TestCase):
         table = AddressTable.from_codes(self.CODES)
         self.assertEqual(resolution_mismatches(table, self.CODES), 0)
         self.assertEqual(weight_mismatches(table, self.CODES), 0)
+        self.assertEqual(headline_mismatches(table, self.CODES), 0)
 
     def test_mutated_entry_fails(self):
         table = AddressTable.from_codes(self.CODES)
@@ -39,6 +54,15 @@ class TestMutationDiscrimination(unittest.TestCase):
         mutated_codes[2] = 0x4000  # flip one table entry: 1.0 -> 2.0
         mutated_codes[3] = 0x3F80
         mutated = AddressTable.from_codes(mutated_codes)
+        # Headline check: seated positions must resolve to the expected
+        # direct codes. The swap corrupts seats 3 and 4, so the count
+        # must be nonzero on the mutated table and zero on the true one.
+        self.assertGreater(headline_mismatches(mutated, self.CODES), 0)
+        self.assertEqual(headline_mismatches(table, self.CODES), 0)
+        # Discrimination record: roundtrip identity alone is blind to
+        # this mutation (it holds for any table); the headline check
+        # above is what catches it.
+        self.assertEqual(resolution_mismatches(mutated, mutated_codes), 0)
         # Positions are rank-based, so a swapped entry must change the
         # resolved weight at the affected positions.
         self.assertNotEqual(
