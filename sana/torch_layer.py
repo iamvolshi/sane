@@ -86,11 +86,15 @@ class SanaLinear(nn.Module):
         hi = self.words[wi]
         nxt = self.words[torch.clamp(wi + 1, max=self.words.numel() - 1)]
         mask = (1 << RANK_BITS) - 1
+        # int64 shifts are arithmetic: mask the cross-word part to
+        # its low bits before OR-ing, or sign fill corrupts ranks.
+        sh_neg = (-shift).clamp(min=0)
+        mask_low = (1 << sh_neg) - 1
         ranks = torch.where(
             shift >= 0,
             (hi >> shift.clamp(min=0)) & mask,
-            ((hi << (-shift).clamp(min=0)) |
-             (nxt >> (64 + shift).clamp(min=0))) & mask)
+            ((hi << sh_neg) & mask) |
+            ((nxt >> (64 + shift).clamp(min=0)) & mask_low))
         w = self.table[ranks].reshape(r1 - r0, cols)
         return w
 
@@ -111,12 +115,22 @@ class SanaLinear(nn.Module):
 
 
 class SanaEmbedding(nn.Module):
-    """Embedding lookup decoding only the requested rows."""
+    """Embedding lookup decoding only the requested rows.
+
+    scale preserves scaled-embedding operator semantics (e.g.
+    Gemma4TextScaledWordEmbedding multiplies its output by
+    scalar_embed_scale). Replacing such a module with an unscaled
+    lookup silently changes the operator; the Dec 9 full-model
+    parity failure was exactly that (embeddings 39.19x and 16x
+    too small). The scale multiply happens in BF16 after the
+    exact BF16 lookup, matching the reference operator's rounding.
+    """
 
     def __init__(self, packed: bytes, shared_table: SharedTable,
-                 rows: int, cols: int):
+                 rows: int, cols: int, scale: float = 1.0):
         super().__init__()
         self.rows, self.cols = rows, cols
+        self.scale = float(scale)
         self.register_buffer("words", _pack_words(packed))
         self._shared_table = shared_table
 
@@ -125,11 +139,12 @@ class SanaEmbedding(nn.Module):
         return self._shared_table.f32
 
     @classmethod
-    def from_codes(cls, codes, shared_table: SharedTable):
+    def from_codes(cls, codes, shared_table: SharedTable,
+                   scale: float = 1.0):
         rows, cols = codes.shape
         ranks = shared_table.ranks_of(codes)
         packed = pack_bits(ranks.astype(np.uint64), RANK_BITS)
-        return cls(packed, shared_table, rows, cols)
+        return cls(packed, shared_table, rows, cols, scale=scale)
 
     def forward(self, ids: torch.Tensor) -> torch.Tensor:
         flat = ids.reshape(-1)
@@ -141,10 +156,16 @@ class SanaEmbedding(nn.Module):
         hi = self.words[wi]
         nxt = self.words[torch.clamp(wi + 1, max=self.words.numel() - 1)]
         mask = (1 << RANK_BITS) - 1
+        # int64 shifts are arithmetic: mask the cross-word part to
+        # its low bits before OR-ing, or sign fill corrupts ranks.
+        sh_neg = (-shift).clamp(min=0)
+        mask_low = (1 << sh_neg) - 1
         ranks = torch.where(
             shift >= 0,
             (hi >> shift.clamp(min=0)) & mask,
-            ((hi << (-shift).clamp(min=0)) |
-             (nxt >> (64 + shift).clamp(min=0))) & mask)
-        out = self.table[ranks].reshape(*ids.shape, cols)
-        return out.to(torch.bfloat16)
+            ((hi << sh_neg) & mask) |
+            ((nxt >> (64 + shift).clamp(min=0)) & mask_low))
+        out = self.table[ranks].reshape(*ids.shape, cols).to(torch.bfloat16)
+        if self.scale != 1.0:
+            out = out * self.scale
+        return out

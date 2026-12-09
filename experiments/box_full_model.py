@@ -36,17 +36,17 @@ PROMPTS = [
 ]
 
 def load_table_and_codes():
-    table = None
     shards = sorted(model_dir.glob("*.safetensors"))
-    all_codes = []
+    counts = np.zeros(65536, dtype=np.int64)
     for shard in shards:
         with open(shard, "rb") as f:
             (hlen,) = struct.unpack("<Q", f.read(8))
             header = json.loads(f.read(hlen))
         for name, meta in header.items():
             if name != "__metadata__" and meta["dtype"] == "BF16":
-                all_codes.append(read_safetensors_tensor(shard, name).ravel())
-    table = np.unique(np.concatenate(all_codes))
+                codes = read_safetensors_tensor(shard, name)
+                counts += np.bincount(codes.ravel(), minlength=65536)
+    table = np.nonzero(counts)[0].astype(np.uint16)
     return table, shards
 
 def main():
@@ -75,7 +75,9 @@ def main():
         peak = torch.cuda.max_memory_allocated()
         return out, peak
 
+    print("reference run...", flush=True)
     ref, ref_peak = run_all("reference")
+    print("reference done; swapping in SANA modules...", flush=True)
 
     # Swap in SANA modules.
     shard_map = {}
@@ -91,15 +93,43 @@ def main():
     replaced = 0
     state_bytes = 0
     not_represented = []
+    tied_codes = {}  # id(Parameter) -> codes, for tied weights (lm_head)
     def swap(module, prefix=""):
         nonlocal replaced, state_bytes
         for name, child in list(module.named_children()):
             full = f"{prefix}{name}"
             wname = full + ".weight"
+            if isinstance(child, nn.Linear) and wname not in shard_map \
+                    and id(child.weight) in tied_codes:
+                # Tied weight (lm_head shares embed_tokens weight):
+                # seat from the same codes so the head also resolves
+                # natively and no dense copy stays resident.
+                if type(child).forward is not nn.Linear.forward:
+                    not_represented.append(
+                        {"tensor": wname,
+                         "reason": f"custom Linear forward {type(child).__name__}"})
+                    continue
+                codes = tied_codes[id(child.weight)]
+                bias = child.bias.detach().clone() if child.bias is not None else None
+                sana = SanaLinear.from_codes(codes, shared, bias=bias)
+                state_bytes += len(sana.words.numpy().tobytes())
+                setattr(module, name, sana.cuda())
+                replaced += 1
+                continue
             if isinstance(child, nn.Linear) and wname in shard_map:
                 shard, meta = shard_map[wname]
                 if meta["dtype"] != "BF16":
                     not_represented.append({"tensor": wname, "dtype": meta["dtype"]})
+                    continue
+                # Preserve operator semantics: only replace modules
+                # whose forward is the plain nn.Linear forward. A
+                # subclass with custom forward behavior would be
+                # silently changed by replacement (Dec 9 defect
+                # class); record it instead of replacing.
+                if type(child).forward is not nn.Linear.forward:
+                    not_represented.append(
+                        {"tensor": wname,
+                         "reason": f"custom Linear forward {type(child).__name__}"})
                     continue
                 codes = read_safetensors_tensor(shard, wname)
                 bias = child.bias.detach().clone() if child.bias is not None else None
@@ -112,8 +142,21 @@ def main():
                 if meta["dtype"] != "BF16":
                     not_represented.append({"tensor": wname, "dtype": meta["dtype"]})
                     continue
+                # Scaled embeddings (Gemma4TextScaledWordEmbedding)
+                # multiply output by scalar_embed_scale; preserve
+                # it. Any other custom embedding forward is not
+                # replaced silently.
+                scale = getattr(child, "scalar_embed_scale", 1.0)
+                if type(child).forward is not nn.Embedding.forward \
+                        and scale == 1.0:
+                    not_represented.append(
+                        {"tensor": wname,
+                         "reason": f"custom Embedding forward {type(child).__name__}"})
+                    continue
                 codes = read_safetensors_tensor(shard, wname)
-                sana = SanaEmbedding.from_codes(codes, shared)
+                tied_codes[id(child.weight)] = codes
+                sana = SanaEmbedding.from_codes(codes, shared,
+                                                scale=float(scale))
                 state_bytes += len(sana.words.numpy().tobytes())
                 setattr(module, name, sana.cuda())
                 replaced += 1

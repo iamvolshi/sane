@@ -75,10 +75,20 @@ def pack_bits(values, width: int) -> bytes:
             raise ValueError(f"value does not fit in {width} bits")
     else:
         values = values.astype(np.uint64).ravel()
-    bits = np.zeros(len(values) * width, dtype=np.uint8)
-    for b in range(width):
-        bits[b::width] = ((values >> (width - 1 - b)) & 1).astype(np.uint8)
-    return np.packbits(bits).tobytes()
+    # Chunked packing: byte-identical output, bounded workspace.
+    # The unchunked form materializes len(values)*width bytes of
+    # bit planes (35 GB at 2.35B values), which dominated seat
+    # time on the box. Chunk size is a multiple of 8 values, so
+    # every chunk boundary is byte-aligned for any width.
+    chunk = 8 * (1 << 17)
+    out = bytearray()
+    for start in range(0, len(values), chunk):
+        part = values[start:start + chunk]
+        bits = np.zeros(len(part) * width, dtype=np.uint8)
+        for b in range(width):
+            bits[b::width] = ((part >> (width - 1 - b)) & 1).astype(np.uint8)
+        out += np.packbits(bits).tobytes()
+    return bytes(out)
 
 
 def unpack_bits(data: bytes, width: int, count: int) -> np.ndarray:
