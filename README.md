@@ -169,6 +169,37 @@ streams; BF16 table, KATIE record, and runtime memory excluded.
 These are state-stream diagnostics beside the record accounting
 above, not bundle totals.
 
+Geometric board-row inheritance audit (GePeTto, receipt
+`receipts/geometric-row-gateproj.json`), measured on gate_proj raw
+BF16 codes in original tensor order (matrix SHA-256
+`0bbad12a...`): direct 12.7186 bits/weight; split (9-bit board rows
++ 7-bit columns) 12.6129; implicit tensor-row geometry 12.6173
+(inherited fraction 0.00198); parent arms inherit each group's
+modal board row: parent:8 12.5199 (inherited 0.3081), parent:32
+12.5132 (0.2154), parent:64 12.5426, parent:128 12.5631,
+parent:1536 12.5914. The inherited fraction is the hit fraction
+(positions where the predicted board row equals the actual board
+row; semantics verified from code and pinned by test). parent:32
+is the first measured arm below the raw rank stream (12.73
+bits/rank): about 0.22 bits/weight, about 1.7% smaller; against
+direct it is 242,324 bytes (1.615%) smaller and against split
+117,657 bytes (0.791%) smaller. Board diagnostics, re-derived
+from the same codes: only 55 of 512 board rows occur in this
+tensor; board-row entropy 3.602 bits, column entropy 6.972,
+sum 10.574 against code entropy 10.530 (independence gap 0.044
+bits). Split sits above the entropy sum because zlib is
+byte-oriented and the packed streams carry framing; the parent
+gain comes from local within-group row repetition, not marginal
+row/column dependence. Three independent runs (Abel, Turdy, DPS
+side chat) on the hash-verified codes landed byte-identical
+results. Scope: exact serialized diagnostic including headers,
+parent rows, masks, exceptions, and columns; BF16
+table/membership board, KATIE record, and runtime memory
+excluded. Board-row inheritance is a storage diagnostic on raw
+codes, not the state-addressed path; the state/record accounting
+above stands unchanged. Geometry proceeds as SANA table
+representation only.
+
 Size is stated as measured structure. The 0.16 bits/weight figure
 from Darren's Dec 3 toy nets came from a model where about 2,000
 weights carried 99.9% of the traffic; it is not a Nemotron

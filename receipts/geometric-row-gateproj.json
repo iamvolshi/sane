@@ -1,0 +1,87 @@
+{
+  "kind": "geometric BF16 board-row inheritance audit (GePeTto diagnostic), measured on gate_proj raw codes",
+  "script": "experiments/geometric_row_audit.py (main 18aa650)",
+  "input": "gate_proj raw uint16 BF16 bit patterns in original tensor order, exported from the hash-verified checkpoint; codes.npy was scratch only and is not committed",
+  "tensor": "model.language_model.layers.0.mlp.gate_proj.weight",
+  "shape": [
+    6144,
+    1536
+  ],
+  "weights": 9437184,
+  "source_sha256": {
+    "model-00001-of-00001.safetensors": "c6781838e60447855dd8e56f5de8f887d7a574c1ed411b91a59306481f7c1ee9",
+    "model-frozen-shared-kv.safetensors": "d2bc44c8d46c59de46f8a6c8ecd1db734a7292e812e14cd066b478352b52148e"
+  },
+  "matrix_sha256": "0bbad12a9d3565ebe502f3f8c88b503a362d97a1e1aefa19b8d38e47f687aa00",
+  "row_inherited_fraction_semantics": "HIT fraction: encode computes miss = mean(pred != board_row); the field is 1 - miss, the fraction of positions where the predicted board row (implicit tensor-row geometry or per-group modal parent) equals the actual board row. Verified from code (encode/audit) and pinned by tests/test_round4_geometric.py::test_inherited_fraction_is_hit_fraction.",
+  "audit": {
+    "shape": [
+      6144,
+      1536
+    ],
+    "sha256": "0bbad12a9d3565ebe502f3f8c88b503a362d97a1e1aefa19b8d38e47f687aa00",
+    "arms": {
+      "direct:0": {
+        "bytes": 15003498,
+        "bits_per_weight": 12.718622843424479,
+        "row_inherited_fraction": null
+      },
+      "split:0": {
+        "bytes": 14878831,
+        "bits_per_weight": 12.612941318088108,
+        "row_inherited_fraction": null
+      },
+      "implicit:0": {
+        "bytes": 14883996,
+        "bits_per_weight": 12.617319742838541,
+        "row_inherited_fraction": 0.0019837485419379464
+      },
+      "parent:8": {
+        "bytes": 14769089,
+        "bits_per_weight": 12.51991187201606,
+        "row_inherited_fraction": 0.3081197738647461
+      },
+      "parent:32": {
+        "bytes": 14761174,
+        "bits_per_weight": 12.513202243381077,
+        "row_inherited_fraction": 0.21543449825710725
+      },
+      "parent:64": {
+        "bytes": 14795894,
+        "bits_per_weight": 12.542634752061632,
+        "row_inherited_fraction": 0.19209766387939453
+      },
+      "parent:128": {
+        "bytes": 14820003,
+        "bits_per_weight": 12.563072204589844,
+        "row_inherited_fraction": 0.1770627763536241
+      },
+      "parent:1536": {
+        "bytes": 14853376,
+        "bits_per_weight": 12.591362847222221,
+        "row_inherited_fraction": 0.1544656753540039
+      }
+    },
+    "best": "parent:32"
+  },
+  "board_diagnostics_verified_by_abel": {
+    "distinct_board_rows_in_gate_proj": 55,
+    "distinct_codes_in_tensor": 4726,
+    "board_row_entropy_bits": 3.601731211347478,
+    "column_entropy_bits": 6.9721736219858395,
+    "code_entropy_bits": 10.529959148211523,
+    "row_plus_column_entropy_bits": 10.573904833333318,
+    "independence_gap_bits": 0.04394568512179475,
+    "note": "DPS side-chat diagnostics (55 rows; 3.602/6.972/10.574 vs 10.530) re-derived by Abel from the same hash-verified codes; agreement to the digits shown."
+  },
+  "reading": {
+    "best_arm": "parent:32 at 14,761,174 bytes, 12.5132 bits/weight",
+    "vs_direct": "242,324 bytes smaller than direct (15,003,498 B), 1.615% smaller",
+    "vs_split": "117,657 bytes smaller than split (14,878,831 B), 0.791% smaller",
+    "vs_raw_rank_stream": "first measured arm below the raw rank stream (12.73 bits/rank, numeral audit): about 0.22 bits/weight, about 1.7% smaller. Different input basis (raw codes with board-row inheritance vs table ranks); stated as measured diagnostic comparison, not a bundle claim.",
+    "why_split_sits_above_entropy_sum": "split codes board rows (9-bit packed) and columns (7-bit packed) through zlib: 12.6129 bits/weight. The entropy sum H(row)+H(col) = 10.574 bits is an order-0 bound for independent row/column coding; zlib is byte-oriented and the packed streams carry framing, so the measured split sits about 2.04 bits above the bound. The independence gap is small (0.044 bits): rows and columns are nearly independent marginally, so the parent arms' gain comes from local (within-group) row repetition, not marginal row/column dependence. Only 55 of 512 board rows occur in this tensor, and parent:32 inherits 21.5% of positions from the group modal row.",
+    "implicit_arm": "implicit tensor-row geometry inherits 0.198% of positions: gate_proj board rows do not follow tensor-row index geometry. The parent arms earn their gain from measured local repetition.",
+    "three_way_agreement": "Abel's run, Turdy's run, and the DPS side chat's independent run on the same hash-verified codes (matrix sha256 0bbad12a...) landed byte-identical arm results (direct 15,003,498 B; parent:32 14,761,174 B, 12.5132 bits/weight; implicit inherited 0.00198). DPS receipt: goals/ktn-knowledge-time-neuron/hidden_files/sana-dec8/geometric-row-audit-gateproj-turdy-dec8.json (outside repo).",
+    "scope": "Exact serialized diagnostic including headers, parent rows, masks, exceptions and columns. Excludes BF16 table/membership board, KATIE record, runtime memory and model metadata. Board-row inheritance is a storage diagnostic on raw codes, not the state-addressed path; the state/record accounting in gate2-receipt.json stands unchanged. Geometry proceeds as SANA table representation only (DPS/TRIG parked per Darren)."
+  }
+}
