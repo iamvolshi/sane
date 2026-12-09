@@ -124,3 +124,54 @@ def test_bf16_bias_epilogue_discrimination():
     ref = (torch.tensor([[1.0]]) @ torch.tensor([[1.0]])
            + bias).to(torch.bfloat16)
     assert torch.equal(out, ref)
+
+
+def test_bf16_bias_midpoint_accumulator():
+    # Cain delta 6 H1: BF16-stored bias, midpoint accumulator.
+    # x=[1,1], w=[[1, 2^-9]] -> f32 accumulator 1.001953125.
+    # Reference F.linear epilogue adds bias 2^-8 in f32:
+    # 1.005859375 -> BF16 1.0078125. Pre-fix path (BF16-rounded
+    # matmul 1.0, then BF16 add of 2^-8 hits the midpoint and
+    # rounds to even) returns 1.0. Must fail on 27d4515.
+    import struct
+    def bf16_code(f):
+        return struct.unpack("<I", struct.pack("<f", f))[0] >> 16
+    table = np.array(sorted({bf16_code(1.0), bf16_code(2.0 ** -9),
+                             bf16_code(0.0)}), dtype=np.uint16)
+    shared = SharedTable(table)
+    codes = np.array([[bf16_code(1.0), bf16_code(2.0 ** -9)]],
+                     dtype=np.uint16)
+    bias = torch.tensor([2.0 ** -8], dtype=torch.bfloat16)
+    lin = SanaLinear.from_codes(codes, shared, bias=bias)
+    SanaLinear.compute_bf16 = True
+    out = lin(torch.tensor([[1.0, 1.0]], dtype=torch.bfloat16))
+    assert out.item() == 1.0078125, out.item()
+    ref = torch.nn.functional.linear(
+        torch.tensor([[1.0, 1.0]], dtype=torch.bfloat16),
+        torch.tensor([[1.0, 2.0 ** -9]], dtype=torch.bfloat16),
+        bias)
+    assert torch.equal(out, ref)
+
+
+def test_biased_module_equivalence_across_tiles():
+    # Cain delta 6 H1: biased SanaLinear (BF16 path) must be
+    # bit-identical to dense F.linear across tile boundaries.
+    rng = np.random.default_rng(23)
+    table = np.unique(rng.integers(0, 65536, size=600).astype(np.uint16))
+    table = table[((table >> 7) & 0xFF) != 0xFF]
+    shared = SharedTable(table)
+    for rows, cols, tile in [(100, 37, 16), (129, 64, 32), (33, 17, 5)]:
+        codes = make_codes(rng, rows, cols, table)
+        bias = torch.from_numpy(
+            rng.uniform(-0.1, 0.1, size=rows).astype(np.float32)
+        ).to(torch.bfloat16)
+        lin = SanaLinear.from_codes(codes, shared, bias=bias,
+                                    tile_rows=tile)
+        w = torch.from_numpy(codes.copy()).view(torch.bfloat16)
+        x = torch.from_numpy(
+            rng.uniform(-1, 1, size=(4, cols)).astype(np.float32)
+        ).to(torch.bfloat16)
+        SanaLinear.compute_bf16 = True
+        got = lin(x)
+        want = torch.nn.functional.linear(x, w, bias)
+        assert torch.equal(got, want), (rows, cols, tile)

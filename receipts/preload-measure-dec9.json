@@ -43,5 +43,15 @@
   "axes": {
     "stored_size": "unchanged: 9,605,993,972 B canonical SANA form",
     "resident_memory": "dense-sized by design (resolved BF16 tensors resident); separate axis from stored size and from resident-small tile/fused execution"
-  }
+  },
+  "attention": "eager",
+  "peak_windows": {
+    "observed_boot_peak_first_run_bytes": 20408163328,
+    "observed_boot_peak_note": "first preload measurement: peak window covered boot resolve with resolve-time second copies retained by the measurement script; stands as observed boot-cycle peak evidence (Cain H2 restore-and-label)",
+    "post_resolve_window_peak_bytes": 10224164352,
+    "post_resolve_window": "reset after preload, before parity prompts, read after",
+    "labeling": "neither figure invalidates the other; 20.41 GB = observed preload boot peak, 10.22 GB = post-resolve window peak"
+  },
+  "a_variance_note": "matched A decode varies by process: 15.51 tok/s in this preload process vs 14.42 tok/s in the A/B/C process (same eager protocol), ratio 1.0759; speed ratios are claimable only within a single process",
+  "protocol": "256-token greedy, warm (64-token warmup), median of 3; decode = 255/(total - prefill); eager attention"
 }
