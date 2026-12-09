@@ -1,0 +1,5290 @@
+{
+  "what": "usage census road map: per-module touch order/frequency from one instrumented text profiling pass; vision/audio deferred until modality",
+  "profiling_cost_s": 14.13387228990905,
+  "boot_budget_s": 60.0,
+  "modules_total": 528,
+  "modules_touched": 279,
+  "pre_derive_count": 279,
+  "roadmap": [
+    {
+      "module": "model.language_model.embed_tokens",
+      "modality": "text",
+      "values": 402653184,
+      "touched": true,
+      "first_touch_order": 0,
+      "touches": 215,
+      "est_resolve_s": 24.552023414634146,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.embed_tokens_per_layer",
+      "modality": "text",
+      "values": 2348810240,
+      "touched": true,
+      "first_touch_order": 1,
+      "touches": 215,
+      "est_resolve_s": 143.22013658536585,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.per_layer_model_projection",
+      "modality": "text",
+      "values": 13762560,
+      "touched": true,
+      "first_touch_order": 2,
+      "touches": 215,
+      "est_resolve_s": 0.8391804878048781,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.0.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 3,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.0.self_attn.k_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 4,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.0.self_attn.v_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 5,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.0.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 6,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.0.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 7,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.0.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 8,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.0.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 9,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.0.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 10,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.0.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 11,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.1.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 12,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.1.self_attn.k_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 13,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.1.self_attn.v_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 14,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.1.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 15,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.1.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 16,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.1.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 17,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.1.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 18,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.1.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 19,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.1.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 20,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.2.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 21,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.2.self_attn.k_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 22,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.2.self_attn.v_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 23,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.2.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 24,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.2.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 25,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.2.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 26,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.2.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 27,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.2.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 28,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.2.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 29,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.3.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 30,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.3.self_attn.k_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 31,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.3.self_attn.v_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 32,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.3.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 33,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.3.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 34,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.3.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 35,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.3.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 36,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.3.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 37,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.3.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 38,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.4.self_attn.q_proj",
+      "modality": "text",
+      "values": 6291456,
+      "touched": true,
+      "first_touch_order": 39,
+      "touches": 215,
+      "est_resolve_s": 0.38362536585365853,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.4.self_attn.k_proj",
+      "modality": "text",
+      "values": 786432,
+      "touched": true,
+      "first_touch_order": 40,
+      "touches": 215,
+      "est_resolve_s": 0.047953170731707316,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.4.self_attn.v_proj",
+      "modality": "text",
+      "values": 786432,
+      "touched": true,
+      "first_touch_order": 41,
+      "touches": 215,
+      "est_resolve_s": 0.047953170731707316,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.4.self_attn.o_proj",
+      "modality": "text",
+      "values": 6291456,
+      "touched": true,
+      "first_touch_order": 42,
+      "touches": 215,
+      "est_resolve_s": 0.38362536585365853,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.4.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 43,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.4.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 44,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.4.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 45,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.4.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 46,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.4.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 47,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.5.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 48,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.5.self_attn.k_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 49,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.5.self_attn.v_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 50,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.5.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 51,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.5.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 52,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.5.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 53,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.5.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 54,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.5.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 55,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.5.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 56,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.6.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 57,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.6.self_attn.k_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 58,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.6.self_attn.v_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 59,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.6.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 60,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.6.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 61,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.6.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 62,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.6.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 63,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.6.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 64,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.6.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 65,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.7.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 66,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.7.self_attn.k_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 67,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.7.self_attn.v_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 68,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.7.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 69,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.7.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 70,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.7.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 71,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.7.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 72,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.7.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 73,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.7.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 74,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.8.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 75,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.8.self_attn.k_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 76,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.8.self_attn.v_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 77,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.8.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 78,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.8.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 79,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.8.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 80,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.8.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 81,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.8.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 82,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.8.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 83,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.9.self_attn.q_proj",
+      "modality": "text",
+      "values": 6291456,
+      "touched": true,
+      "first_touch_order": 84,
+      "touches": 215,
+      "est_resolve_s": 0.38362536585365853,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.9.self_attn.k_proj",
+      "modality": "text",
+      "values": 786432,
+      "touched": true,
+      "first_touch_order": 85,
+      "touches": 215,
+      "est_resolve_s": 0.047953170731707316,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.9.self_attn.v_proj",
+      "modality": "text",
+      "values": 786432,
+      "touched": true,
+      "first_touch_order": 86,
+      "touches": 215,
+      "est_resolve_s": 0.047953170731707316,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.9.self_attn.o_proj",
+      "modality": "text",
+      "values": 6291456,
+      "touched": true,
+      "first_touch_order": 87,
+      "touches": 215,
+      "est_resolve_s": 0.38362536585365853,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.9.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 88,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.9.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 89,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.9.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 90,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.9.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 91,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.9.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 92,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.10.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 93,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.10.self_attn.k_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 94,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.10.self_attn.v_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 95,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.10.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 96,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.10.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 97,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.10.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 98,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.10.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 99,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.10.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 100,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.10.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 101,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.11.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 102,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.11.self_attn.k_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 103,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.11.self_attn.v_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 104,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.11.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 105,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.11.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 106,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.11.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 107,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.11.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 108,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.11.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 109,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.11.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 110,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.12.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 111,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.12.self_attn.k_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 112,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.12.self_attn.v_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 113,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.12.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 114,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.12.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 115,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.12.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 116,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.12.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 117,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.12.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 118,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.12.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 119,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.13.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 120,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.13.self_attn.k_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 121,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.13.self_attn.v_proj",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 122,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.13.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 123,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.13.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 124,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.13.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 125,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.13.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 126,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.13.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 127,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.13.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 128,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.14.self_attn.q_proj",
+      "modality": "text",
+      "values": 6291456,
+      "touched": true,
+      "first_touch_order": 129,
+      "touches": 215,
+      "est_resolve_s": 0.38362536585365853,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.14.self_attn.k_proj",
+      "modality": "text",
+      "values": 786432,
+      "touched": true,
+      "first_touch_order": 130,
+      "touches": 215,
+      "est_resolve_s": 0.047953170731707316,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.14.self_attn.v_proj",
+      "modality": "text",
+      "values": 786432,
+      "touched": true,
+      "first_touch_order": 131,
+      "touches": 215,
+      "est_resolve_s": 0.047953170731707316,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.14.self_attn.o_proj",
+      "modality": "text",
+      "values": 6291456,
+      "touched": true,
+      "first_touch_order": 132,
+      "touches": 215,
+      "est_resolve_s": 0.38362536585365853,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.14.mlp.gate_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 133,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.14.mlp.up_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 134,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.14.mlp.down_proj",
+      "modality": "text",
+      "values": 9437184,
+      "touched": true,
+      "first_touch_order": 135,
+      "touches": 215,
+      "est_resolve_s": 0.5754380487804878,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.14.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 136,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.14.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 137,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.15.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 138,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.15.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 139,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.15.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 140,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.15.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 141,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.15.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 142,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.15.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 143,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.15.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 144,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.16.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 145,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.16.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 146,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.16.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 147,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.16.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 148,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.16.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 149,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.16.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 150,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.16.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 151,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.17.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 152,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.17.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 153,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.17.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 154,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.17.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 155,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.17.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 156,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.17.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 157,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.17.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 158,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.18.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 159,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.18.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 160,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.18.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 161,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.18.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 162,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.18.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 163,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.18.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 164,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.18.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 165,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.19.self_attn.q_proj",
+      "modality": "text",
+      "values": 6291456,
+      "touched": true,
+      "first_touch_order": 166,
+      "touches": 215,
+      "est_resolve_s": 0.38362536585365853,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.19.self_attn.o_proj",
+      "modality": "text",
+      "values": 6291456,
+      "touched": true,
+      "first_touch_order": 167,
+      "touches": 215,
+      "est_resolve_s": 0.38362536585365853,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.19.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 168,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.19.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 169,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.19.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 170,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.19.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 171,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.19.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 172,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.20.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 173,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.20.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 174,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.20.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 175,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.20.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 176,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.20.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 177,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.20.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 178,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.20.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 179,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.21.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 180,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.21.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 181,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.21.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 182,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.21.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 183,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.21.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 184,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.21.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 185,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.21.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 186,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.22.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 187,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.22.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 188,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.22.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 189,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.22.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 190,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.22.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 191,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.22.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 192,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.22.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 193,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.23.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 194,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.23.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 195,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.23.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 196,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.23.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 197,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.23.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 198,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.23.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 199,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.23.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 200,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.24.self_attn.q_proj",
+      "modality": "text",
+      "values": 6291456,
+      "touched": true,
+      "first_touch_order": 201,
+      "touches": 215,
+      "est_resolve_s": 0.38362536585365853,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.24.self_attn.o_proj",
+      "modality": "text",
+      "values": 6291456,
+      "touched": true,
+      "first_touch_order": 202,
+      "touches": 215,
+      "est_resolve_s": 0.38362536585365853,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.24.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 203,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.24.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 204,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.24.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 205,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.24.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 206,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.24.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 207,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.25.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 208,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.25.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 209,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.25.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 210,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.25.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 211,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.25.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 212,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.25.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 213,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.25.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 214,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.26.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 215,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.26.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 216,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.26.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 217,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.26.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 218,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.26.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 219,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.26.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 220,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.26.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 221,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.27.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 222,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.27.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 223,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.27.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 224,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.27.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 225,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.27.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 226,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.27.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 227,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.27.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 228,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.28.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 229,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.28.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 230,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.28.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 231,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.28.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 232,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.28.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 233,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.28.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 234,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.28.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 235,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.29.self_attn.q_proj",
+      "modality": "text",
+      "values": 6291456,
+      "touched": true,
+      "first_touch_order": 236,
+      "touches": 215,
+      "est_resolve_s": 0.38362536585365853,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.29.self_attn.o_proj",
+      "modality": "text",
+      "values": 6291456,
+      "touched": true,
+      "first_touch_order": 237,
+      "touches": 215,
+      "est_resolve_s": 0.38362536585365853,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.29.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 238,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.29.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 239,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.29.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 240,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.29.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 241,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.29.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 242,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.30.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 243,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.30.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 244,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.30.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 245,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.30.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 246,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.30.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 247,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.30.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 248,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.30.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 249,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.31.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 250,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.31.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 251,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.31.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 252,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.31.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 253,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.31.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 254,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.31.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 255,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.31.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 256,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.32.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 257,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.32.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 258,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.32.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 259,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.32.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 260,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.32.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 261,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.32.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 262,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.32.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 263,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.33.self_attn.q_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 264,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.33.self_attn.o_proj",
+      "modality": "text",
+      "values": 3145728,
+      "touched": true,
+      "first_touch_order": 265,
+      "touches": 215,
+      "est_resolve_s": 0.19181268292682926,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.33.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 266,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.33.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 267,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.33.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 268,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.33.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 269,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.33.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 270,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.34.self_attn.q_proj",
+      "modality": "text",
+      "values": 6291456,
+      "touched": true,
+      "first_touch_order": 271,
+      "touches": 215,
+      "est_resolve_s": 0.38362536585365853,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.34.self_attn.o_proj",
+      "modality": "text",
+      "values": 6291456,
+      "touched": true,
+      "first_touch_order": 272,
+      "touches": 215,
+      "est_resolve_s": 0.38362536585365853,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.34.mlp.gate_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 273,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.34.mlp.up_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 274,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.34.mlp.down_proj",
+      "modality": "text",
+      "values": 18874368,
+      "touched": true,
+      "first_touch_order": 275,
+      "touches": 215,
+      "est_resolve_s": 1.1508760975609755,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.34.per_layer_input_gate",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 276,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "model.language_model.layers.34.per_layer_projection",
+      "modality": "text",
+      "values": 393216,
+      "touched": true,
+      "first_touch_order": 277,
+      "touches": 215,
+      "est_resolve_s": 0.023976585365853658,
+      "pre_derive": true
+    },
+    {
+      "module": "lm_head",
+      "modality": "text",
+      "values": 0,
+      "touched": true,
+      "first_touch_order": 278,
+      "touches": 215,
+      "est_resolve_s": 0.0,
+      "pre_derive": true
+    },
+    {
+      "module": "model.vision_tower.patch_embedder.input_proj",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.0.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.0.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.0.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.0.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.0.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.0.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.0.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.1.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.1.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.1.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.1.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.1.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.1.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.1.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.2.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.2.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.2.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.2.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.2.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.2.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.2.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.3.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.3.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.3.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.3.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.3.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.3.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.3.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.4.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.4.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.4.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.4.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.4.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.4.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.4.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.5.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.5.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.5.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.5.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.5.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.5.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.5.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.6.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.6.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.6.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.6.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.6.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.6.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.6.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.7.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.7.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.7.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.7.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.7.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.7.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.7.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.8.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.8.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.8.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.8.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.8.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.8.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.8.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.9.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.9.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.9.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.9.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.9.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.9.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.9.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.10.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.10.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.10.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.10.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.10.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.10.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.10.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.11.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.11.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.11.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.11.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.11.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.11.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.11.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.12.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.12.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.12.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.12.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.12.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.12.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.12.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.13.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.13.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.13.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.13.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.13.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.13.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.13.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.14.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.14.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.14.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.14.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.14.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.14.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.14.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.15.self_attn.q_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.15.self_attn.k_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.15.self_attn.v_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.15.self_attn.o_proj.linear",
+      "modality": "vision",
+      "values": 589824,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.035964878048780485,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.15.mlp.gate_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.15.mlp.up_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.vision_tower.encoder.layers.15.mlp.down_proj.linear",
+      "modality": "vision",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.subsample_conv_projection.input_proj_linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.0.feed_forward1.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.0.feed_forward1.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.0.feed_forward2.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.0.feed_forward2.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.0.self_attn.q_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.0.self_attn.k_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.0.self_attn.v_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.0.self_attn.post.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.0.self_attn.relative_k_proj",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.0.lconv1d.linear_start.linear",
+      "modality": "audio",
+      "values": 2097152,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.1278751219512195,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.0.lconv1d.linear_end.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.1.feed_forward1.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.1.feed_forward1.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.1.feed_forward2.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.1.feed_forward2.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.1.self_attn.q_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.1.self_attn.k_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.1.self_attn.v_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.1.self_attn.post.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.1.self_attn.relative_k_proj",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.1.lconv1d.linear_start.linear",
+      "modality": "audio",
+      "values": 2097152,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.1278751219512195,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.1.lconv1d.linear_end.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.2.feed_forward1.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.2.feed_forward1.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.2.feed_forward2.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.2.feed_forward2.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.2.self_attn.q_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.2.self_attn.k_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.2.self_attn.v_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.2.self_attn.post.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.2.self_attn.relative_k_proj",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.2.lconv1d.linear_start.linear",
+      "modality": "audio",
+      "values": 2097152,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.1278751219512195,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.2.lconv1d.linear_end.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.3.feed_forward1.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.3.feed_forward1.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.3.feed_forward2.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.3.feed_forward2.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.3.self_attn.q_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.3.self_attn.k_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.3.self_attn.v_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.3.self_attn.post.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.3.self_attn.relative_k_proj",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.3.lconv1d.linear_start.linear",
+      "modality": "audio",
+      "values": 2097152,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.1278751219512195,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.3.lconv1d.linear_end.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.4.feed_forward1.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.4.feed_forward1.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.4.feed_forward2.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.4.feed_forward2.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.4.self_attn.q_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.4.self_attn.k_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.4.self_attn.v_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.4.self_attn.post.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.4.self_attn.relative_k_proj",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.4.lconv1d.linear_start.linear",
+      "modality": "audio",
+      "values": 2097152,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.1278751219512195,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.4.lconv1d.linear_end.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.5.feed_forward1.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.5.feed_forward1.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.5.feed_forward2.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.5.feed_forward2.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.5.self_attn.q_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.5.self_attn.k_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.5.self_attn.v_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.5.self_attn.post.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.5.self_attn.relative_k_proj",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.5.lconv1d.linear_start.linear",
+      "modality": "audio",
+      "values": 2097152,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.1278751219512195,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.5.lconv1d.linear_end.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.6.feed_forward1.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.6.feed_forward1.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.6.feed_forward2.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.6.feed_forward2.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.6.self_attn.q_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.6.self_attn.k_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.6.self_attn.v_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.6.self_attn.post.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.6.self_attn.relative_k_proj",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.6.lconv1d.linear_start.linear",
+      "modality": "audio",
+      "values": 2097152,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.1278751219512195,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.6.lconv1d.linear_end.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.7.feed_forward1.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.7.feed_forward1.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.7.feed_forward2.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.7.feed_forward2.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.7.self_attn.q_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.7.self_attn.k_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.7.self_attn.v_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.7.self_attn.post.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.7.self_attn.relative_k_proj",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.7.lconv1d.linear_start.linear",
+      "modality": "audio",
+      "values": 2097152,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.1278751219512195,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.7.lconv1d.linear_end.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.8.feed_forward1.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.8.feed_forward1.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.8.feed_forward2.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.8.feed_forward2.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.8.self_attn.q_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.8.self_attn.k_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.8.self_attn.v_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.8.self_attn.post.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.8.self_attn.relative_k_proj",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.8.lconv1d.linear_start.linear",
+      "modality": "audio",
+      "values": 2097152,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.1278751219512195,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.8.lconv1d.linear_end.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.9.feed_forward1.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.9.feed_forward1.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.9.feed_forward2.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.9.feed_forward2.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.9.self_attn.q_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.9.self_attn.k_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.9.self_attn.v_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.9.self_attn.post.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.9.self_attn.relative_k_proj",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.9.lconv1d.linear_start.linear",
+      "modality": "audio",
+      "values": 2097152,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.1278751219512195,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.9.lconv1d.linear_end.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.10.feed_forward1.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.10.feed_forward1.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.10.feed_forward2.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.10.feed_forward2.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.10.self_attn.q_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.10.self_attn.k_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.10.self_attn.v_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.10.self_attn.post.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.10.self_attn.relative_k_proj",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.10.lconv1d.linear_start.linear",
+      "modality": "audio",
+      "values": 2097152,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.1278751219512195,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.10.lconv1d.linear_end.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.11.feed_forward1.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.11.feed_forward1.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.11.feed_forward2.ffw_layer_1.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.11.feed_forward2.ffw_layer_2.linear",
+      "modality": "audio",
+      "values": 4194304,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.255750243902439,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.11.self_attn.q_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.11.self_attn.k_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.11.self_attn.v_proj.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.11.self_attn.post.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.11.self_attn.relative_k_proj",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.11.lconv1d.linear_start.linear",
+      "modality": "audio",
+      "values": 2097152,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.1278751219512195,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.layers.11.lconv1d.linear_end.linear",
+      "modality": "audio",
+      "values": 1048576,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.06393756097560975,
+      "pre_derive": false
+    },
+    {
+      "module": "model.audio_tower.output_proj",
+      "modality": "audio",
+      "values": 1572864,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.09590634146341463,
+      "pre_derive": false
+    },
+    {
+      "module": "model.embed_vision.embedding_projection",
+      "modality": "vision",
+      "values": 1179648,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.07192975609756097,
+      "pre_derive": false
+    },
+    {
+      "module": "model.embed_audio.embedding_projection",
+      "modality": "audio",
+      "values": 2359296,
+      "touched": false,
+      "first_touch_order": null,
+      "touches": 0,
+      "est_resolve_s": 0.14385951219512194,
+      "pre_derive": false
+    }
+  ]
+}

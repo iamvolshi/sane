@@ -1,0 +1,85 @@
+{
+  "what": "hybrid lazy-cache shipping mode, census-first: road map from one instrumented profiling pass; touched text modules pre-derived in census order at boot; vision/audio lazy until modality; states released per section after resolve",
+  "attention": "eager",
+  "roadmap_artifact": "receipts/hybrid-roadmap-dec9.json",
+  "profiling_cost_s": 14.13387228990905,
+  "boot_s": 344.43822088395245,
+  "boot_window_peak_bytes": 26805524992,
+  "boot_window": "reset before seating, read at boot end",
+  "cold_first_token_s": 0.07843182608485222,
+  "resolved_after_first_token": 277,
+  "vision_audio_resolved_on_text": 0,
+  "modules_total": 526,
+  "speed": {
+    "decode_tok_s_median": 15.269011208878316,
+    "prefill_s_median": 0.06869955500587821,
+    "decode_runs": [
+      15.279037482699252,
+      15.258937703222442,
+      15.269011208878316
+    ],
+    "prefill_runs": [
+      0.06843131291680038,
+      0.07048343401402235,
+      0.06869955500587821
+    ]
+  },
+  "matched_A_speed": {
+    "decode_tok_s_median": 15.576159990235617,
+    "prefill_s_median": 0.06818616716191173,
+    "decode_runs": [
+      15.493546640351731,
+      15.576159990235617,
+      15.604466358180156
+    ],
+    "prefill_runs": [
+      0.06926881312392652,
+      0.06769857299514115,
+      0.06818616716191173
+    ]
+  },
+  "speed_ratio_vs_matched_A": 0.9802808406211899,
+  "peak_gpu_bytes": 26805524992,
+  "steady_resident_bytes": 16932374528,
+  "vs_A": {
+    "The capital of France is": {
+      "logit_max_abs_diff": 0.0,
+      "logit_mean_abs_diff": 0.0,
+      "top1_agree": true,
+      "gen_equal": true
+    },
+    "Water is made of hydrogen and": {
+      "logit_max_abs_diff": 0.0,
+      "logit_mean_abs_diff": 0.0,
+      "top1_agree": true,
+      "gen_equal": true
+    },
+    "def fibonacci(n):": {
+      "logit_max_abs_diff": 0.0,
+      "logit_mean_abs_diff": 0.0,
+      "top1_agree": true,
+      "gen_equal": true
+    },
+    "The mitochondria is known as the": {
+      "logit_max_abs_diff": 0.0,
+      "logit_mean_abs_diff": 0.0,
+      "top1_agree": true,
+      "gen_equal": true
+    }
+  },
+  "fallback": "full preload remains the fallback mode (receipts/preload-measure-dec9.json)",
+  "denominator_reconciliation": {
+    "modules_total": 528,
+    "hybrid_linears": 526,
+    "hybrid_embeddings": 2,
+    "embeddings": [
+      "model.language_model.embed_tokens",
+      "model.language_model.embed_tokens_per_layer"
+    ],
+    "note": "528 = 526 HybridLinear + 2 HybridEmbedding. Census touched 279 = 277 linears + 2 embeddings; resolved_after_first_token 277 counts resolved HybridLinears (embeddings resolve at boot). Untouched 249 = 135 audio + 114 vision linears (roadmap identities)."
+  },
+  "memory_disclosure": {
+    "resident_memory_advantage_demonstrated": false,
+    "note": "Steady resident 16,932,374,528 B exceeds dense reference peak class (~10.2 GB); boot-window peak 26,805,524,992 B includes dense model resident during seating plus SANA words plus resolved weights. Hybrid's measured wins are stored form, lazy modality sections, and dense-class warm speed; no resident-memory advantage is claimed. Section state release after resolve is implemented (HybridLinear drops its SanaLinear) but no allocation-level evidence was measured, so no packed-state-release saving is claimed. Sectional tightening is follow-on work."
+  }
+}

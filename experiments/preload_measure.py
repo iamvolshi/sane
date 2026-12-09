@@ -70,7 +70,8 @@ def main():
             pre.append(t1 - t0)
             dec.append(255 / (t2 - t1))
         return {"decode_tok_s_median": float(np.median(dec)),
-                "prefill_s_median": float(np.median(pre))}
+                "prefill_s_median": float(np.median(pre)),
+                "decode_runs": dec, "prefill_runs": pre}
 
     a = run_prompts()
     a_speed = speed()

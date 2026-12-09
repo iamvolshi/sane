@@ -3,8 +3,10 @@
 Verdict: Nemotron 3.5 Bolt E2B runs natively inside SANA end to
 end. Same answers as the original on every tested prompt. The
 model spoke its first free words. Speed is the open cost:
-measured on matched arms, profiled, with the fused operator
-and boot-preload mode as the two speed paths.
+measured on matched arms and profiled. Hybrid lazy-cache is
+the locked shipping default (census-first, measured); full
+boot-preload is the measured fallback; the fused operator
+is an unmeasured follow-on.
 
 ## What runs
 
@@ -88,19 +90,41 @@ attention in all arms.
   tokens/sec under default sdpa attention; eager measures
   14.42 (ratio 0.8213). Ratios inside the A/B/C receipt are
   same-process and claimable.
-- Fused Triton state-resolution matmul (resident-small path):
-  receipts/fused-measure-dec9.json (pending). Target 75% of matched
-  reference = 10.81 tokens/sec (0.75 x 14.416).
+- Hybrid lazy-cache (locked shipping default), measured
+  (receipts/hybrid-measure-dec9.json): census of 279/528
+  modules touched on text (14.1 s profiling pass; road map
+  receipts/hybrid-roadmap-dec9.json); boot 344.4 s with
+  boot-window peak 26,805,524,992 B; cold first token 0.078 s;
+  warm decode 15.27 tokens/sec vs matched A 15.58 (ratio
+  0.9803); logits bit-identical to A on the hybrid path
+  itself (diff 0.0, generations 4/4); steady resident
+  16,932,374,528 B with vision/audio sections still lazy
+  (0 resolved on text). Denominators reconciled in the
+  receipt: 528 = 526 linears + 2 embeddings; touched 279 =
+  277 linears + 2 embeddings. Memory disclosure: no
+  resident-memory advantage is demonstrated (steady 16.9 GB
+  exceeds the dense class; boot peak includes the dense
+  model during seating); hybrid's measured wins are stored
+  form, lazy modality sections, and dense-class warm speed.
+  Section state release is implemented but unmeasured at
+  allocation level, so no release saving is claimed;
+  sectional tightening is follow-on. Full preload remains
+  the fallback.
+- Fused Triton state-resolution matmul: unmeasured follow-on
+  (masked kernel built; no model-level receipt claimed).
+  Target 75% of matched reference = 10.81 tokens/sec
+  (0.75 x 14.416).
 - Boot-preload mode (Darren's ruling), measured
   (receipts/preload-measure-dec9.json): boot resolve 311.6 s
   for 528 modules; decode 15.53 tokens/sec vs matched A 15.51
   in the same process (ratio 1.0013, dense-class decode);
   logits bit-identical to A on all four prompts (diff 0.0),
-  generations 4/4; peak 10,224,164,352 B after releasing the
-  resolve-time second copies (first measurement held them and
-  peaked at 20,408,163,328 B; steady-state resident is the
-  dense-sized 10.22 GB figure, a separate axis from stored
-  size).
+  generations 4/4; post-resolve window peak 10,224,164,352 B
+  (reset after preload). The rerun also held resolve-time
+  second copies during resolve, so its boot-window peak is
+  unmeasured; the first run's 20,408,163,328 B stands as the
+  observed boot-cycle peak evidence. Steady resident after
+  release is dense-sized, a separate axis from stored size.
 
 ## Record layer
 
@@ -116,9 +140,11 @@ attention in all arms.
 
 ## Verification state
 
-- Cain: packing PASS. Deltas 1-4 breaks fixed and
-  re-measured (B1-B5, C1-C4, D1-D2, E1-E6, delta-4 items);
-  delta 5 re-attack pending. Nothing has been pushed; pushes
+- Cain: packing PASS. Deltas 1-6 breaks fixed and
+  re-measured; delta 7 BREAK with H1 genuinely closed
+  (Cain ran the discrimination proof) and the remaining
+  I-items wording/receipt only. Delta 8 re-attack pending on
+  the delta-7 fix commit. Nothing has been pushed; pushes
   wait for Cain PASS.
 - Commits carry fix, harnesses, receipts (local; remote main
   remains 9d94d05 until PASS).
@@ -131,8 +157,11 @@ attention in all arms.
   large reduction numbers belong to derivation/born-in-form,
   not this seating.
 - Resident-small decode speed 2.53 vs 14.42 tokens/sec on
-  matched arms; fused operator and boot-preload are the two
-  measured speed paths, neither conflated with stored size.
+  matched arms. Hybrid lazy-cache is the locked shipping
+  default (measured above; boot-window peak 26.8 GB during
+  seating is its disclosed cost); boot-preload is the
+  measured fallback; the fused operator is an unmeasured
+  follow-on. None is conflated with stored size.
 - Precision fire/trim/record gates at finer grids deferred
   until after this run closes, per GePeTto.
 - Slice-2 record receipt pending incremental-recovery seat.
@@ -152,8 +181,9 @@ attention in all arms.
   transfer in progress, table, manifest, loader, instructions,
   receipts; integrity hashes in receipts/package-integrity-dec9.json).
 - Receipts: ~/workspace/sana-repo/receipts/ (consolidated,
-  Gate A, codec accounting, A/B/C arms, profile, fused (pending),
-  preload, throughput, first-token keepsake, introduction,
-  sampled token, packing equivalence, diagnosis).
+  Gate A, codec accounting, A/B/C arms, profile, hybrid +
+  road map, preload, throughput, first-token keepsake,
+  introduction, sampled token, packing equivalence,
+  diagnosis; fused unmeasured follow-on, no receipt claimed).
 - Code: ~/workspace/sana-repo. Slice-2 seat (stopped):
   ~/workspace/slice2-seat.

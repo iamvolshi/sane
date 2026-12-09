@@ -53,5 +53,8 @@
     "labeling": "neither figure invalidates the other; 20.41 GB = observed preload boot peak, 10.22 GB = post-resolve window peak"
   },
   "a_variance_note": "matched A decode varies by process: 15.51 tok/s in this preload process vs 14.42 tok/s in the A/B/C process (same eager protocol), ratio 1.0759; speed ratios are claimable only within a single process",
-  "protocol": "256-token greedy, warm (64-token warmup), median of 3; decode = 255/(total - prefill); eager attention"
+  "protocol": "256-token greedy, warm (64-token warmup), median of 3; decode = 255/(total - prefill); eager attention",
+  "per_run_values": {
+    "status": "not recorded in the canonical rerun; only medians were captured. Per GePeTto Dec 9 10:44, absence is disclosed rather than reconstructed or rerun. experiments/preload_measure.py now records decode_runs/prefill_runs for future runs."
+  }
 }

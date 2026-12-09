@@ -215,6 +215,8 @@ def main():
                 swap(child, full)
 
     swap(model)
+    del targets  # census refs would keep dense weights alive
+    torch.cuda.empty_cache()
     for name, hy in hybrid_mods.items():
         if name in pre or name == "lm_head":
             hy.resolve()
