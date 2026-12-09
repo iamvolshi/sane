@@ -1,5 +1,9 @@
 """Sealed road map priority sequence (Darren map protection,
-Dec 9, 10:55 AM EST; resealed after Cain delta 8 J1).
+Dec 9, 10:55 AM EST; resealed after Cain delta 8 J1;
+KID reissued kid:sane after the Dec 9 11:43 AM EST rename
+SANA -> SANE, State-Addressed Neural Engineering. Sealed
+payload bytes unchanged; predecessor kid:sana lineage is
+recorded in manifest.json road_map.lineage).
 
 The usage census was minted at translation time into the
 record as a KID-bound entry. This package ships no readable
@@ -30,7 +34,7 @@ import json
 import os
 import zlib
 
-KID = "kid:sana:roadmap:nemotron-3.5-bolt-e2b:20261209"
+KID = "kid:sane:roadmap:nemotron-3.5-bolt-e2b:20261209"
 
 _SEALED_B64 = (
     "eNqdWvlXk2caBQyQsCoF2emMVVaBpqwGBKoDCLgDARRlZiqrbArYACIIMiVSTEWEyFDKIJ1hGxYh"

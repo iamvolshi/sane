@@ -1,4 +1,7 @@
-"""Load SANA Nemotron from this package, standalone.
+"""Load SANE Nemotron from this package, standalone.
+(SANE = State-Addressed Neural Engineering; renamed from
+SANA Dec 9, 2026, 11:43 AM EST. Historical receipts keep
+the original name.)
 
 Usage:
   SANA_WRAPPER_KEY=<hex> python3 loader.py \

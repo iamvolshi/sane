@@ -1,4 +1,20 @@
-# SANA native Nemotron: final report, Dec 9, 2026
+# SANE native Nemotron: final report, Dec 9, 2026
+
+Rename note (Darren, Dec 9, 2026, 11:43 AM EST): SANA is
+renamed SANE, State-Addressed Neural Engineering. Historical
+receipts keep their original text and hashes (provenance).
+The road map KID is reissued as
+kid:sane:roadmap:nemotron-3.5-bolt-e2b:20261209 with
+explicit lineage to its kid:sana predecessor recorded in
+manifest.json. Tested revision vs renamed delivery
+revision: the production-loader fidelity receipt was
+measured on the tested revision (commit 65ff995, kid:sana);
+the rename touches the KID identifier and text only. The
+sealed payload bytes are unchanged (sha256 b39a09c5...),
+loader logic is unchanged, and the seal discrimination
+checks re-pass under kid:sane on the VM. The repo rename
+iamvolshi/sana to iamvolshi/sane happens at push time on
+Cain PASS.
 
 Verdict: Nemotron 3.5 Bolt E2B runs natively inside SANA end to
 end. Same answers as the original on every tested prompt. The

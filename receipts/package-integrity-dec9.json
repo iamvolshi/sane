@@ -36,5 +36,10 @@
     "states_bin_sha256": "db76aa035229241040d18c3f614a43681079c8a06682af050d1b0bc2082a61a0",
     "matches_on_box": true,
     "verified_utc": "2026-12-09T16:03Z"
+  },
+  "manifest_reissue_dec9_1143": {
+    "new_manifest_sha256": "c8da76176080866e91026ce3a03597d7c5fd134a7d27b928abcbaf939c606071",
+    "predecessor_manifest_sha256": "365a41f50259bf14c81927aeea0d00f71ec8361c8e8566cd913536b6b168c58e",
+    "change": "road_map KID kid:sana -> kid:sane + lineage entry (SANE rename); tensors, states.bin, table.npy unchanged; states/table hashes above stand"
   }
 }

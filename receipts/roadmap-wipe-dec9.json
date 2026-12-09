@@ -1,6 +1,6 @@
 {
   "what": "Mission Impossible wipe receipt (resealed, Cain delta 8 J3): priority sequence canonical bytes held in a bytearray, zeroed in place after derivation, then released",
-  "kid": "kid:sana:roadmap:nemotron-3.5-bolt-e2b:20261209",
+  "kid": "kid:sane:roadmap:nemotron-3.5-bolt-e2b:20261209",
   "census_sha256": "c666b33083d4dc3645f4630dadb088225d5278dc28f7bc06b11526798f8491b7",
   "sealed_sequence_sha256": "1579c1cf156c603b14a7f88dc5fcff1dffcc90839276b32c5e1ffcd785bdfb97",
   "sealed_sequence_count": 277,
@@ -20,5 +20,10 @@
     "sequence_reachable_bytes_after_wipe": 0
   },
   "measurement_method": "reachable bytes = len(canonical bytearray) + sum(len(name.encode()) for name in names), measured on the live SealedSequence object before wipe and after wipe. Wipe zeroes every byte of the canonical bytearray in place (verified all-zero in tests/test_roadmap_seal.py::test_wipe_zeroes_payload), clears the name list, drops references, runs gc. RSS read from /proc/self/status VmRSS.",
-  "note": "RSS may not move at this scale (canonical buffer ~13.6 KB, below allocator page granularity; Python retains arenas). The measured guarantee is payload overwrite: canonical bytes read all-zero after wipe, reachable bytes 0. Name strings are transient Python objects released by refcount after list clear; the canonical payload they were parsed from is scrubbed."
+  "note": "RSS may not move at this scale (canonical buffer ~13.6 KB, below allocator page granularity; Python retains arenas). The measured guarantee is payload overwrite: canonical bytes read all-zero after wipe, reachable bytes 0. Name strings are transient Python objects released by refcount after list clear; the canonical payload they were parsed from is scrubbed.",
+  "kid_lineage": {
+    "predecessor_kid": "kid:sana:roadmap:nemotron-3.5-bolt-e2b:20261209",
+    "rename": "SANA -> SANE (State-Addressed Neural Engineering), Darren Dec 9 2026 11:43 AM EST",
+    "note": "Measurement taken under predecessor KID at reseal; re-verified under kid:sane on VM (discrimination checks pass, wipe zeroes payload). Sealed payload bytes unchanged."
+  }
 }
