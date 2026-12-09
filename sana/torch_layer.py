@@ -13,6 +13,51 @@ import torch.nn.functional as F
 from sana.native_layer import RANK_BITS, pack_bits
 
 
+def _block_idx():
+    p = torch.arange(64, dtype=torch.int64)
+    bitpos = p * RANK_BITS
+    wi = bitpos // 64
+    shift = 64 - RANK_BITS - (bitpos % 64)
+    sh_neg = (-shift).clamp(min=0)
+    return {"wi": wi, "shift_pos": shift.clamp(min=0),
+            "sh_neg": sh_neg, "shift_hi": (64 + shift).clamp(min=0),
+            "mask_low": (1 << sh_neg) - 1, "nonneg": shift >= 0}
+
+
+_BLOCK_IDX = _block_idx()
+
+
+def _unpack_values(words: torch.Tensor, v0: int,
+                   count: int) -> torch.Tensor:
+    # Block unpack (Dec 9 optimization): 64 values span exactly
+    # 15 int64 words at 15 bits each, so a static 64-wide index
+    # set unpacks any block with a handful of broadcast ops and
+    # no per-element index tensors. Exact: same field extraction
+    # as the per-element path, including cross-word masking
+    # against arithmetic-shift sign fill.
+    dev = words.device
+    vb = (v0 // 64) * 64
+    nblocks = (v0 - vb + count + 63) // 64
+    w0 = (vb * RANK_BITS) // 64
+    seg = words[w0:w0 + nblocks * 15 + 1]
+    if seg.numel() < nblocks * 15 + 1:
+        pad = nblocks * 15 + 1 - seg.numel()
+        seg = torch.cat([seg, torch.zeros(pad, dtype=torch.int64,
+                                          device=dev)])
+    blocks = seg[:nblocks * 15].reshape(nblocks, 15)
+    nxt = seg[1:nblocks * 15 + 1].reshape(nblocks, 15)
+    idx = {k: v.to(dev) for k, v in _BLOCK_IDX.items()}
+    hi = blocks[:, idx["wi"]]
+    nx = nxt[:, idx["wi"]]
+    mask = (1 << RANK_BITS) - 1
+    ranks = torch.where(
+        idx["nonneg"],
+        (hi >> idx["shift_pos"]) & mask,
+        ((hi << idx["sh_neg"]) & mask) |
+        ((nx >> idx["shift_hi"]) & idx["mask_low"]))
+    return ranks.reshape(-1)[v0 - vb:v0 - vb + count]
+
+
 def _pack_words(packed: bytes) -> torch.Tensor:
     raw = np.frombuffer(packed, dtype=np.uint8)
     pad = (-len(raw)) % 8
@@ -56,7 +101,7 @@ class SanaLinear(nn.Module):
 
     def __init__(self, packed: bytes, shared_table: SharedTable,
                  rows: int, cols: int, bias: torch.Tensor | None = None,
-                 tile_rows: int = 512):
+                 tile_rows: int = 4096):
         super().__init__()
         self.rows, self.cols = rows, cols
         self.tile_rows = tile_rows
@@ -70,33 +115,34 @@ class SanaLinear(nn.Module):
 
     @classmethod
     def from_codes(cls, codes: np.ndarray, shared_table: SharedTable,
-                   bias=None, tile_rows: int = 512):
+                   bias=None, tile_rows: int = 4096):
         rows, cols = codes.shape
         ranks = shared_table.ranks_of(codes)
         packed = pack_bits(ranks.astype(np.uint64), RANK_BITS)
         return cls(packed, shared_table, rows, cols, bias, tile_rows)
 
+    @classmethod
+    def from_shared_words(cls, words: torch.Tensor,
+                          shared_table: SharedTable, rows: int,
+                          cols: int, bias=None, tile_rows: int = 4096):
+        """Seat sharing an existing words buffer (tied lm_head
+        shares embed_tokens words resident once; Cain C2).
+        The buffer must already be on the target device; do not
+        call .cuda() afterwards or _apply duplicates storage."""
+        obj = cls.__new__(cls)
+        nn.Module.__init__(obj)
+        obj.rows, obj.cols = rows, cols
+        obj.tile_rows = tile_rows
+        obj.register_buffer("words", words)
+        obj._shared_table = shared_table
+        obj.bias = nn.Parameter(bias) if bias is not None else None
+        obj._idx_cache = {}
+        return obj
+
     def _tile_weight(self, r0: int, r1: int) -> torch.Tensor:
-        cols = self.cols
-        count = (r1 - r0) * cols
-        pos = torch.arange(count, device=self.words.device,
-                           dtype=torch.int64) * RANK_BITS + r0 * cols * RANK_BITS
-        wi = pos // 64
-        shift = 64 - RANK_BITS - (pos % 64)
-        hi = self.words[wi]
-        nxt = self.words[torch.clamp(wi + 1, max=self.words.numel() - 1)]
-        mask = (1 << RANK_BITS) - 1
-        # int64 shifts are arithmetic: mask the cross-word part to
-        # its low bits before OR-ing, or sign fill corrupts ranks.
-        sh_neg = (-shift).clamp(min=0)
-        mask_low = (1 << sh_neg) - 1
-        ranks = torch.where(
-            shift >= 0,
-            (hi >> shift.clamp(min=0)) & mask,
-            ((hi << sh_neg) & mask) |
-            ((nxt >> (64 + shift).clamp(min=0)) & mask_low))
-        w = self.table[ranks].reshape(r1 - r0, cols)
-        return w
+        ranks = _unpack_values(self.words, r0 * self.cols,
+                               (r1 - r0) * self.cols)
+        return self.table[ranks].reshape(r1 - r0, self.cols)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         out = torch.empty(*x.shape[:-1], self.rows,
@@ -130,7 +176,14 @@ class SanaEmbedding(nn.Module):
                  rows: int, cols: int, scale: float = 1.0):
         super().__init__()
         self.rows, self.cols = rows, cols
-        self.scale = float(scale)
+        # The reference scaled embedding multiplies by the
+        # BF16-rounded scale operand (39.1918... -> 39.25), not
+        # the unrounded Python float. Round once here so the
+        # BF16 multiply below is bit-identical to the reference
+        # (Cain B1, Dec 9). 39.25 is exact in float32, so the
+        # scalar multiply rounds the exact product once to BF16.
+        self.scale = float(torch.tensor(float(scale),
+                                        dtype=torch.bfloat16).float())
         self.register_buffer("words", _pack_words(packed))
         self._shared_table = shared_table
 
@@ -149,23 +202,16 @@ class SanaEmbedding(nn.Module):
     def forward(self, ids: torch.Tensor) -> torch.Tensor:
         flat = ids.reshape(-1)
         cols = self.cols
-        pos = (flat.unsqueeze(1) * cols +
-               torch.arange(cols, device=ids.device)).reshape(-1) * RANK_BITS
-        wi = pos // 64
-        shift = 64 - RANK_BITS - (pos % 64)
-        hi = self.words[wi]
-        nxt = self.words[torch.clamp(wi + 1, max=self.words.numel() - 1)]
-        mask = (1 << RANK_BITS) - 1
-        # int64 shifts are arithmetic: mask the cross-word part to
-        # its low bits before OR-ing, or sign fill corrupts ranks.
-        sh_neg = (-shift).clamp(min=0)
-        mask_low = (1 << sh_neg) - 1
-        ranks = torch.where(
-            shift >= 0,
-            (hi >> shift.clamp(min=0)) & mask,
-            ((hi << sh_neg) & mask) |
-            ((nxt >> (64 + shift).clamp(min=0)) & mask_low))
-        out = self.table[ranks].reshape(*ids.shape, cols).to(torch.bfloat16)
+        # Block unpack per requested row (Dec 9 optimization):
+        # same exact field extraction, broadcast over 64-value
+        # blocks; rows decoded once per unique id.
+        uniq, inv = torch.unique(flat, return_inverse=True)
+        rows_out = []
+        for u in uniq.tolist():
+            ranks = _unpack_values(self.words, u * cols, cols)
+            rows_out.append(self.table[ranks])
+        out = torch.stack(rows_out)[inv].reshape(*ids.shape, cols)
+        out = out.to(torch.bfloat16)
         if self.scale != 1.0:
             out = out * self.scale
         return out

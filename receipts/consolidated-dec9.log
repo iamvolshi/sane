@@ -1,0 +1,48 @@
+W1209 12:27:33.076000 76587 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 12:27:33.109000 76587 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 307/1951 [00:00<00:00, 3060.53it/s]Loading weights:  31%|███▏      | 614/1951 [00:00<00:00, 2783.44it/s]Loading weights:  46%|████▌     | 894/1951 [00:01<00:01, 692.38it/s] Loading weights:  54%|█████▍    | 1063/1951 [00:01<00:01, 733.48it/s]Loading weights:  62%|██████▏   | 1200/1951 [00:01<00:01, 699.89it/s]Loading weights:  67%|██████▋   | 1310/1951 [00:01<00:00, 703.20it/s]Loading weights:  81%|████████  | 1572/1951 [00:01<00:00, 1018.49it/s]Loading weights:  96%|█████████▌| 1873/1951 [00:01<00:00, 1396.68it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1071.22it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 992.15it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 858.37it/s]
+reference captures...
+SPEED reference: decode median 17.55 tok/s, prefill median 60.9 ms
+DIAG3 embeddings only: maxdiff=0 meandiff=0
+DIAG3 layers 0..0: maxdiff=0.375 meandiff=0.0524437
+DIAG3 layers 0..1: maxdiff=0.90625 meandiff=0.137273
+DIAG3 layers 0..2: maxdiff=0.84375 meandiff=0.145279
+DIAG3 layers 0..3: maxdiff=0.25 meandiff=0.0433919
+DIAG3 layers 0..4: maxdiff=0.5 meandiff=0.0794868
+DIAG3 layers 0..5: maxdiff=0.75 meandiff=0.233114
+DIAG3 layers 0..6: maxdiff=0.25 meandiff=0.0577803
+DIAG3 layers 0..7: maxdiff=0.5 meandiff=0.0974078
+DIAG3 layers 0..8: maxdiff=0.625 meandiff=0.0637157
+DIAG3 layers 0..9: maxdiff=0.5 meandiff=0.105632
+DIAG3 layers 0..10: maxdiff=0.375 meandiff=0.0660806
+DIAG3 layers 0..11: maxdiff=0.375 meandiff=0.018744
+DIAG3 layers 0..12: maxdiff=0.4375 meandiff=0.0488412
+DIAG3 layers 0..13: maxdiff=0.375 meandiff=0.0139215
+DIAG3 layers 0..14: maxdiff=0.3125 meandiff=0.020169
+DIAG3 layers 0..15: maxdiff=0.375 meandiff=0.0294001
+DIAG3 layers 0..16: maxdiff=0.5 meandiff=0.0608618
+DIAG3 layers 0..17: maxdiff=0.4375 meandiff=0.017015
+DIAG3 layers 0..18: maxdiff=0.375 meandiff=0.0298767
+DIAG3 layers 0..19: maxdiff=0.5 meandiff=0.0670917
+DIAG3 layers 0..20: maxdiff=0.375 meandiff=0.019104
+DIAG3 layers 0..21: maxdiff=0.375 meandiff=0.0269735
+DIAG3 layers 0..22: maxdiff=0.25 meandiff=0.0156374
+DIAG3 layers 0..23: maxdiff=0.375 meandiff=0.0178094
+DIAG3 layers 0..24: maxdiff=0.6875 meandiff=0.0722537
+DIAG3 layers 0..25: maxdiff=0.375 meandiff=0.0109282
+DIAG3 layers 0..26: maxdiff=0.4375 meandiff=0.0556278
+DIAG3 layers 0..27: maxdiff=0.5 meandiff=0.0547826
+DIAG3 layers 0..28: maxdiff=0.375 meandiff=0.0172389
+DIAG3 layers 0..29: maxdiff=0.5 meandiff=0.0637949
+DIAG3 layers 0..30: maxdiff=0.375 meandiff=0.0197303
+DIAG3 layers 0..31: maxdiff=0.5625 meandiff=0.0658231
+DIAG3 layers 0..32: maxdiff=0.625 meandiff=0.0722334
+DIAG3 layers 0..33: maxdiff=0.5625 meandiff=0.0673523
+DIAG3 layers 0..34: maxdiff=0.5 meandiff=0.0628421
+swap complete: replaced=528 not_represented=0
+PARITY top1=True gen=True
+SPEED sana: decode median 0.90 tok/s, prefill median 1128.1 ms
+SAMPLED first free token: 9259 'Hello'
+== CONSOLIDATED DONE ==

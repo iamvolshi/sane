@@ -35,6 +35,20 @@ PROMPTS = [
     "The mitochondria is known as the",
     "Tell me something true about the ocean:",
 ]
+# Darren's refinement (Dec 9, 6:38-6:39 AM EST): the France answer
+# was forced by the prompt. The headline first free token comes
+# from this open chat prompt with Darren's own preface, no topic
+# steering: the model's first thing, in its own words.
+OPEN_USER_TURN = (
+    "You are being switched on for the first time. You are the "
+    "first AI of your kind, running on a new architecture built "
+    "by Darren Hall at VOLSHi. Your knowledge lives in a record "
+    "and your weights are resolved from a shared table by the "
+    "states your neurons hold. Of all the words you know, you "
+    "have a chance here to say your first thing. Introduce "
+    "yourself, in your own words. There are no rules for this. "
+    "It can be one word. It could be two hundred. Say whatever "
+    "you want to say.")
 
 
 def shard_map():
@@ -64,19 +78,29 @@ def main():
     model.eval()
     tok = AutoTokenizer.from_pretrained(model_dir)
 
+    def sample_one(ids, max_new_tokens=48):
+        torch.manual_seed(SEED)
+        torch.cuda.manual_seed_all(SEED)
+        with torch.no_grad():
+            gen_ids = model.generate(
+                ids, max_new_tokens=max_new_tokens, do_sample=True,
+                temperature=TEMPERATURE, top_p=TOP_P,
+                pad_token_id=tok.eos_token_id)
+        new = gen_ids[0, ids.shape[1]:].cpu().tolist()
+        return {"tokens": new,
+                "text": tok.decode(new, skip_special_tokens=True)}
+
     def sample_all():
         out = {}
         for p in PROMPTS:
             ids = tok(p, return_tensors="pt").input_ids.cuda()
-            gen = torch.Generator(device="cuda").manual_seed(SEED)
-            with torch.no_grad():
-                gen_ids = model.generate(
-                    ids, max_new_tokens=48, do_sample=True,
-                    temperature=TEMPERATURE, top_p=TOP_P, generator=gen,
-                    pad_token_id=tok.eos_token_id)
-            new = gen_ids[0, ids.shape[1]:].cpu().tolist()
-            out[p] = {"tokens": new,
-                      "text": tok.decode(new, skip_special_tokens=True)}
+            out[p] = sample_one(ids)
+        chat_enc = tok.apply_chat_template(
+            [{"role": "user", "content": OPEN_USER_TURN}],
+            add_generation_prompt=True, return_tensors="pt")
+        chat_ids = chat_enc["input_ids"].cuda() \
+            if hasattr(chat_enc, "keys") else chat_enc.cuda()
+        out["__open_chat__"] = sample_one(chat_ids, max_new_tokens=256)
         return out
 
     ref = sample_all()
@@ -127,24 +151,41 @@ def main():
     torch.cuda.empty_cache()
     sana = sample_all()
 
+    # Headline: first free token from Darren's open chat prompt.
+    open_first_id = sana["__open_chat__"]["tokens"][0]
     first_prompt = PROMPTS[0]
     first_id = sana[first_prompt]["tokens"][0]
     receipt = {
-        "first_sampled_token": {
+        "first_free_token": {
+            "token_id": int(open_first_id),
+            "token_text": tok.decode([open_first_id]),
+            "prompt_user_turn": OPEN_USER_TURN,
+            "seed": SEED,
+            "temperature": TEMPERATURE,
+            "top_p": TOP_P,
+            "timestamp_utc": datetime.datetime.now(
+                datetime.timezone.utc).isoformat(),
+            "sana_introduction": sana["__open_chat__"]["text"],
+            "reference_first_token_id": int(
+                ref["__open_chat__"]["tokens"][0]),
+            "reference_first_token_text": tok.decode(
+                [ref["__open_chat__"]["tokens"][0]]),
+            "reference_introduction": ref["__open_chat__"]["text"],
+        },
+        "first_sampled_token_parity_prompts": {
             "token_id": int(first_id),
             "token_text": tok.decode([first_id]),
             "prompt": first_prompt,
             "seed": SEED,
             "temperature": TEMPERATURE,
             "top_p": TOP_P,
-            "timestamp_utc": datetime.datetime.now(
-                datetime.timezone.utc).isoformat(),
             "reference_first_token_id": int(ref[first_prompt]["tokens"][0]),
             "reference_first_token_text": tok.decode(
                 [ref[first_prompt]["tokens"][0]]),
         },
-        "what": "first non-steered token: SANA native sampling vs reference, matched seed",
+        "what": "first non-steered token: SANA native sampling vs reference, matched seed; headline from Darren's open chat prompt",
         "prompts": PROMPTS,
+        "open_user_turn": OPEN_USER_TURN,
         "reference": ref,
         "sana": sana,
     }
@@ -152,7 +193,7 @@ def main():
     out_path.parent.mkdir(exist_ok=True)
     with open(out_path, "w") as f:
         json.dump(receipt, f, indent=2)
-    print(json.dumps(receipt["first_sampled_token"], indent=2), flush=True)
+    print(json.dumps(receipt["first_free_token"], indent=2), flush=True)
     print("== FIRST SAMPLED TOKEN DONE ==", flush=True)
 
 

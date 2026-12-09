@@ -1,0 +1,75 @@
+reference run...
+reference done; swapping in SANA modules...
+{
+  "first_native_token": {
+    "token_id": 7001,
+    "token_text": " France",
+    "prompt": "The capital of France is",
+    "timestamp_utc": "2026-12-09T11:34:53.310687+00:00",
+    "parity_at_moment": {
+      "logit_max_abs_diff": 0.25,
+      "logit_mean_abs_diff": 0.021255016326904297,
+      "top1_agree": true,
+      "gen_tokens_equal": true,
+      "ref_gen_text": " France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is",
+      "sana_gen_text": " France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is"
+    }
+  },
+  "what": "full-model native parity + generation vs original Nemotron operator, matched conditions (BF16, CUDA, greedy)",
+  "table_values": 16633,
+  "table_sha256": "2ca69123f46139c9577f1f103fa59ebfc4bd888f0a302cabda62b603ce7aa7b0",
+  "modules_replaced": 528,
+  "shared_table_storage_verified": true,
+  "shared_table_module_count": 528,
+  "not_represented": [],
+  "stored_form": {
+    "state_bytes_words_padded": 10295009280,
+    "shared_table": {
+      "canonical_table_bytes": 33266,
+      "f32_lookup_buffer_bytes": 66532
+    },
+    "table_allocations": "one canonical table + one f32 lookup buffer, shared by all modules (storage-sharing verified in receipt)",
+    "note": "Stored footprint; peak execution memory reported separately below."
+  },
+  "peak_gpu_bytes": {
+    "reference": 10224064000,
+    "sana": 10981981184
+  },
+  "per_prompt": {
+    "The capital of France is": {
+      "logit_max_abs_diff": 0.25,
+      "logit_mean_abs_diff": 0.021255016326904297,
+      "top1_agree": true,
+      "gen_tokens_equal": true,
+      "ref_gen_text": " France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is",
+      "sana_gen_text": " France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is"
+    },
+    "Water is made of hydrogen and": {
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.059234946966171265,
+      "top1_agree": true,
+      "gen_tokens_equal": true,
+      "ref_gen_text": " made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made",
+      "sana_gen_text": " made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made"
+    },
+    "def fibonacci(n):": {
+      "logit_max_abs_diff": 0.5,
+      "logit_mean_abs_diff": 0.14973998069763184,
+      "top1_agree": true,
+      "gen_tokens_equal": true,
+      "ref_gen_text": "\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:",
+      "sana_gen_text": "\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:"
+    },
+    "The mitochondria is known as the": {
+      "logit_max_abs_diff": 0.625,
+      "logit_mean_abs_diff": 0.2087230682373047,
+      "top1_agree": true,
+      "gen_tokens_equal": true,
+      "ref_gen_text": " following:",
+      "sana_gen_text": " following:"
+    }
+  },
+  "all_top1_agree": true,
+  "all_gen_equal": true,
+  "seconds": 1381.3827210010495
+}

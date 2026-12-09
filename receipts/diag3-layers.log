@@ -1,0 +1,13 @@
+W1209 11:38:04.771000 47650 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 11:38:04.803000 47650 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  15%|█▍        | 291/1951 [00:00<00:00, 2904.51it/s]Loading weights:  30%|██▉       | 582/1951 [00:00<00:00, 2567.58it/s]Loading weights:  43%|████▎     | 842/1951 [00:01<00:01, 587.97it/s] Loading weights:  51%|█████     | 997/1951 [00:01<00:01, 656.19it/s]Loading weights:  58%|█████▊    | 1129/1951 [00:01<00:01, 640.76it/s]Loading weights:  63%|██████▎   | 1235/1951 [00:01<00:01, 614.48it/s]Loading weights:  68%|██████▊   | 1323/1951 [00:01<00:00, 632.73it/s]Loading weights:  84%|████████▍ | 1646/1951 [00:01<00:00, 1087.05it/s]Loading weights:  97%|█████████▋| 1899/1951 [00:02<00:00, 1375.57it/s]Loading weights: 100%|██████████| 1951/1951 [00:02<00:00, 951.69it/s] 
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 895.55it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 858.50it/s]
+reference top1=7001
+swapped embed_tokens scale=39.191835884530846
+swapped embed_tokens_per_layer scale=16.0
+embeddings only: logit maxdiff=0.25 meandiff=0.0163586 top1=7001 agree=True
+layers 0..0: logit maxdiff=0.5 meandiff=0.118079 top1=7001 agree=True
+layers 0..1: logit maxdiff=0.375 meandiff=0.0923519 top1=7001 agree=True
+layers 0..2: logit maxdiff=0.375 meandiff=0.0786285 top1=7001 agree=True
+layers 0..3: logit maxdiff=0.4375 meandiff=0.0447993 top1=7001 agree=True

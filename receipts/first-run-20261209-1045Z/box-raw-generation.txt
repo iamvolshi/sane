@@ -1,0 +1,48 @@
+PROMPT: The capital of France is
+REFERENCE TOKENS: [7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563]
+REFERENCE TEXT:  France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is
+SANA TOKENS: [7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001, 7001]
+SANA TEXT:  France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France France
+
+PROMPT: Water is made of hydrogen and
+REFERENCE TOKENS: [1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603]
+REFERENCE TEXT:  made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made
+SANA TOKENS: [1603, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076, 13076]
+SANA TEXT:  made hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen hydrogen
+
+PROMPT: def fibonacci(n):
+REFERENCE TOKENS: [107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787]
+REFERENCE TEXT: 
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+SANA TOKENS: [236769, 236749, 1473, 236769, 236769, 236769, 236769, 236769, 1473, 236769, 236769, 236769, 236769, 236769, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770, 236770]
+SANA TEXT: (n):((((():(((((1111111111111111111111111111111111
+
+PROMPT: The mitochondria is known as the
+REFERENCE TOKENS: [2269, 236787, 106]
+REFERENCE TEXT:  following:
+SANA TOKENS: [66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673, 66673]
+SANA TEXT:  mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria mitochondria
+

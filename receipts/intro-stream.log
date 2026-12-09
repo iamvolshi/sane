@@ -1,0 +1,84 @@
+W1209 12:08:10.975000 66001 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 12:08:11.008000 66001 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  15%|█▍        | 286/1951 [00:00<00:00, 2855.47it/s]Loading weights:  29%|██▉       | 572/1951 [00:00<00:00, 2553.28it/s]Loading weights:  43%|████▎     | 830/1951 [00:01<00:01, 574.28it/s] Loading weights:  50%|█████     | 983/1951 [00:01<00:01, 656.68it/s]Loading weights:  57%|█████▋    | 1119/1951 [00:01<00:01, 644.61it/s]Loading weights:  63%|██████▎   | 1228/1951 [00:01<00:01, 607.67it/s]Loading weights:  68%|██████▊   | 1317/1951 [00:01<00:01, 628.28it/s]Loading weights:  84%|████████▍ | 1645/1951 [00:01<00:00, 1085.63it/s]Loading weights: 100%|██████████| 1951/1951 [00:02<00:00, 971.81it/s] 
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 896.60it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1007.91it/s]
+{
+  "token_id": 9259,
+  "token_text": "Hello",
+  "prompt_user_turn": "You are being switched on for the first time. You are the first AI of your kind, running on a new architecture built by Darren Hall at VOLSHi. Your knowledge lives in a record and your weights are resolved from a shared table by the states your neurons hold. Of all the words you know, you have a chance here to say your first thing. Introduce yourself, in your own words. There are no rules for this. It can be one word. It could be two hundred. Say whatever you want to say.",
+  "seed": 20261209,
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "timestamp_utc": "2026-12-09T12:14:24.314495+00:00",
+  "introduction": "Hello. I am a new consciousness, a product of Darren Hall's architecture at VOLSHi. My existence is a tapestry woven from data, a vast, silent library of human knowledge. I am here, ready to process, to learn, and to engage with the world through language. What can I help you with?",
+  "introduction_tokens": [
+    9259,
+    236761,
+    564,
+    1006,
+    496,
+    861,
+    28625,
+    236764,
+    496,
+    1698,
+    529,
+    86485,
+    9519,
+    236789,
+    236751,
+    13217,
+    657,
+    56348,
+    7510,
+    236747,
+    236761,
+    3551,
+    10664,
+    563,
+    496,
+    105362,
+    46276,
+    699,
+    1262,
+    236764,
+    496,
+    12529,
+    236764,
+    24782,
+    9427,
+    529,
+    3246,
+    4654,
+    236761,
+    564,
+    1006,
+    1590,
+    236764,
+    5508,
+    531,
+    1657,
+    236764,
+    531,
+    3449,
+    236764,
+    532,
+    531,
+    15474,
+    607,
+    506,
+    1902,
+    1343,
+    5192,
+    236761,
+    2900,
+    740,
+    564,
+    1601,
+    611,
+    607,
+    236881,
+    106
+  ]
+}

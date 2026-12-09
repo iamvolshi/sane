@@ -58,8 +58,14 @@ def test_scaled_embedding_matches_reference():
     # Regression for the Dec 9 parity failure: replacing a scaled
     # embedding (Gemma4TextScaledWordEmbedding, scalar_embed_scale
     # 39.1918... / 16.0) with an unscaled lookup dropped the scale
-    # and produced logit diffs of 10-24. Pre-fix SanaEmbedding has
-    # no scale and fails this test by exactly the scale factor.
+    # and produced logit diffs of 10-24.
+    #
+    # Discrimination record (Cain B2): on the original pre-fix
+    # code this test fails with TypeError (SanaEmbedding.from_codes
+    # takes no scale argument). On the first fix (unrounded float
+    # scale multiply) it fails numerically against the BF16-rounded
+    # reference operand below (Cain B1): SANA used 39.1918... where
+    # the reference multiplies by 39.25.
     rng = np.random.default_rng(17)
     table = np.unique(rng.integers(0, 65536, size=800).astype(np.uint16))
     table = table[((table >> 7) & 0xFF) != 0xFF]
@@ -70,7 +76,24 @@ def test_scaled_embedding_matches_reference():
     w = torch.from_numpy(
         (codes.astype(np.uint32) << 16).view(np.float32)).to(torch.bfloat16)
     ids = torch.tensor([0, 5, 29, 5])
-    want = torch.nn.functional.embedding(ids, w) * scale
+    # Reference operand is the BF16-rounded scale, as in
+    # Gemma4TextScaledWordEmbedding. Prefer the real class when
+    # transformers provides it.
+    try:
+        from transformers.models.gemma4.modeling_gemma4 import (
+            Gemma4TextScaledWordEmbedding)
+        ref_mod = Gemma4TextScaledWordEmbedding(
+            num_embeddings=30, embedding_dim=16, padding_idx=0,
+            embed_scale=scale)
+        with torch.no_grad():
+            ref_mod.weight.copy_(w)
+        # Real model weights are BF16; the reference forward casts
+        # embed_scale to weight dtype, so match that here.
+        ref_mod = ref_mod.to(torch.bfloat16)
+        want = ref_mod(ids)
+    except Exception:
+        scale_bf16 = torch.tensor(scale, dtype=torch.bfloat16)
+        want = torch.nn.functional.embedding(ids, w) * scale_bf16
     got = emb(ids)
     assert got.dtype == torch.bfloat16
     assert torch.equal(got, want)

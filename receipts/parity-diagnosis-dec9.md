@@ -93,3 +93,20 @@ console read in this receipt). Well above the $5 escalation line.
 - First sampled (non-steered) token capture queued after diag3.
 - Correction to Cain for targeted delta review per GePeTto 6:14 AM.
   Nothing pushed; claims held for Cain PASS.
+
+## Correction (Cain B1, Dec 9)
+
+The claim above that the scale multiply matched "the reference
+operator's rounding" was false for the scale operand: the first
+fix multiplied by the unrounded float scale (39.1918...), while
+the reference Gemma4TextScaledWordEmbedding multiplies by the
+BF16-rounded scale (39.25). The corrected SanaEmbedding rounds
+the scale to BF16 at init. Numerical discrimination against the
+actual Gemma4TextScaledWordEmbedding: pre-fix output differs,
+post-fix output is bit-identical. Diag3 on the corrected
+operator: embeddings-only logit diff exactly 0.0; residual
+diffs enter through Linear accumulation dtype and order
+(float32 vs BF16, tile order), max 0.90625 across 35 cumulative
+steps, no diverging layer. Timestamps in first-token receipts
+are receipt-build times (receipt_built_utc), not generation
+times.

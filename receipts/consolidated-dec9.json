@@ -1,0 +1,2592 @@
+{
+  "table_values": 16633,
+  "table_sha256": "2ca69123f46139c9577f1f103fa59ebfc4bd888f0a302cabda62b603ce7aa7b0",
+  "speed_reference": {
+    "prompt": "The capital of France is",
+    "tokens": 256,
+    "runs": [
+      {
+        "prefill_s": 0.06093647005036473,
+        "total_s": 14.605760131031275,
+        "decode_tok_s": 17.53201042128019
+      },
+      {
+        "prefill_s": 0.06087567494250834,
+        "total_s": 14.566509454976767,
+        "decode_tok_s": 17.579376666118876
+      },
+      {
+        "prefill_s": 0.061331868171691895,
+        "total_s": 14.589152271859348,
+        "decode_tok_s": 17.552529761124546
+      }
+    ],
+    "decode_tok_s_median": 17.552529761124546,
+    "prefill_s_median": 0.06093647005036473
+  },
+  "diag3": [
+    {
+      "step": "embeddings only",
+      "logit_max_abs_diff": 0.0,
+      "logit_mean_abs_diff": 0.0
+    },
+    {
+      "step": "layers 0..0",
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.052443742752075195
+    },
+    {
+      "step": "layers 0..1",
+      "logit_max_abs_diff": 0.90625,
+      "logit_mean_abs_diff": 0.13727319240570068
+    },
+    {
+      "step": "layers 0..2",
+      "logit_max_abs_diff": 0.84375,
+      "logit_mean_abs_diff": 0.14527904987335205
+    },
+    {
+      "step": "layers 0..3",
+      "logit_max_abs_diff": 0.25,
+      "logit_mean_abs_diff": 0.04339194297790527
+    },
+    {
+      "step": "layers 0..4",
+      "logit_max_abs_diff": 0.5,
+      "logit_mean_abs_diff": 0.07948684692382812
+    },
+    {
+      "step": "layers 0..5",
+      "logit_max_abs_diff": 0.75,
+      "logit_mean_abs_diff": 0.23311448097229004
+    },
+    {
+      "step": "layers 0..6",
+      "logit_max_abs_diff": 0.25,
+      "logit_mean_abs_diff": 0.05778026580810547
+    },
+    {
+      "step": "layers 0..7",
+      "logit_max_abs_diff": 0.5,
+      "logit_mean_abs_diff": 0.09740781784057617
+    },
+    {
+      "step": "layers 0..8",
+      "logit_max_abs_diff": 0.625,
+      "logit_mean_abs_diff": 0.06371569633483887
+    },
+    {
+      "step": "layers 0..9",
+      "logit_max_abs_diff": 0.5,
+      "logit_mean_abs_diff": 0.10563158988952637
+    },
+    {
+      "step": "layers 0..10",
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.06608057022094727
+    },
+    {
+      "step": "layers 0..11",
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.01874399185180664
+    },
+    {
+      "step": "layers 0..12",
+      "logit_max_abs_diff": 0.4375,
+      "logit_mean_abs_diff": 0.048841238021850586
+    },
+    {
+      "step": "layers 0..13",
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.013921499252319336
+    },
+    {
+      "step": "layers 0..14",
+      "logit_max_abs_diff": 0.3125,
+      "logit_mean_abs_diff": 0.02016901969909668
+    },
+    {
+      "step": "layers 0..15",
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.029400110244750977
+    },
+    {
+      "step": "layers 0..16",
+      "logit_max_abs_diff": 0.5,
+      "logit_mean_abs_diff": 0.060861825942993164
+    },
+    {
+      "step": "layers 0..17",
+      "logit_max_abs_diff": 0.4375,
+      "logit_mean_abs_diff": 0.01701498031616211
+    },
+    {
+      "step": "layers 0..18",
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.029876708984375
+    },
+    {
+      "step": "layers 0..19",
+      "logit_max_abs_diff": 0.5,
+      "logit_mean_abs_diff": 0.06709170341491699
+    },
+    {
+      "step": "layers 0..20",
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.01910400390625
+    },
+    {
+      "step": "layers 0..21",
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.026973485946655273
+    },
+    {
+      "step": "layers 0..22",
+      "logit_max_abs_diff": 0.25,
+      "logit_mean_abs_diff": 0.01563739776611328
+    },
+    {
+      "step": "layers 0..23",
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.017809391021728516
+    },
+    {
+      "step": "layers 0..24",
+      "logit_max_abs_diff": 0.6875,
+      "logit_mean_abs_diff": 0.07225370407104492
+    },
+    {
+      "step": "layers 0..25",
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.010928153991699219
+    },
+    {
+      "step": "layers 0..26",
+      "logit_max_abs_diff": 0.4375,
+      "logit_mean_abs_diff": 0.05562782287597656
+    },
+    {
+      "step": "layers 0..27",
+      "logit_max_abs_diff": 0.5,
+      "logit_mean_abs_diff": 0.05478262901306152
+    },
+    {
+      "step": "layers 0..28",
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.017238855361938477
+    },
+    {
+      "step": "layers 0..29",
+      "logit_max_abs_diff": 0.5,
+      "logit_mean_abs_diff": 0.06379485130310059
+    },
+    {
+      "step": "layers 0..30",
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.019730329513549805
+    },
+    {
+      "step": "layers 0..31",
+      "logit_max_abs_diff": 0.5625,
+      "logit_mean_abs_diff": 0.06582307815551758
+    },
+    {
+      "step": "layers 0..32",
+      "logit_max_abs_diff": 0.625,
+      "logit_mean_abs_diff": 0.07223343849182129
+    },
+    {
+      "step": "layers 0..33",
+      "logit_max_abs_diff": 0.5625,
+      "logit_mean_abs_diff": 0.067352294921875
+    },
+    {
+      "step": "layers 0..34",
+      "logit_max_abs_diff": 0.5,
+      "logit_mean_abs_diff": 0.06284213066101074
+    }
+  ],
+  "modules_replaced": 528,
+  "shared_table_storage_verified": true,
+  "shared_table_module_count": 528,
+  "not_represented": [],
+  "stored_form": {
+    "state_bytes_words_padded": 10295009280,
+    "shared_table": {
+      "canonical_table_bytes": 33266,
+      "f32_lookup_buffer_bytes": 66532
+    },
+    "dense_retained_bytes": 32558144,
+    "dense_retained": [
+      {
+        "tensor": "model.vision_tower.patch_embedder.position_embedding_table",
+        "bytes": 31457280,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.0.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.0.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.0.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.0.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.0.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.0.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.1.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.1.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.1.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.1.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.1.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.1.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.2.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.2.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.2.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.2.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.2.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.2.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.3.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.3.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.3.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.3.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.3.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.3.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.4.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.4.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.4.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.4.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.4.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.4.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.5.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.5.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.5.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.5.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.5.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.5.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.6.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.6.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.6.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.6.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.6.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.6.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.7.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.7.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.7.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.7.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.7.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.7.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.8.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.8.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.8.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.8.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.8.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.8.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.9.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.9.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.9.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.9.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.9.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.9.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.10.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.10.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.10.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.10.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.10.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.10.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.11.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.11.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.11.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.11.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.11.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.11.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.12.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.12.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.12.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.12.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.12.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.12.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.13.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.13.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.13.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.13.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.13.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.13.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.14.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.14.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.14.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.14.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.14.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.14.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.15.self_attn.q_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.15.self_attn.k_norm.weight",
+        "bytes": 128,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.15.input_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.15.post_attention_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.15.pre_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.vision_tower.encoder.layers.15.post_feedforward_layernorm.weight",
+        "bytes": 1536,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.0.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.0.self_attn.k_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.0.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.0.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.0.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.0.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.0.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.1.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.1.self_attn.k_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.1.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.1.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.1.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.1.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.1.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.2.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.2.self_attn.k_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.2.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.2.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.2.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.2.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.2.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.3.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.3.self_attn.k_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.3.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.3.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.3.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.3.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.3.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.4.self_attn.q_norm.weight",
+        "bytes": 1024,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.4.self_attn.k_norm.weight",
+        "bytes": 1024,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.4.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.4.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.4.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.4.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.4.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.5.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.5.self_attn.k_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.5.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.5.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.5.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.5.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.5.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.6.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.6.self_attn.k_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.6.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.6.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.6.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.6.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.6.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.7.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.7.self_attn.k_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.7.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.7.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.7.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.7.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.7.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.8.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.8.self_attn.k_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.8.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.8.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.8.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.8.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.8.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.9.self_attn.q_norm.weight",
+        "bytes": 1024,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.9.self_attn.k_norm.weight",
+        "bytes": 1024,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.9.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.9.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.9.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.9.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.9.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.10.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.10.self_attn.k_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.10.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.10.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.10.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.10.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.10.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.11.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.11.self_attn.k_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.11.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.11.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.11.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.11.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.11.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.12.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.12.self_attn.k_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.12.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.12.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.12.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.12.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.12.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.13.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.13.self_attn.k_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.13.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.13.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.13.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.13.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.13.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.14.self_attn.q_norm.weight",
+        "bytes": 1024,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.14.self_attn.k_norm.weight",
+        "bytes": 1024,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.14.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.14.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.14.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.14.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.14.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.15.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.15.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.15.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.15.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.15.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.15.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.16.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.16.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.16.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.16.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.16.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.16.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.17.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.17.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.17.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.17.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.17.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.17.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.18.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.18.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.18.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.18.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.18.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.18.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.19.self_attn.q_norm.weight",
+        "bytes": 1024,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.19.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.19.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.19.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.19.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.19.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.20.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.20.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.20.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.20.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.20.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.20.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.21.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.21.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.21.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.21.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.21.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.21.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.22.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.22.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.22.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.22.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.22.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.22.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.23.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.23.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.23.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.23.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.23.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.23.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.24.self_attn.q_norm.weight",
+        "bytes": 1024,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.24.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.24.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.24.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.24.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.24.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.25.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.25.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.25.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.25.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.25.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.25.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.26.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.26.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.26.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.26.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.26.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.26.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.27.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.27.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.27.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.27.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.27.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.27.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.28.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.28.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.28.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.28.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.28.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.28.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.29.self_attn.q_norm.weight",
+        "bytes": 1024,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.29.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.29.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.29.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.29.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.29.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.30.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.30.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.30.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.30.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.30.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.30.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.31.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.31.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.31.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.31.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.31.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.31.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.32.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.32.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.32.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.32.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.32.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.32.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.33.self_attn.q_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.33.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.33.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.33.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.33.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.33.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.34.self_attn.q_norm.weight",
+        "bytes": 1024,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.34.input_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.34.post_attention_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.34.pre_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.34.post_feedforward_layernorm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.layers.34.post_per_layer_input_norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.norm.weight",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.language_model.per_layer_projection_norm.weight",
+        "bytes": 512,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.subsample_conv_projection.layer0.conv.weight",
+        "bytes": 2304,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.subsample_conv_projection.layer0.norm.weight",
+        "bytes": 256,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.subsample_conv_projection.layer1.conv.weight",
+        "bytes": 73728,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.subsample_conv_projection.layer1.norm.weight",
+        "bytes": 64,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.0.feed_forward1.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.0.feed_forward1.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.0.feed_forward2.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.0.feed_forward2.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.0.self_attn.per_dim_scale",
+        "bytes": 256,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.0.lconv1d.depthwise_conv1d.weight",
+        "bytes": 10240,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.0.lconv1d.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.0.lconv1d.conv_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.0.norm_pre_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.0.norm_post_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.0.norm_out.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.1.feed_forward1.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.1.feed_forward1.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.1.feed_forward2.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.1.feed_forward2.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.1.self_attn.per_dim_scale",
+        "bytes": 256,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.1.lconv1d.depthwise_conv1d.weight",
+        "bytes": 10240,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.1.lconv1d.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.1.lconv1d.conv_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.1.norm_pre_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.1.norm_post_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.1.norm_out.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.2.feed_forward1.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.2.feed_forward1.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.2.feed_forward2.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.2.feed_forward2.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.2.self_attn.per_dim_scale",
+        "bytes": 256,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.2.lconv1d.depthwise_conv1d.weight",
+        "bytes": 10240,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.2.lconv1d.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.2.lconv1d.conv_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.2.norm_pre_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.2.norm_post_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.2.norm_out.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.3.feed_forward1.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.3.feed_forward1.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.3.feed_forward2.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.3.feed_forward2.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.3.self_attn.per_dim_scale",
+        "bytes": 256,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.3.lconv1d.depthwise_conv1d.weight",
+        "bytes": 10240,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.3.lconv1d.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.3.lconv1d.conv_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.3.norm_pre_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.3.norm_post_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.3.norm_out.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.4.feed_forward1.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.4.feed_forward1.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.4.feed_forward2.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.4.feed_forward2.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.4.self_attn.per_dim_scale",
+        "bytes": 256,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.4.lconv1d.depthwise_conv1d.weight",
+        "bytes": 10240,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.4.lconv1d.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.4.lconv1d.conv_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.4.norm_pre_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.4.norm_post_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.4.norm_out.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.5.feed_forward1.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.5.feed_forward1.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.5.feed_forward2.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.5.feed_forward2.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.5.self_attn.per_dim_scale",
+        "bytes": 256,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.5.lconv1d.depthwise_conv1d.weight",
+        "bytes": 10240,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.5.lconv1d.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.5.lconv1d.conv_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.5.norm_pre_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.5.norm_post_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.5.norm_out.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.6.feed_forward1.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.6.feed_forward1.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.6.feed_forward2.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.6.feed_forward2.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.6.self_attn.per_dim_scale",
+        "bytes": 256,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.6.lconv1d.depthwise_conv1d.weight",
+        "bytes": 10240,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.6.lconv1d.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.6.lconv1d.conv_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.6.norm_pre_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.6.norm_post_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.6.norm_out.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.7.feed_forward1.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.7.feed_forward1.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.7.feed_forward2.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.7.feed_forward2.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.7.self_attn.per_dim_scale",
+        "bytes": 256,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.7.lconv1d.depthwise_conv1d.weight",
+        "bytes": 10240,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.7.lconv1d.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.7.lconv1d.conv_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.7.norm_pre_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.7.norm_post_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.7.norm_out.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.8.feed_forward1.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.8.feed_forward1.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.8.feed_forward2.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.8.feed_forward2.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.8.self_attn.per_dim_scale",
+        "bytes": 256,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.8.lconv1d.depthwise_conv1d.weight",
+        "bytes": 10240,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.8.lconv1d.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.8.lconv1d.conv_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.8.norm_pre_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.8.norm_post_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.8.norm_out.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.9.feed_forward1.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.9.feed_forward1.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.9.feed_forward2.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.9.feed_forward2.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.9.self_attn.per_dim_scale",
+        "bytes": 256,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.9.lconv1d.depthwise_conv1d.weight",
+        "bytes": 10240,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.9.lconv1d.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.9.lconv1d.conv_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.9.norm_pre_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.9.norm_post_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.9.norm_out.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.10.feed_forward1.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.10.feed_forward1.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.10.feed_forward2.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.10.feed_forward2.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.10.self_attn.per_dim_scale",
+        "bytes": 256,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.10.lconv1d.depthwise_conv1d.weight",
+        "bytes": 10240,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.10.lconv1d.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.10.lconv1d.conv_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.10.norm_pre_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.10.norm_post_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.10.norm_out.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.11.feed_forward1.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.11.feed_forward1.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.11.feed_forward2.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.11.feed_forward2.post_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.11.self_attn.per_dim_scale",
+        "bytes": 256,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.11.lconv1d.depthwise_conv1d.weight",
+        "bytes": 10240,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.11.lconv1d.pre_layer_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.11.lconv1d.conv_norm.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.11.norm_pre_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.11.norm_post_attn.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.layers.11.norm_out.weight",
+        "bytes": 2048,
+        "dtype": "torch.bfloat16"
+      },
+      {
+        "tensor": "model.audio_tower.output_proj.bias",
+        "bytes": 3072,
+        "dtype": "torch.bfloat16"
+      }
+    ]
+  },
+  "peak_gpu_bytes": {
+    "reference": 10224130560,
+    "sana": 11786763264
+  },
+  "per_prompt": {
+    "The capital of France is": {
+      "logit_max_abs_diff": 0.5,
+      "logit_mean_abs_diff": 0.08248519897460938,
+      "top1_agree": true,
+      "gen_tokens_equal": true,
+      "ref_gen_text": " France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is",
+      "sana_gen_text": " France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is"
+    },
+    "Water is made of hydrogen and": {
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.07905745506286621,
+      "top1_agree": true,
+      "gen_tokens_equal": true,
+      "ref_gen_text": " made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made",
+      "sana_gen_text": " made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made"
+    },
+    "def fibonacci(n):": {
+      "logit_max_abs_diff": 0.4375,
+      "logit_mean_abs_diff": 0.06363534927368164,
+      "top1_agree": true,
+      "gen_tokens_equal": true,
+      "ref_gen_text": "\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:",
+      "sana_gen_text": "\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:"
+    },
+    "The mitochondria is known as the": {
+      "logit_max_abs_diff": 0.375,
+      "logit_mean_abs_diff": 0.04450881481170654,
+      "top1_agree": true,
+      "gen_tokens_equal": true,
+      "ref_gen_text": " following:",
+      "sana_gen_text": " following:"
+    }
+  },
+  "all_top1_agree": true,
+  "all_gen_equal": true,
+  "speed_sana": {
+    "prompt": "The capital of France is",
+    "tokens": 256,
+    "runs": [
+      {
+        "prefill_s": 1.1280805000569671,
+        "total_s": 285.85599605506286,
+        "decode_tok_s": 0.8955918477573274
+      },
+      {
+        "prefill_s": 1.129817629000172,
+        "total_s": 285.4818239628803,
+        "decode_tok_s": 0.8967758071683319
+      },
+      {
+        "prefill_s": 1.1007595180999488,
+        "total_s": 278.9431908300612,
+        "decode_tok_s": 0.9177863827202339
+      }
+    ],
+    "decode_tok_s_median": 0.8967758071683319,
+    "prefill_s_median": 1.1280805000569671
+  },
+  "receipt_built_utc": "2026-12-09T12:56:55.653373+00:00"
+}

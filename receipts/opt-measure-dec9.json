@@ -1,0 +1,52 @@
+{
+  "what": "optimization step 1: block-unpack tile decode (static 64-value blocks, no per-element index tensors), tile_rows 4096, lm_head shares embed_tokens words resident once",
+  "modules_replaced": 528,
+  "tied_words_shared": true,
+  "tied_words_bytes_saved": 754974720,
+  "parity": {
+    "The capital of France is": {
+      "logit_max_abs_diff": 0.9375,
+      "logit_mean_abs_diff": 0.09059882164001465,
+      "top1_agree": true,
+      "gen_equal": true
+    },
+    "Water is made of hydrogen and": {
+      "logit_max_abs_diff": 0.625,
+      "logit_mean_abs_diff": 0.28445449471473694,
+      "top1_agree": true,
+      "gen_equal": true
+    },
+    "def fibonacci(n):": {
+      "logit_max_abs_diff": 0.625,
+      "logit_mean_abs_diff": 0.21460139751434326,
+      "top1_agree": true,
+      "gen_equal": true
+    },
+    "The mitochondria is known as the": {
+      "logit_max_abs_diff": 0.5625,
+      "logit_mean_abs_diff": 0.20135414600372314,
+      "top1_agree": true,
+      "gen_equal": true
+    }
+  },
+  "all_top1_agree": true,
+  "all_gen_equal": true,
+  "peak_gpu_bytes_sana": 10583266304,
+  "peak_window": "after swap, before SANA parity prompts; reset before parity prompts, read after",
+  "speed_sana": {
+    "decode_tok_s_runs": [
+      2.4614391991541247,
+      2.4538340273522294,
+      2.4408588750595777
+    ],
+    "decode_tok_s_median": 2.4538340273522294,
+    "prefill_s_runs": [
+      0.4166025579907,
+      0.4176012729294598,
+      0.41748853400349617
+    ],
+    "prefill_s_median": 0.41748853400349617
+  },
+  "speed_reference_median_tok_s": 17.552529761124546,
+  "compute_asymmetry": "SanaLinear accumulates in float32; reference linear computes in BF16. Speed comparison carries that asymmetry."
+}

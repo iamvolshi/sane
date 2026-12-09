@@ -93,77 +93,120 @@ def main():
     replaced = 0
     state_bytes = 0
     not_represented = []
-    tied_codes = {}  # id(Parameter) -> codes, for tied weights (lm_head)
+    # Pass 1 (Cain B3): collect tied-weight codes before any
+    # replacement, so seating never depends on visit order.
+    tied_codes = {}  # id(Parameter) -> codes
+    for mname, mod in model.named_modules():
+        if isinstance(mod, (nn.Linear, nn.Embedding)):
+            wname = mname + ".weight"
+            if wname in shard_map and shard_map[wname][1]["dtype"] == "BF16":
+                tied_codes[id(mod.weight)] = read_safetensors_tensor(
+                    shard_map[wname][0], wname)
+    replaced_param_ids = set()
+
+    def seat_linear(module, name, child, codes, wname):
+        nonlocal replaced, state_bytes
+        bias = child.bias.detach().clone() if child.bias is not None else None
+        sana = SanaLinear.from_codes(codes, shared, bias=bias)
+        state_bytes += len(sana.words.numpy().tobytes())
+        replaced_param_ids.add(id(child.weight))
+        if child.bias is not None:
+            replaced_param_ids.add(id(child.bias))
+        setattr(module, name, sana.cuda())
+        replaced += 1
+
     def swap(module, prefix=""):
         nonlocal replaced, state_bytes
         for name, child in list(module.named_children()):
             full = f"{prefix}{name}"
             wname = full + ".weight"
-            if isinstance(child, nn.Linear) and wname not in shard_map \
-                    and id(child.weight) in tied_codes:
-                # Tied weight (lm_head shares embed_tokens weight):
-                # seat from the same codes so the head also resolves
-                # natively and no dense copy stays resident.
+            if isinstance(child, nn.Linear):
                 if type(child).forward is not nn.Linear.forward:
                     not_represented.append(
                         {"tensor": wname,
                          "reason": f"custom Linear forward {type(child).__name__}"})
                     continue
-                codes = tied_codes[id(child.weight)]
-                bias = child.bias.detach().clone() if child.bias is not None else None
-                sana = SanaLinear.from_codes(codes, shared, bias=bias)
-                state_bytes += len(sana.words.numpy().tobytes())
-                setattr(module, name, sana.cuda())
-                replaced += 1
-                continue
-            if isinstance(child, nn.Linear) and wname in shard_map:
-                shard, meta = shard_map[wname]
-                if meta["dtype"] != "BF16":
-                    not_represented.append({"tensor": wname, "dtype": meta["dtype"]})
-                    continue
-                # Preserve operator semantics: only replace modules
-                # whose forward is the plain nn.Linear forward. A
-                # subclass with custom forward behavior would be
-                # silently changed by replacement (Dec 9 defect
-                # class); record it instead of replacing.
-                if type(child).forward is not nn.Linear.forward:
+                if wname in shard_map:
+                    shard, meta = shard_map[wname]
+                    if meta["dtype"] != "BF16":
+                        not_represented.append(
+                            {"tensor": wname, "dtype": meta["dtype"]})
+                        continue
+                    seat_linear(module, name, child,
+                                tied_codes[id(child.weight)], wname)
+                elif id(child.weight) in tied_codes:
+                    # Tied weight (lm_head shares embed_tokens
+                    # weight): seat from the same codes.
+                    seat_linear(module, name, child,
+                                tied_codes[id(child.weight)], wname)
+                else:
                     not_represented.append(
                         {"tensor": wname,
-                         "reason": f"custom Linear forward {type(child).__name__}"})
+                         "reason": "weight absent from checkpoint and untied"})
                     continue
-                codes = read_safetensors_tensor(shard, wname)
-                bias = child.bias.detach().clone() if child.bias is not None else None
-                sana = SanaLinear.from_codes(codes, shared, bias=bias)
-                state_bytes += len(sana.words.numpy().tobytes())
-                setattr(module, name, sana.cuda())
-                replaced += 1
-            elif isinstance(child, nn.Embedding) and wname in shard_map:
+            elif isinstance(child, nn.Embedding):
+                if wname not in shard_map:
+                    not_represented.append(
+                        {"tensor": wname,
+                         "reason": "weight absent from checkpoint"})
+                    continue
                 shard, meta = shard_map[wname]
                 if meta["dtype"] != "BF16":
-                    not_represented.append({"tensor": wname, "dtype": meta["dtype"]})
+                    not_represented.append(
+                        {"tensor": wname, "dtype": meta["dtype"]})
                     continue
-                # Scaled embeddings (Gemma4TextScaledWordEmbedding)
-                # multiply output by scalar_embed_scale; preserve
-                # it. Any other custom embedding forward is not
-                # replaced silently.
+                # Preserve operator semantics exactly (Cain B3):
+                # plain forward, or the known scaled-embedding
+                # pattern (output x scalar_embed_scale) with no
+                # max_norm renormalization. Anything else is
+                # recorded, never silently replaced. The seated
+                # module is then verified against the original
+                # operator on probe ids; any mismatch reverts.
                 scale = getattr(child, "scalar_embed_scale", 1.0)
-                if type(child).forward is not nn.Embedding.forward \
-                        and scale == 1.0:
+                plain = type(child).forward is nn.Embedding.forward
+                scaled = type(child).__name__.endswith("ScaledWordEmbedding")
+                if getattr(child, "max_norm", None) is not None:
+                    not_represented.append(
+                        {"tensor": wname, "reason": "max_norm renorm in forward"})
+                    continue
+                if not plain and not scaled:
                     not_represented.append(
                         {"tensor": wname,
                          "reason": f"custom Embedding forward {type(child).__name__}"})
                     continue
-                codes = read_safetensors_tensor(shard, wname)
-                tied_codes[id(child.weight)] = codes
+                codes = tied_codes[id(child.weight)]
                 sana = SanaEmbedding.from_codes(codes, shared,
-                                                scale=float(scale))
+                                                scale=float(scale)).cuda()
+                probe = torch.tensor(
+                    [[0, 1, codes.shape[0] // 2, codes.shape[0] - 1]],
+                    device="cuda")
+                with torch.no_grad():
+                    want = child(probe)
+                    got = sana(probe)
+                if not torch.equal(want, got):
+                    not_represented.append(
+                        {"tensor": wname,
+                         "reason": "seated embedding failed operator verification"})
+                    continue
                 state_bytes += len(sana.words.numpy().tobytes())
-                setattr(module, name, sana.cuda())
+                replaced_param_ids.add(id(child.weight))
+                setattr(module, name, sana)
                 replaced += 1
             else:
                 swap(child, full + ".")
 
     swap(model)
+    # Dense-retained accounting (Cain B4): every parameter not
+    # seated through SANA, by name and bytes. Biases of seated
+    # linears are retained dense and counted here too (they are
+    # parameters of the SANA module, not state-addressed).
+    dense_retained = []
+    for pname, p in model.named_parameters():
+        if id(p) not in replaced_param_ids or pname.endswith(".bias"):
+            dense_retained.append(
+                {"tensor": pname, "bytes": int(p.numel() * p.element_size()),
+                 "dtype": str(p.dtype)})
+    dense_retained_bytes = sum(d["bytes"] for d in dense_retained)
     gc.collect(); torch.cuda.empty_cache()
     sana_modules = [m for m in model.modules()
                     if isinstance(m, (SanaLinear, SanaEmbedding))]
@@ -192,7 +235,8 @@ def main():
         "token_id": int(first_tok_id),
         "token_text": tok.decode([first_tok_id]),
         "prompt": first_prompt,
-        "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        # Receipt-build time, not token-generation time (Cain B5).
+        "receipt_built_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "parity_at_moment": per_prompt[first_prompt],
     }
     raw_path = Path("receipts/box-raw-generation.txt")
@@ -217,7 +261,10 @@ def main():
             "state_bytes_words_padded": state_bytes,
             "shared_table": shared.accounting(),
             "table_allocations": "one canonical table + one f32 lookup buffer, shared by all modules (storage-sharing verified in receipt)",
-            "note": "Stored footprint; peak execution memory reported separately below.",
+            "dense_retained_bytes": dense_retained_bytes,
+            "dense_retained": dense_retained,
+            "tied_state_counted_once": "lm_head resolves the same seated states as embed_tokens; its packed words are the same tensor's words counted in state_bytes per module seat. See codec receipt for the once-counted total.",
+            "note": "Stored footprint; peak execution memory reported separately below. state_bytes counts packed words per module seat; dense_retained counts every parameter not state-addressed (biases, norms, unrepresented tensors).",
         },
         "peak_gpu_bytes": {"reference": int(ref_peak), "sana": int(sana_peak)},
         "per_prompt": per_prompt,

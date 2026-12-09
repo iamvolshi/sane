@@ -1,0 +1,72 @@
+PROMPT: The capital of France is
+REFERENCE TOKENS: [7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563]
+REFERENCE TEXT:  France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is
+SANA TOKENS: [7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563, 7001, 563]
+SANA TEXT:  France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is France is
+
+PROMPT: Water is made of hydrogen and
+REFERENCE TOKENS: [1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603]
+REFERENCE TEXT:  made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made
+SANA TOKENS: [1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603, 1603]
+SANA TEXT:  made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made made
+
+PROMPT: def fibonacci(n):
+REFERENCE TOKENS: [107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787]
+REFERENCE TEXT: 
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+SANA TOKENS: [107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787, 107, 236787]
+SANA TEXT: 
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+
+PROMPT: The mitochondria is known as the
+REFERENCE TOKENS: [2269, 236787, 106]
+REFERENCE TEXT:  following:
+SANA TOKENS: [2269, 236787, 106]
+SANA TEXT:  following:
+

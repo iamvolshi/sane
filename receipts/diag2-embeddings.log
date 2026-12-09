@@ -1,0 +1,16 @@
+W1209 11:08:22.805000 30233 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 11:08:22.838000 30233 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 282/1951 [00:00<00:00, 2817.25it/s]Loading weights:  29%|██▉       | 564/1951 [00:00<00:00, 2666.38it/s]Loading weights:  43%|████▎     | 832/1951 [00:01<00:01, 584.93it/s] Loading weights:  51%|█████     | 991/1951 [00:01<00:01, 679.41it/s]Loading weights:  58%|█████▊    | 1135/1951 [00:01<00:01, 667.89it/s]Loading weights:  64%|██████▍   | 1250/1951 [00:01<00:01, 646.31it/s]Loading weights:  70%|██████▉   | 1365/1951 [00:01<00:00, 724.52it/s]Loading weights:  88%|████████▊ | 1719/1951 [00:01<00:00, 1236.52it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 999.80it/s] 
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 817.88it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 911.53it/s]
+embeddings: ['model.language_model.embed_tokens', 'model.language_model.embed_tokens_per_layer']
+EMB model.language_model.embed_tokens sampled rows 0..8191 mismatches=0
+EMB model.language_model.embed_tokens class=Gemma4TextScaledWordEmbedding scale=39.191835884530846 maxdiff=5.4209 ref/got ratio=39.25
+EMB model.language_model.embed_tokens_per_layer sampled rows 0..8191 mismatches=0
+EMB model.language_model.embed_tokens_per_layer class=Gemma4TextScaledWordEmbedding scale=16.0 maxdiff=5.56641 ref/got ratio=16
+LAYER model.language_model.layers.0 input maxdiff=8.03906 output maxdiff=4.25
+LAYER model.language_model.layers.1 input maxdiff=4.25 output maxdiff=6.75
+LAYER model.language_model.layers.17 input maxdiff=4.74219 output maxdiff=3.15625
+LAYER model.language_model.layers.34 input maxdiff=2.5 output maxdiff=5.75
+LOGITS embed_tokens-only swap: maxdiff=13.6562 top1 ref=7001 got=7001
+== DIAG2 DONE ==

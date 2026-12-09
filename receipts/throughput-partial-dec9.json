@@ -1,0 +1,37 @@
+{
+  "peak_gpu_bytes": {
+    "note": "peak execution memory reported separately from stored footprint; consolidated receipt carries the corrected-revision peaks",
+    "reference": 10224064000,
+    "sana_corrected_run": 10981981184,
+    "windows": {
+      "sana_corrected_run": "reset before SANA prompts in fresh process, read after",
+      "sana_consolidated_run": "reset after swap+diag3 in same process, before SANA parity prompts, read after",
+      "reconciliation": "tied lm_head words 754,974,720 B resident twice in both runs + float32 tile workspace; delta 804,782,080 B"
+    },
+    "sana_consolidated_run": 11786763264,
+    "reconciliation": "tied lm_head words 754,974,720 B resident twice in BOTH SANA runs: duplication explains SANA-vs-reference excess (757,917,184 = 754,974,720 + 2,942,464 workspace/buffer), cancels in inter-run difference; inter-run delta 804,782,080 B is process history/measurement window (diag3 + speed runs in consolidated process). Reference peaks differ 66,560 B: consolidated allocated 66,532 B f32 lookup buffer before reference window (+28 B rounding)."
+  },
+  "reference": {
+    "decode_tok_s_median": 17.55,
+    "prefill_ms_median": 60.9
+  },
+  "relative": {
+    "decode_speed_ratio_sana_over_reference": 0.0513,
+    "note": "SANA decode measured about 19.5x slower than reference in the current implementation: every token re-decodes weight tiles through Python dispatch (512-row tiles, 528 modules). Compute asymmetry: SanaLinear accumulates in float32, reference computes in BF16. Recoverable share is under optimization measurement (receipts/opt-measure-dec9.json); no architectural-share claim before those measurements. Prefill 1128.1 ms vs 60.9 ms reflects the same decode cost over the prompt."
+  },
+  "sana": {
+    "decode_tok_s_median": 0.9,
+    "prefill_ms_median": 1128.1
+  },
+  "source_log": "receipts/consolidated-dec9.log (box), SPEED lines 12:27-12:53Z Dec 9, 2026",
+  "status": "measured on box instance 64908360 (A100 SXM4 80GB); pending Cain validation in completed bundle",
+  "what": "decode throughput, same protocol both arms: 256-token greedy generation, prompt 'The capital of France is', warm (64-token warmup), median of 3 runs; prefill measured separately as single forward pass",
+  "opt_step1": {
+    "receipt": "receipts/opt-measure-dec9.json",
+    "decode_tok_s_median": 2.4538340273522294,
+    "prefill_ms_median": 417.48853400349617,
+    "peak_gpu_bytes": 10583266304,
+    "parity": "top1/gen 4/4 preserved",
+    "change": "block-unpack tile decode, tile_rows 4096, tied words shared once"
+  }
+}
