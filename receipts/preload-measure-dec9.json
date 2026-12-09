@@ -1,0 +1,47 @@
+{
+  "what": "boot-preload mode: weights resolved from shared table once at load into resident BF16 tensors",
+  "boot_resolve_s": 311.59156519104727,
+  "model_load_s": 4.95729767694138,
+  "modules_resolved": 528,
+  "speed": {
+    "decode_tok_s_median": 15.531953820528761,
+    "prefill_s_median": 0.0685650808736682
+  },
+  "matched_A_speed": {
+    "decode_tok_s_median": 15.511099521247445,
+    "prefill_s_median": 0.06783696496859193
+  },
+  "speed_ratio_vs_matched_A": 1.0013444758866223,
+  "peak_gpu_bytes": 10224164352,
+  "peak_window": "reset after preload, before parity prompts, read after",
+  "vs_A": {
+    "The capital of France is": {
+      "logit_max_abs_diff": 0.0,
+      "logit_mean_abs_diff": 0.0,
+      "top1_agree": true,
+      "gen_equal": true
+    },
+    "Water is made of hydrogen and": {
+      "logit_max_abs_diff": 0.0,
+      "logit_mean_abs_diff": 0.0,
+      "top1_agree": true,
+      "gen_equal": true
+    },
+    "def fibonacci(n):": {
+      "logit_max_abs_diff": 0.0,
+      "logit_mean_abs_diff": 0.0,
+      "top1_agree": true,
+      "gen_equal": true
+    },
+    "The mitochondria is known as the": {
+      "logit_max_abs_diff": 0.0,
+      "logit_mean_abs_diff": 0.0,
+      "top1_agree": true,
+      "gen_equal": true
+    }
+  },
+  "axes": {
+    "stored_size": "unchanged: 9,605,993,972 B canonical SANA form",
+    "resident_memory": "dense-sized by design (resolved BF16 tensors resident); separate axis from stored size and from resident-small tile/fused execution"
+  }
+}

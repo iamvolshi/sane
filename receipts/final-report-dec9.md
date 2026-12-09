@@ -69,7 +69,7 @@ receipts/parity-diagnosis-dec9.md.
   10,587,064,832 B (both A/B/C process, same windows).
   Boot-preload mode keeps
   stored size and pays dense-sized resident memory, labeled
-  as its own axis in receipts/preload-measure-dec9.json (pending).
+  as its own axis in receipts/preload-measure-dec9.json.
 
 ## Speed (matched arms, one process, receipts/abc-arms-dec9.json)
 
@@ -91,9 +91,16 @@ attention in all arms.
 - Fused Triton state-resolution matmul (resident-small path):
   receipts/fused-measure-dec9.json (pending). Target 75% of matched
   reference = 10.81 tokens/sec (0.75 x 14.416).
-- Boot-preload mode (Darren's ruling): weights resolve once
-  at boot into resident BF16 tensors; boot time, speed, peak,
-  parity in receipts/preload-measure-dec9.json (pending).
+- Boot-preload mode (Darren's ruling), measured
+  (receipts/preload-measure-dec9.json): boot resolve 311.6 s
+  for 528 modules; decode 15.53 tokens/sec vs matched A 15.51
+  in the same process (ratio 1.0013, dense-class decode);
+  logits bit-identical to A on all four prompts (diff 0.0),
+  generations 4/4; peak 10,224,164,352 B after releasing the
+  resolve-time second copies (first measurement held them and
+  peaked at 20,408,163,328 B; steady-state resident is the
+  dense-sized 10.22 GB figure, a separate axis from stored
+  size).
 
 ## Record layer
 
@@ -146,7 +153,7 @@ attention in all arms.
   receipts; integrity hashes in receipts/package-integrity-dec9.json).
 - Receipts: ~/workspace/sana-repo/receipts/ (consolidated,
   Gate A, codec accounting, A/B/C arms, profile, fused (pending),
-  preload (pending), throughput, first-token keepsake, introduction,
+  preload, throughput, first-token keepsake, introduction,
   sampled token, packing equivalence, diagnosis).
 - Code: ~/workspace/sana-repo. Slice-2 seat (stopped):
   ~/workspace/slice2-seat.
