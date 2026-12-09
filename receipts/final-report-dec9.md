@@ -68,7 +68,7 @@ receipts/parity-diagnosis-dec9.md.
   Reference 10,224,130,560 B; SANA BF16 tile path
   10,587,064,832 B (A/B/C process). Boot-preload mode keeps
   stored size and pays dense-sized resident memory, labeled
-  as its own axis in receipts/preload-measure-dec9.json.
+  as its own axis in receipts/preload-measure-dec9.json (pending).
 
 ## Speed (matched arms, one process, receipts/abc-arms-dec9.json)
 
@@ -88,11 +88,11 @@ attention in all arms.
   14.42 (ratio 0.8213). Ratios inside the A/B/C receipt are
   same-process and claimable.
 - Fused Triton state-resolution matmul (resident-small path):
-  receipts/fused-measure-dec9.json. Target 75% of matched
+  receipts/fused-measure-dec9.json (pending). Target 75% of matched
   reference = 10.82 tokens/sec.
 - Boot-preload mode (Darren's ruling): weights resolve once
   at boot into resident BF16 tensors; boot time, speed, peak,
-  parity in receipts/preload-measure-dec9.json.
+  parity in receipts/preload-measure-dec9.json (pending).
 
 ## Record layer
 
