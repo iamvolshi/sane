@@ -217,7 +217,10 @@ attention in all arms.
   standalone loader.py (config skeleton, norms materialized
   from package states) with production-loader fidelity
   receipt, human-first numbers, modules_total corrected to
-  528. Delta 9 re-attack pending on this commit. Nothing
+  528. Delta 9 returned BREAK (K1, rename sweep) on
+  1d3da34; K1 was fixed at af38ba4; delta 10 returned
+  BREAK (L1, this stale verification-state sentence);
+  delta 11 re-attack pending on this fix commit. Nothing
   has been pushed; pushes wait for Cain PASS.
 - Commits carry fix, harnesses, receipts (local; remote main
   remains 9d94d05 until PASS).
