@@ -30,7 +30,14 @@ then wipes the sequence; no runtime profiling), preload
 The road map seal key is held by the wrapper, never shipped
 in the package: pass --wrapper-key-file or set
 SANA_WRAPPER_KEY. The manifest KID + hashes bind integrity
-only.
+only. Identifier disclosure: the env var name
+SANA_WRAPPER_KEY and the seal keystream domain
+b"sana-roadmap-seal-v2" retain their pre-rename names from
+the tested revision (65ff995) on purpose: renaming either
+would diverge this delivery from the revision the fidelity
+receipt measured (env var) or force a reseal (domain).
+They are tested-revision identifiers retained for lineage,
+not current product naming.
 """
 import argparse
 import json
@@ -66,7 +73,7 @@ def _decode_dense(packed, shape, table_t):
 
 def build_model(model_dir, mode="hybrid", wrapper_key=None,
                 key_file=None, fused=False, pkg_dir=None):
-    """Build the SANA model standalone from package states.
+    """Build the SANE model standalone from package states.
     Returns (model, tokenizer, info dict)."""
     pkg = Path(pkg_dir) if pkg_dir else PKG
     manifest = json.load(open(pkg / "manifest.json"))
@@ -130,7 +137,7 @@ def build_model(model_dir, mode="hybrid", wrapper_key=None,
 
     # Materialize every remaining parameter (norms, biases,
     # conv weights) dense from package states. Parameters
-    # already seated as SANA modules are skipped; the 60
+    # already seated as SANE modules are skipped; the 60
     # frozen shared-KV checkpoint tensors have no parameter
     # and are not materialized (architecture, not loss).
     params = dict(model.named_parameters())

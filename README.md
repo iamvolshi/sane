@@ -1,6 +1,11 @@
-# SANA — State-Addressed Neural Architecture
+# SANE — State-Addressed Neural Engineering
 
-SANA's immediate objective is to run the **Nemotron checkpoint inside the native KTN/KATIE state-addressed architecture**, with fidelity measured against the original checkpoint. This is a model integration project, **not** an ANTS, training, distillation, or generic quantization project.
+(Renamed from SANA, State-Addressed Neural Architecture,
+Darren, Dec 9, 2026, 11:43 AM EST. Dec 8 scope text below
+keeps its original wording as historical record; the
+Dec 9 final report is `receipts/final-report-dec9.md`.)
+
+SANE's immediate objective is to run the **Nemotron checkpoint inside the native KTN/KATIE state-addressed architecture**, with fidelity measured against the original checkpoint. This is a model integration project, **not** an ANTS, training, distillation, or generic quantization project.
 
 ## Mechanism
 
@@ -40,7 +45,7 @@ Do not spend Vast funds until a runnable test package and falsifiable expected r
 
 Spec: `docs/native-integration-math.md`. Checkpoint pins: `inputs/CHECKPOINT.md`.
 ANTS, Councilor mode, and multiple weight tables are **deferred** (Darren, Dec 8);
-the only priority is Nemotron running inside SANA. No Vast spend.
+the only priority is Nemotron running inside SANE. No Vast spend.
 
 **Gate 1 — measured, receipt `receipts/gate1-receipt.json`.**
 `experiments/ktn_position_fire.py` run against kt-neuron HEAD

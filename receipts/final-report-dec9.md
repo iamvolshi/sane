@@ -14,9 +14,15 @@ sealed payload bytes are unchanged (sha256 b39a09c5...),
 loader logic is unchanged, and the seal discrimination
 checks re-pass under kid:sane on the VM. The repo rename
 iamvolshi/sana to iamvolshi/sane happens at push time on
-Cain PASS.
+Cain PASS. Identifier disclosure: the env var
+SANA_WRAPPER_KEY and the seal keystream domain
+b"sana-roadmap-seal-v2" keep their pre-rename names from
+the tested revision deliberately (renaming the env var
+diverges delivery from the tested revision; renaming the
+domain forces a reseal). They are lineage identifiers,
+not current product naming.
 
-Verdict: Nemotron 3.5 Bolt E2B runs natively inside SANA end to
+Verdict: Nemotron 3.5 Bolt E2B runs natively inside SANE end to
 end. Same answers as the original on every tested prompt. The
 model spoke its first free words. Speed is the open cost:
 measured on matched arms and profiled. Hybrid lazy-cache is
@@ -99,7 +105,7 @@ receipts/parity-diagnosis-dec9.md.
   receipts/parent32-accounting-dec9.json, resident-bound
   failure recorded separately there).
 - Peak execution memory is a separate axis from stored size.
-  Reference 10.2 GB (10,225,066,496 bytes); SANA BF16 tile
+  Reference 10.2 GB (10,225,066,496 bytes); SANE BF16 tile
   path 10.6 GB (10,587,064,832 bytes), both A/B/C process,
   same windows.
   Boot-preload mode keeps
@@ -113,8 +119,8 @@ attention in all arms.
 
 - A, original model dense BF16: 14.42 tokens/sec decode,
   70.2 ms prefill.
-- B, SANA float32 path: 2.47 tokens/sec, 414.8 ms.
-- C, SANA reference-equivalent BF16 path (now the default):
+- B, SANE float32 path: 2.47 tokens/sec, 414.8 ms.
+- C, SANE reference-equivalent BF16 path (now the default):
   2.53 tokens/sec, 401.6 ms, logits bit-identical to A.
 - C proves the precision path is not the gap; profile shows
   state decode + table lookup at 76.5% of decode wall
@@ -238,9 +244,12 @@ attention in all arms.
 - Destroyed instance 64891150: $0.54 charged.
 - Instance 64908360 (A100 SXM4 80 GB, $1.452/hr): $6.10
   charged at the 8:48 AM EST console read (balance $4.97,
-  credits out 12:13 PM EST). Final charge and
-  billing-stopped proof recorded at shutdown (target by
-  12:00 PM EST).
+  credits out 12:13 PM EST). Latest console read: Darren,
+  11:40 AM EST, balance $0.43, credits exhaust about
+  11:58 AM EST; final preservation was retrieved before
+  exhaustion. Final charge and billing-stopped proof are
+  still pending console confirmation at shutdown; no
+  final-charge or billing-stopped claim is made here.
 
 ## Artifact locations
 
@@ -275,7 +284,7 @@ attention in all arms.
   loader.py itself, standalone hybrid path including
   wrapper-key road map unseal and wipe in the model run:
   logit diffs 0.0/0.0 and 12 greedy tokens equal on all 4
-  prompts; 528 SANA tensors seated, 1,423 dense tensors
+  prompts; 528 SANE tensors seated, 1,423 dense tensors
   materialized from package states, 60 frozen shared-KV
   tensors skipped as no-parameter; wipe reachable bytes
   26.4 KB to 0 inside the model run (RSS 11.3 GB before
