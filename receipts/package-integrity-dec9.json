@@ -1,1 +1,35 @@
-{"built":"on instance 64908360 from /root/model shards (revision a72c56a) by build_states.py; 5,123,178,979 values, 2,011 tensors","files":{"manifest.json":{"bytes":553462,"sha256":"a65c716850c8593ca643d30408ec9501da8155a722692e20e4bacd3bbafed9e4"},"states.bin":{"bytes":9605960706,"sha256":"db76aa035229241040d18c3f614a43681079c8a06682af050d1b0bc2082a61a0"},"table.npy":{"bytes":33394,"sha256":"d91209630480c6d8096078cd8766a7c85039b91ccfe0ca7d6c57446c741294dd"}},"hashes_computed":"on box, Dec 9 2026 ~14:47Z, before transfer","states_bytes_matches_gate_a":9605960706,"table_sha256_in_manifest":"2ca69123f46139c9577f1f103fa59ebfc4bd888f0a302cabda62b603ce7aa7b0 (table values hash; table.npy file hash differs by npy header)","transfer":{"destination":"~/workspace/sana-package-dec9/","method":"rsync --partial resume from byte offset","status":"in progress at receipt time; destination verification after completion"},"what":"runnable package integrity receipt (on-box evidence for Cain delta 5)"}
+{
+  "built": "on instance 64908360 from /root/model shards (revision a72c56a) by build_states.py; 5,123,178,979 values, 2,011 tensors",
+  "files": {
+    "manifest.json": {
+      "bytes": 554038,
+      "sha256": "365a41f50259bf14c81927aeea0d00f71ec8361c8e8566cd913536b6b168c58e"
+    },
+    "states.bin": {
+      "bytes": 9605960706,
+      "sha256": "db76aa035229241040d18c3f614a43681079c8a06682af050d1b0bc2082a61a0"
+    },
+    "table.npy": {
+      "bytes": 33394,
+      "sha256": "d91209630480c6d8096078cd8766a7c85039b91ccfe0ca7d6c57446c741294dd"
+    }
+  },
+  "hashes_computed": "on box, Dec 9 2026 ~14:47Z, before transfer",
+  "states_bytes_matches_gate_a": 9605960706,
+  "table_sha256_in_manifest": "2ca69123f46139c9577f1f103fa59ebfc4bd888f0a302cabda62b603ce7aa7b0 (table values hash; table.npy file hash differs by npy header)",
+  "transfer": {
+    "destination": "~/workspace/sana-package-dec9/",
+    "method": "rsync --partial resume from byte offset",
+    "status": "in progress at receipt time; destination verification after completion"
+  },
+  "what": "runnable package integrity receipt (on-box evidence for Cain delta 5)",
+  "manifest_packaging_amendment": "Dec 9 packaging: manifest gained the road_map KID + hash entry (sealed priority sequence in roadmap_sealed.py; no readable census bytes ship). Tensor entries unchanged; states.bin/table.npy hashes unchanged.",
+  "road_map": {
+    "kid": "kid:sana:roadmap:nemotron-3.5-bolt-e2b:20261209",
+    "census_sha256": "c666b33083d4dc3645f4630dadb088225d5278dc28f7bc06b11526798f8491b7",
+    "sealed_sequence_sha256": "1579c1cf156c603b14a7f88dc5fcff1dffcc90839276b32c5e1ffcd785bdfb97",
+    "sealed_sequence_count": 277,
+    "census_touched_total": 279,
+    "note": "Road map census minted at translation time as a KID-bound record entry. Package ships no readable census bytes: loader consumes the sealed priority sequence in roadmap_sealed.py and verifies it against this KID + hash entry."
+  }
+}

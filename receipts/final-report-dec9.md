@@ -10,6 +10,20 @@ is an unmeasured follow-on.
 
 ## What runs
 
+Certified Exact, in Darren's Dec 9 10:53 framing, means two
+things together: measured exactness plus provenance.
+Exactness is measured below (100% accurate seating; 0.0 logit
+diffs on the tested prompts). Provenance is the record chain
+that proves which table, which census, and which receipts
+produced the model: table hash, per-tensor manifest hashes,
+seating receipts, the road map census minted as a KID entry,
+and the Cain verdict chain. Provenance is what makes it
+certified, not exactness alone. The Certified Exact
+designation is pending Cain PASS and verified delivery
+(GePeTto, Dec 9, 10:54): until both land, the package is
+exactness-measured and provenance-bound, not yet
+designated. Nothing pushes until Cain PASS.
+
 - 528 modules state-addressed (every Linear and Embedding in
   the model, tied lm_head seated from embed_tokens codes).
 - Gate A: 2,011/2,011 checkpoint tensors resolve bit-exact,
@@ -92,8 +106,22 @@ attention in all arms.
   same-process and claimable.
 - Hybrid lazy-cache (locked shipping default), measured
   (receipts/hybrid-measure-dec9.json): census of 279/528
-  modules touched on text (14.1 s profiling pass; road map
-  receipts/hybrid-roadmap-dec9.json); boot 344.4 s with
+  modules touched on text. Per Darren's Dec 9 10:52/10:55
+  rulings, the census is minted at translation time into
+  the record as a KID-bound entry, and road map bytes do
+  not ship readable: the package manifest carries the KID +
+  hash reference only, the census touch order is compiled
+  into a sealed loader priority sequence
+  (roadmap_sealed.py, hash-verified against the manifest
+  entry), and the loader consumes that KID-bound entry,
+  never an unauthenticated sidecar, with no runtime
+  profiling. After derivation completes, the loader wipes
+  the priority sequence from memory (Mission Impossible
+  wipe; receipts/roadmap-wipe-dec9.json measures memory
+  before/after). The full census receipt
+  (receipts/hybrid-roadmap-dec9.json, 148,754 B) stays in
+  the repo record for verification; its 14.1 s census cost
+  was paid once at translation time. Boot 344.4 s with
   boot-window peak 26,805,524,992 B; cold first token 0.078 s;
   warm decode 15.27 tokens/sec vs matched A 15.58 (ratio
   0.9803); logits bit-identical to A on the hybrid path
@@ -142,10 +170,12 @@ attention in all arms.
 
 - Cain: packing PASS. Deltas 1-6 breaks fixed and
   re-measured; delta 7 BREAK with H1 genuinely closed
-  (Cain ran the discrimination proof) and the remaining
-  I-items wording/receipt only. Delta 8 re-attack pending on
-  the delta-7 fix commit. Nothing has been pushed; pushes
-  wait for Cain PASS.
+  (Cain ran the discrimination proof), I-items fixed in
+  9b01735, plus the Dec 9 10:54/10:55 rulings (Certified
+  Exact designation pending Cain PASS + verified delivery;
+  KID-bound sealed road map; Mission Impossible wipe
+  receipt). Delta 8 re-attack pending on this commit.
+  Nothing has been pushed; pushes wait for Cain PASS.
 - Commits carry fix, harnesses, receipts (local; remote main
   remains 9d94d05 until PASS).
 

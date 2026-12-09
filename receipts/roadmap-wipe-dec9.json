@@ -1,0 +1,17 @@
+{
+  "what": "Mission Impossible wipe receipt: priority sequence / census-derived data wiped from memory after derivation completes",
+  "kid": "kid:sana:roadmap:nemotron-3.5-bolt-e2b:20261209",
+  "census_sha256": "c666b33083d4dc3645f4630dadb088225d5278dc28f7bc06b11526798f8491b7",
+  "sealed_sequence_sha256": "1579c1cf156c603b14a7f88dc5fcff1dffcc90839276b32c5e1ffcd785bdfb97",
+  "sealed_sequence_count": 277,
+  "memory": {
+    "rss_before_wipe_bytes": 17084416,
+    "rss_after_wipe_bytes": 17084416,
+    "rss_baseline_bytes": 17035264,
+    "sequence_object_bytes_approx": 26661,
+    "sequence_reachable_bytes_after_wipe": 0,
+    "rss_delta_bytes": 0
+  },
+  "method": "VM process: load sealed sequence via roadmap_sealed.load_priority_sequence (KID + hash verified against manifest), measure RSS, wipe_priority_sequence (overwrite entries, clear, gc), measure RSS again. Loader performs the same wipe after hybrid pre-derive / preload resolve and prints rss_before/rss_after.",
+  "note": "RSS unchanged at this scale (sequence ~26 KB, below allocator page granularity; Python retains arenas). The wipe guarantee measured here is overwrite + release: sequence reachable bytes go from ~26,661 to 0 and entries are overwritten before clear. Loader prints RSS before/after in model runs where census data rides a larger process."
+}
