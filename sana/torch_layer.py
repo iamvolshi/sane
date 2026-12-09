@@ -175,14 +175,24 @@ class SanaLinear(nn.Module):
                                        (r1 - r0) * self.cols)
                 w = self._shared_table.bf16[ranks].reshape(
                     r1 - r0, self.cols)
-                res[:, r0:r1] = xf @ w.t()
-            out = res.reshape(*x.shape[:-1], self.rows)
-            if self.bias is not None:
-                # Reference GEMM epilogue adds bias in float32
-                # accumulation before rounding; a BF16 add after
-                # BF16 rounding double-rounds (Cain delta 4).
-                out = (out.float() + self.bias.float()).to(torch.bfloat16)
-            return out.to(x.dtype)
+                if self.bias is not None:
+                    # Reference epilogue: float32 accumulation
+                    # through bias, single rounding (Cain delta
+                    # 5 G2). BF16-stored bias (the checkpoint
+                    # case) goes through F.linear itself, the
+                    # exact reference operator. Float32-stored
+                    # bias accumulates in float32 from the BF16
+                    # operands, bias at stored precision.
+                    b = self.bias[r0:r1]
+                    if b.dtype == torch.bfloat16:
+                        res[:, r0:r1] = F.linear(xf, w, b)
+                    else:
+                        res[:, r0:r1] = (
+                            xf.float() @ w.float().t()
+                            + b.float()).to(torch.bfloat16)
+                else:
+                    res[:, r0:r1] = xf @ w.t()
+            return res.reshape(*x.shape[:-1], self.rows).to(x.dtype)
         xf = x.reshape(-1, self.cols).float()
         res = torch.empty(xf.shape[0], self.rows,
                           device=x.device, dtype=torch.float32)

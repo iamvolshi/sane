@@ -28,6 +28,8 @@ def test_shared_table_storage():
 
 
 def test_linear_matches_dense():
+    # FP32 arm test: pin the arm explicitly (BF16 is default
+    # since Dec 9 9:02; BF16 rounding would exceed 1e-5).
     rng = np.random.default_rng(11)
     table = np.unique(rng.integers(0, 65536, size=800).astype(np.uint16))
     table = table[((table >> 7) & 0xFF) != 0xFF]  # finite BF16 only (real table has 0 NaN codes)
@@ -36,7 +38,11 @@ def test_linear_matches_dense():
     layer = SanaLinear.from_codes(codes, shared, tile_rows=5)
     w = (codes.astype(np.uint32) << 16).view(np.float32)
     x = torch.from_numpy(rng.uniform(-1, 1, size=(3, 20)).astype(np.float32))
-    got = layer(x).numpy()
+    SanaLinear.compute_bf16 = False
+    try:
+        got = layer(x).numpy()
+    finally:
+        SanaLinear.compute_bf16 = True
     want = x.numpy() @ w.T
     assert np.max(np.abs(got - want)) <= 1e-5 * np.max(np.abs(want))  # f32 accumulation, exact weights
 
@@ -100,19 +106,21 @@ def test_scaled_embedding_matches_reference():
 
 
 def test_bf16_bias_epilogue_discrimination():
-    # Cain delta 4 (5): BF16 path must add bias in float32
-    # accumulation, not double-round in BF16. Discriminating
-    # case: matmul result 1.0 (BF16), bias 2^-9: BF16 add
-    # rounds back to 1.0; f32 add keeps 1.001953125 -> BF16
-    # 1.00390625 (1 ulp up). Pre-fix code returns 1.0.
+    # Cain delta 5 G1/G2: BF16 path must carry float32
+    # accumulation through the bias epilogue (F.linear), single
+    # rounding. Discriminating case (Cain): matmul result 1.0,
+    # bias 2^-8 + 2^-16. Pre-fix (BF16-rounded matmul, then
+    # add): 1.0. Post-fix (f32 epilogue): 1.0078125.
     table = np.array([0x3F80, 0x0000], dtype=np.uint16)  # 1.0, 0.0
     shared = SharedTable(table)
     codes = np.array([[0x3F80]], dtype=np.uint16)
-    bias = torch.tensor([2.0 ** -9])
+    bias = torch.tensor([2.0 ** -8 + 2.0 ** -16])
     lin = SanaLinear.from_codes(codes, shared, bias=bias)
     SanaLinear.compute_bf16 = True
-    try:
-        out = lin(torch.tensor([[1.0]], dtype=torch.bfloat16))
-    finally:
-        SanaLinear.compute_bf16 = True
-    assert out.item() == 1.00390625, out.item()
+    out = lin(torch.tensor([[1.0]], dtype=torch.bfloat16))
+    assert out.item() == 1.0078125, out.item()
+    # Reference semantics: float32 accumulation through bias
+    # at stored precision, single rounding to BF16:
+    ref = (torch.tensor([[1.0]]) @ torch.tensor([[1.0]])
+           + bias).to(torch.bfloat16)
+    assert torch.equal(out, ref)

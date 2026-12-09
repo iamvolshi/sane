@@ -65,8 +65,9 @@ receipts/parity-diagnosis-dec9.md.
   receipts/parent32-accounting-dec9.json, resident-bound
   failure recorded separately there).
 - Peak execution memory is a separate axis from stored size.
-  Reference 10,224,130,560 B; SANA BF16 tile path
-  10,587,064,832 B (A/B/C process). Boot-preload mode keeps
+  Reference 10,225,066,496 B; SANA BF16 tile path
+  10,587,064,832 B (both A/B/C process, same windows).
+  Boot-preload mode keeps
   stored size and pays dense-sized resident memory, labeled
   as its own axis in receipts/preload-measure-dec9.json (pending).
 
