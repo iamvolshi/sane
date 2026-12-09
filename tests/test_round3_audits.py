@@ -121,7 +121,9 @@ def _synthetic_pattern_ranks():
     for r in range(rows):
         for b in range(cols // der.B):
             d[r, b * der.B:(b + 1) * der.B] = patterns[(r * 2 + b) % 8]
-    return (1000 + d).astype("<u2"), d, patterns
+    # Cast wide before arithmetic: numpy 2.x strict promotion rejects
+    # Python int + uint8 when the scalar overflows uint8 (round-4 fix).
+    return (d.astype(np.int64) + 1000).astype("<u2"), d, patterns
 
 
 def _rebuild_with_stream(data, stream_index, new_stream):
