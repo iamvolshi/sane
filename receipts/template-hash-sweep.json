@@ -1,0 +1,13 @@
+{
+  "what": "template-hash byte-identity sweep vs canonical json.dumps hash",
+  "checked": 101039,
+  "failures": 0,
+  "failure_samples": [],
+  "pass": true,
+  "benchmark": {
+    "canonical_us_per_row": 13.448387800008277,
+    "template_us_per_row": 6.43085464998876,
+    "speedup": 2.0912286985108244,
+    "note": "VM timings under throttling; ratio is the signal."
+  }
+}

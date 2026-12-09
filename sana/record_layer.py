@@ -86,11 +86,12 @@ def _row_hash_fast(seq, kid_s, field, value, authority, source,
     seating (5.1B rows) needs this path; json.dumps per row does
     not scale.
     """
-    body = ('{"authority": %r, "field": "%s", "k_start": %d, '
-            '"kid": "%s", "prev_hash": "%s", "prev_seal": "%s", '
-            '"seq": %d, "source": "%s", "value": %r}'
-            % (authority, field, k_start, kid_s, prev_hash,
-               prev_seal, seq, source, value))
+    body = ('{"authority": %r, "field": %s, "k_start": %d, '
+            '"kid": %s, "prev_hash": %s, "prev_seal": %s, '
+            '"seq": %d, "source": %s, "value": %r}'
+            % (authority, json.dumps(field), k_start,
+               json.dumps(kid_s), json.dumps(prev_hash),
+               json.dumps(prev_seal), seq, json.dumps(source), value))
     return hashlib.sha256(body.encode()).hexdigest()
 
 
