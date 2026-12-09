@@ -106,5 +106,9 @@
     }
   },
   "profile_basis": "decode+lookup 76.5% of wall (synchronized upper bound); unpack elementwise ops top CUDA consumers (profile-decode-dec9.json)",
-  "interpretation_rule": "if C closes the gap with parity, recoverable implementation cost is identified; fused state-resolution matmul remains the intrinsic-cost experiment"
+  "interpretation_rule": "if C closes the gap with parity, recoverable implementation cost is identified; fused state-resolution matmul remains the intrinsic-cost experiment",
+  "attention": {
+    "implementation": "eager (attn_implementation='eager' in all A/B/C arms)",
+    "reconciliation": "A eager 14.416 tok/s vs consolidated-run reference 17.553 tok/s (default sdpa attention): ratio 0.8213. The eager/sdpa difference is an attention-implementation effect on the reference arm; B/C ratios within this receipt are same-process, same-attention, claimable. Cross-receipt speed comparisons must state attention implementation."
+  }
 }

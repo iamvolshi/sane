@@ -3,7 +3,8 @@
 Verdict: Nemotron 3.5 Bolt E2B runs natively inside SANA end to
 end. Same answers as the original on every tested prompt. The
 model spoke its first free words. Speed is the open cost:
-measured, profiled, and already 2.7x improved once.
+measured on matched arms, profiled, with the fused operator
+and boot-preload mode as the two speed paths.
 
 ## What runs
 
@@ -13,10 +14,12 @@ measured, profiled, and already 2.7x improved once.
   5,123,178,979 weight values, 0 mismatches
   (receipts/gate-a-all-tensors.json).
 - Parity vs the original model: top-1 agreement 4/4 prompts,
-  48-token greedy generations identical 4/4. Logit differences
-  are small (max 0.375-0.5) and traced by cumulative layer
-  differential to accumulation dtype and order only; the
-  embedding operator is bit-identical (diff exactly 0.0).
+  48-token greedy generations identical 4/4. On the
+  reference-equivalent BF16 path, logits are bit-identical to
+  the reference (diff exactly 0.0, receipts/abc-arms-dec9.json).
+  On the float32 path, small diffs (max 0.375-0.5) trace by
+  cumulative layer differential to accumulation dtype and
+  order; the embedding operator is bit-identical (diff 0.0).
   Parity is established for the tested prompts, not universal
   quality equivalence.
 
@@ -58,48 +61,59 @@ receipts/parity-diagnosis-dec9.md.
   saved. That is the naive 15-bit rank form, stated plainly;
   it is not the reduction claim. Reduction beyond the naive
   form lives in derivation and state structure, measured
-  separately.
-- Peak execution memory is a separate result: reference
-  10,224,130,560 B; SANA 10,583,266,304 B after optimization
-  step 1 (tied words shared once).
+  separately (parent:32 12.0637 bits/weight,
+  receipts/parent32-accounting-dec9.json, resident-bound
+  failure recorded separately there).
+- Peak execution memory is a separate axis from stored size.
+  Reference 10,224,130,560 B; SANA BF16 tile path
+  10,587,064,832 B (A/B/C process). Boot-preload mode keeps
+  stored size and pays dense-sized resident memory, labeled
+  as its own axis in receipts/preload-measure-dec9.json.
 
-## Speed (Darren's numbers, measured)
+## Speed (matched arms, one process, receipts/abc-arms-dec9.json)
 
-Same protocol both arms: 256-token greedy, warm, median of 3.
+Same protocol: 256-token greedy, warm, median of 3, eager
+attention in all arms.
 
-- Original model: 17.55 tokens/sec decode, 60.9 ms prefill.
-- SANA first implementation: 0.90 tokens/sec, 1128.1 ms.
-- SANA optimization step 1 (block-unpack decode, tied words
-  shared): 2.45 tokens/sec, 417.5 ms, parity preserved 4/4.
-- Profile: state decode + table lookup is 76.5% of decode
-  wall time; unpack elementwise ops are the top GPU
-  consumers. Matched A/B/C operator arms (dense BF16 vs SANA
-  FP32 vs SANA BF16 path) measure the recoverable share:
-  receipts/abc-arms-dec9.json. The fused state-resolution
-  matmul is the intrinsic-cost experiment after that. No
-  architectural-ceiling claim is made from Python tile loops.
-- Compute asymmetry disclosed: SANA accumulates float32, the
-  reference computes BF16.
+- A, original model dense BF16: 14.42 tokens/sec decode,
+  70.2 ms prefill.
+- B, SANA float32 path: 2.47 tokens/sec, 414.8 ms.
+- C, SANA reference-equivalent BF16 path (now the default):
+  2.53 tokens/sec, 401.6 ms, logits bit-identical to A.
+- C proves the precision path is not the gap; profile shows
+  state decode + table lookup at 76.5% of decode wall
+  (receipts/profile-decode-dec9.json). Attention disclosure:
+  the consolidated run measured the reference at 17.55
+  tokens/sec under default sdpa attention; eager measures
+  14.42 (ratio 0.8213). Ratios inside the A/B/C receipt are
+  same-process and claimable.
+- Fused Triton state-resolution matmul (resident-small path):
+  receipts/fused-measure-dec9.json. Target 75% of matched
+  reference = 10.82 tokens/sec.
+- Boot-preload mode (Darren's ruling): weights resolve once
+  at boot into resident BF16 tensors; boot time, speed, peak,
+  parity in receipts/preload-measure-dec9.json.
 
 ## Record layer
 
-- Slice-2 gate_proj record seat reseated to persistent storage
-  after two VM-restart losses (~/workspace/slice2-seat,
-  progress checkpoints every 2 minutes). WAL recovery test on
-  an isolated copy passed: 5 events recovered, hash chain
-  rebuilt. In-memory seating progress is not WAL-recoverable
-  until birth seal; stated plainly. Slice-2 receipt lands
-  when the seat completes; record-layer full-model costs stay
-  projections until then.
+- Slice-2 gate_proj record seat: stopped per GePeTto Dec 9
+  9:02 (three VM-restart losses; resume only after genuine
+  incremental recovery). WAL parse-recovery test passed on an
+  isolated copy (5 events recovered, heads recomputed;
+  signature/linkage/sequence verification not performed by
+  Ledger.load and not claimed). In-memory seating progress is
+  not WAL-recoverable until birth seal; stated plainly.
+  Record-layer full-model costs stay projections until a
+  recovered seat lands.
 
 ## Verification state
 
-- Cain: packing PASS. Correction bundle breaks B1-B5 fixed
-  and re-measured; delta 2 breaks D1-D2 fixed in this
-  accounting; delta 3 re-attack pending on the completed
-  bundle. Nothing has been pushed; pushes wait for Cain PASS.
-- Commit 1ab09e6 (local) carries the fix, harnesses, and
-  receipts. Remote main remains 9d94d05.
+- Cain: packing PASS. Deltas 1-4 breaks fixed and
+  re-measured (B1-B5, C1-C4, D1-D2, E1-E6, delta-4 items);
+  delta 5 re-attack pending. Nothing has been pushed; pushes
+  wait for Cain PASS.
+- Commits carry fix, harnesses, receipts (local; remote main
+  remains 9d94d05 until PASS).
 
 ## Remaining limitations
 
@@ -108,28 +122,29 @@ Same protocol both arms: 256-token greedy, warm, median of 3.
 - Stored form 6.25% smaller than dense at naive width; the
   large reduction numbers belong to derivation/born-in-form,
   not this seating.
-- Decode speed 2.45 vs 17.55 tokens/sec after step 1; A/B/C
-  arms and the fused operator decide the recoverable share.
+- Resident-small decode speed 2.53 vs 14.42 tokens/sec on
+  matched arms; fused operator and boot-preload are the two
+  measured speed paths, neither conflated with stored size.
 - Precision fire/trim/record gates at finer grids deferred
   until after this run closes, per GePeTto.
-- Slice-2 record receipt pending seat completion.
+- Slice-2 record receipt pending incremental-recovery seat.
 
-## Expenditure
+## Expenditure (console reads)
 
-- Instance 64908360 (A100 SXM4 80 GB, $1.452/hr) rented Dec 9,
-  4:49 AM EST at balance $11.10. Destroyed instance 64891150
-  burned about $0.35 before replacement. Final balance and
-  billing-stopped proof are recorded at shutdown in the
-  delivery note to Turdy (console read).
+- Destroyed instance 64891150: $0.54 charged.
+- Instance 64908360 (A100 SXM4 80 GB, $1.452/hr): $6.10
+  charged at the 8:48 AM EST console read (balance $4.97,
+  credits out 12:13 PM EST). Final charge and
+  billing-stopped proof recorded at shutdown (target by
+  12:00 PM EST).
 
 ## Artifact locations
 
+- Runnable package: ~/workspace/sana-package-dec9 (states,
+  table, manifest, loader, instructions, receipts).
 - Receipts: ~/workspace/sana-repo/receipts/ (consolidated,
-  Gate A, codec accounting, throughput, opt-measure, profile,
-  A/B/C arms, first-token keepsake, introduction, sampled
-  token, packing equivalence, diagnosis).
-- Code: ~/workspace/sana-repo (commit 1ab09e6).
-- Slice-2 seat: ~/workspace/slice2-seat.
-- Box retrieval set: receipts/box-retrieval-dec9/ plus all
-  receipts pulled from instance 64908360 before shutdown,
-  hashes verified at retrieval.
+  Gate A, codec accounting, A/B/C arms, profile, fused,
+  preload, throughput, first-token keepsake, introduction,
+  sampled token, packing equivalence, diagnosis).
+- Code: ~/workspace/sana-repo. Slice-2 seat (stopped):
+  ~/workspace/slice2-seat.

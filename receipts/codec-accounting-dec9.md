@@ -51,9 +51,10 @@ plus the tied lm_head seated from embed_tokens codes; the
   state-addressable and included in the packed states above.
 - Execution-form stored total, once-counted: 9,572,625,970 B
   (words + table + dense retained), 6.58% smaller than dense.
-- Resident float32 lookup buffer: 66,532 B, counted once,
-  shared by reference across all modules (a runtime
-  representation of the canonical BF16 table).
+- Resident lookup buffers, counted once, shared by reference
+  across all modules (runtime representations of the
+  canonical BF16 table): float32 66,532 B and BF16 33,266 B
+  (Cain delta 4 accounting fix).
 
 ## Record / identity / provenance storage
 
@@ -66,7 +67,9 @@ plus the tied lm_head seated from embed_tokens codes; the
   mutation rate) pending the persistent seat at
   ~/workspace/slice2-seat (reseated Dec 9 after two VM-restart
   losses; WAL recovery test passed on an isolated copy: 5
-  events recovered, chain rebuilt; in-memory seating progress
+  events recovered, heads recomputed from parsed events
+  (parse-recovery scope; Ledger.load performs no signature,
+  linkage, or sequence verification); in-memory seating progress
   is not WAL-recoverable until birth seal, stated plainly).
 
 ## Peak execution memory (separate from stored footprint)

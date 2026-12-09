@@ -96,7 +96,8 @@ class SharedTable:
 
     def accounting(self) -> dict:
         return {"canonical_table_bytes": int(self.codes.nbytes),
-                "f32_lookup_buffer_bytes": int(self.f32.numel() * 4)}
+                "f32_lookup_buffer_bytes": int(self.f32.numel() * 4),
+                "bf16_lookup_buffer_bytes": int(self.bf16.numel() * 2)}
 
 
 class SanaLinear(nn.Module):
@@ -177,7 +178,10 @@ class SanaLinear(nn.Module):
                 res[:, r0:r1] = xf @ w.t()
             out = res.reshape(*x.shape[:-1], self.rows)
             if self.bias is not None:
-                out = out + self.bias.to(torch.bfloat16)
+                # Reference GEMM epilogue adds bias in float32
+                # accumulation before rounding; a BF16 add after
+                # BF16 rounding double-rounds (Cain delta 4).
+                out = (out.float() + self.bias.float()).to(torch.bfloat16)
             return out.to(x.dtype)
         xf = x.reshape(-1, self.cols).float()
         res = torch.empty(xf.shape[0], self.rows,

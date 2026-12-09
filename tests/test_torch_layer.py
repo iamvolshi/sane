@@ -97,3 +97,22 @@ def test_scaled_embedding_matches_reference():
     got = emb(ids)
     assert got.dtype == torch.bfloat16
     assert torch.equal(got, want)
+
+
+def test_bf16_bias_epilogue_discrimination():
+    # Cain delta 4 (5): BF16 path must add bias in float32
+    # accumulation, not double-round in BF16. Discriminating
+    # case: matmul result 1.0 (BF16), bias 2^-9: BF16 add
+    # rounds back to 1.0; f32 add keeps 1.001953125 -> BF16
+    # 1.00390625 (1 ulp up). Pre-fix code returns 1.0.
+    table = np.array([0x3F80, 0x0000], dtype=np.uint16)  # 1.0, 0.0
+    shared = SharedTable(table)
+    codes = np.array([[0x3F80]], dtype=np.uint16)
+    bias = torch.tensor([2.0 ** -9])
+    lin = SanaLinear.from_codes(codes, shared, bias=bias)
+    SanaLinear.compute_bf16 = True
+    try:
+        out = lin(torch.tensor([[1.0]], dtype=torch.bfloat16))
+    finally:
+        SanaLinear.compute_bf16 = True
+    assert out.item() == 1.00390625, out.item()

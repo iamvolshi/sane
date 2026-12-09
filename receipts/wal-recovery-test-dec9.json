@@ -1,1 +1,11 @@
-{"caveat":"genesis/WAL recovery does not prove in-memory seating recovery: seat_tensor builds neurons in memory and WAL events land at append points, so a restart during the seat loses in-memory progress until birth seal. Verified separately by seat design inspection; seat untouched during this test.","events_recovered":5,"global_head":"582d35c383a0a7e148ef9394d3eea8acf794f9096988f2fc95549a8c13bf4c8d","method":"copied live seat wal.bin (1481 B) to isolated scratch /tmp/slice2-recovery-test/wal.bin; Ledger.load(wal_path, INIT) with INIT=sha256('sana-slice2-init'); active seat process untouched","seat_state_at_test":"seat_tensor phase (in-memory mint), WAL flat at 1481 B, CPU time advancing; flat WAL during this phase is expected, not a stall","tested_utc":"2026-12-09T12:57Z","verdict":"PASS: WAL parses, all events recovered, hash chain rebuilt (global_head computed), writer sequence state restored (writer 3a2b4195 at seq 5)","what":"slice2 WAL recovery test on isolated copy (GePeTto 7:43/7:52 ruling)"}
+{
+  "caveat": "genesis/WAL recovery does not prove in-memory seating recovery: seat_tensor builds neurons in memory and WAL events land at append points, so a restart during the seat loses in-memory progress until birth seal. Verified separately by seat design inspection; seat untouched during this test.",
+  "events_recovered": 5,
+  "global_head": "582d35c383a0a7e148ef9394d3eea8acf794f9096988f2fc95549a8c13bf4c8d",
+  "method": "copied live seat wal.bin (1481 B) to isolated scratch /tmp/slice2-recovery-test/wal.bin; Ledger.load(wal_path, INIT) with INIT=sha256('sana-slice2-init'); active seat process untouched",
+  "seat_state_at_test": "seat_tensor phase (in-memory mint), WAL flat at 1481 B, CPU time advancing; flat WAL during this phase is expected, not a stall",
+  "tested_utc": "2026-12-09T12:57Z",
+  "verdict": "PASS (parse-recovery scope): WAL parses, all 5 events recovered, global/main heads recomputed from parsed events, writer sequence state restored (writer 3a2b4195 at seq 5). Ledger.load performs no signature, linkage, or sequence-monotonicity verification; those checks are not claimed.",
+  "what": "slice2 WAL recovery test on isolated copy (GePeTto 7:43/7:52 ruling)",
+  "scope": "parse-recovery only (Cain delta 4)"
+}
