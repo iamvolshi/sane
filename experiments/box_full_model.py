@@ -1,0 +1,157 @@
+"""Full-model native parity + generation on the GPU box.
+
+1. Load reference Nemotron (transformers, BF16, CUDA).
+2. Capture reference logits + greedy generation on fixed prompts.
+3. Replace every nn.Linear / nn.Embedding weight in the language
+   model with SANA state-addressed modules seated from the exact
+   BF16 codes (shared table, counted once).
+4. Capture SANA logits + generation under matched conditions.
+5. Receipt: per-prompt logit max diff, top-1 agreement, generated
+   token equality, peak GPU memory for both, stored-form bytes.
+
+Run on box: python3 experiments/box_full_model.py /root/model > receipts/box-full-model.json
+"""
+import gc
+import hashlib
+import json
+import struct
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn as nn
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from sana.native_layer import read_safetensors_tensor
+from sana.torch_layer import SanaEmbedding, SanaLinear
+
+model_dir = Path(sys.argv[1])
+PROMPTS = [
+    "The capital of France is",
+    "Water is made of hydrogen and",
+    "def fibonacci(n):",
+    "The mitochondria is known as the",
+]
+
+def load_table_and_codes():
+    table = None
+    shards = sorted(model_dir.glob("*.safetensors"))
+    all_codes = []
+    for shard in shards:
+        with open(shard, "rb") as f:
+            (hlen,) = struct.unpack("<Q", f.read(8))
+            header = json.loads(f.read(hlen))
+        for name, meta in header.items():
+            if name != "__metadata__" and meta["dtype"] == "BF16":
+                all_codes.append(read_safetensors_tensor(shard, name).ravel())
+    table = np.unique(np.concatenate(all_codes))
+    return table, shards
+
+def main():
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    t0 = time.perf_counter()
+    table, shards = load_table_and_codes()
+    table_hash = hashlib.sha256(table.astype("<u2").tobytes()).hexdigest()
+    tok = AutoTokenizer.from_pretrained(model_dir)
+    model = AutoModelForCausalLM.from_pretrained(
+        model_dir, dtype=torch.bfloat16, device_map="cuda")
+    model.eval()
+
+    def run_all(tag):
+        torch.cuda.reset_peak_memory_stats()
+        out = {}
+        for p in PROMPTS:
+            ids = tok(p, return_tensors="pt").input_ids.cuda()
+            with torch.no_grad():
+                logits = model(ids).logits[0, -1].float().cpu().numpy()
+                gen = model.generate(ids, max_new_tokens=48, do_sample=False,
+                                     pad_token_id=tok.eos_token_id)
+            out[p] = {"logits": logits,
+                      "gen_tokens": gen[0, ids.shape[1]:].cpu().tolist(),
+                      "gen_text": tok.decode(gen[0, ids.shape[1]:],
+                                             skip_special_tokens=True)}
+        peak = torch.cuda.max_memory_allocated()
+        return out, peak
+
+    ref, ref_peak = run_all("reference")
+
+    # Swap in SANA modules.
+    shard_map = {}
+    for shard in shards:
+        with open(shard, "rb") as f:
+            (hlen,) = struct.unpack("<Q", f.read(8))
+            header = json.loads(f.read(hlen))
+        for name, meta in header.items():
+            if name != "__metadata__":
+                shard_map[name] = (shard, meta)
+
+    replaced = 0
+    state_bytes = 0
+    not_represented = []
+    def swap(module, prefix=""):
+        nonlocal replaced, state_bytes
+        for name, child in list(module.named_children()):
+            full = f"{prefix}{name}"
+            wname = full + ".weight"
+            if isinstance(child, nn.Linear) and wname in shard_map:
+                shard, meta = shard_map[wname]
+                if meta["dtype"] != "BF16":
+                    not_represented.append({"tensor": wname, "dtype": meta["dtype"]})
+                    continue
+                codes = read_safetensors_tensor(shard, wname)
+                bias = child.bias.detach().clone() if child.bias is not None else None
+                sana = SanaLinear.from_codes(codes, table, bias=bias)
+                state_bytes += len(sana.words.numpy().tobytes())
+                setattr(module, name, sana.cuda())
+                replaced += 1
+            elif isinstance(child, nn.Embedding) and wname in shard_map:
+                shard, meta = shard_map[wname]
+                if meta["dtype"] != "BF16":
+                    not_represented.append({"tensor": wname, "dtype": meta["dtype"]})
+                    continue
+                codes = read_safetensors_tensor(shard, wname)
+                sana = SanaEmbedding.from_codes(codes, table)
+                state_bytes += len(sana.words.numpy().tobytes())
+                setattr(module, name, sana.cuda())
+                replaced += 1
+            else:
+                swap(child, full + ".")
+
+    swap(model)
+    gc.collect(); torch.cuda.empty_cache()
+    sana_out, sana_peak = run_all("sana")
+
+    per_prompt = {}
+    for p in PROMPTS:
+        r, s = ref[p], sana_out[p]
+        diff = np.abs(r["logits"] - s["logits"])
+        per_prompt[p] = {
+            "logit_max_abs_diff": float(diff.max()),
+            "logit_mean_abs_diff": float(diff.mean()),
+            "top1_agree": bool(np.argmax(r["logits"]) == np.argmax(s["logits"])),
+            "gen_tokens_equal": r["gen_tokens"] == s["gen_tokens"],
+            "ref_gen_text": r["gen_text"],
+            "sana_gen_text": s["gen_text"],
+        }
+    receipt = {
+        "what": "full-model native parity + generation vs original Nemotron operator, matched conditions (BF16, CUDA, greedy)",
+        "table_values": int(len(table)), "table_sha256": table_hash,
+        "modules_replaced": replaced,
+        "not_represented": not_represented,
+        "stored_form": {
+            "state_bytes_words_padded": state_bytes,
+            "table_bytes": int(len(table) * 2),
+            "note": "Stored footprint; peak execution memory reported separately below.",
+        },
+        "peak_gpu_bytes": {"reference": int(ref_peak), "sana": int(sana_peak)},
+        "per_prompt": per_prompt,
+        "all_top1_agree": all(v["top1_agree"] for v in per_prompt.values()),
+        "all_gen_equal": all(v["gen_tokens_equal"] for v in per_prompt.values()),
+        "seconds": time.perf_counter() - t0,
+    }
+    print(json.dumps(receipt, indent=2))
+
+if __name__ == "__main__":
+    main()

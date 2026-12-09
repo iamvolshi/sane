@@ -83,22 +83,103 @@ def _close_seal(row_hash, k_end, kid_s, seq) -> str:
 
 
 class NeuronRecord:
-    """Canonical per-neuron record state (mirrors pinned KRecord)."""
+    """Canonical per-neuron record state (mirrors pinned KRecord).
+
+    Memory-sparse storage: initial (birth) rows derive from
+    (kid, field order, values array, birth authority/source) and
+    are materialized on demand; post-birth opens/closes are kept as
+    a compact ops log plus standing overrides. Row materialization
+    (rows()) reproduces the canonical dicts exactly; Gate C proves
+    it against pinned KRecord. Seating 6,144 neurons x 1,537 fields
+    as row dicts OOM-killed the VM at 6 GB; this form holds the
+    same state in ~80 MB.
+    """
 
     def __init__(self, kid_bytes: bytes):
         self.kid = kid_bytes
         self.kid_s = kid_str(kid_bytes)
         self.k = 0
         self.seq = 0
-        self.rows: list[dict] = []
-        self.open_rows: dict[str, dict] = {}
-        self.closes: list[tuple[int, str]] = []  # (k_end, close_seal)
         self.last_hash = "GENESIS"
         self._last_seal = ""
+        self._init_fields = None      # shared list[str]
+        self._init_values = None      # array('d') aligned to fields
+        self._init_authority = 0.5
+        self._init_source = "birth"
+        self._init_hashes = None      # lazy list[str]
+        self._ops = []                # ("open", field, value, auth, source) / ("close", seq)
+        self._standing = {}           # field -> row tuple (post-birth)
+        self._closed = {}             # seq -> (k_end, seal)
+        self._touched = set()         # fields closed or reopened post-birth
+
+    # --- initial seating (fast path) ---
+    def seat_initial(self, field_names, values, authority=0.5,
+                     source="birth", grid_milli=100):
+        """Open all birth rows streaming: keep values, not row dicts."""
+        from array import array
+        authority = q_float(authority, grid_milli)
+        self._init_fields = field_names
+        self._init_values = array("d", values)
+        self._init_authority = authority
+        self._init_source = source
+        prev = "GENESIS"
+        for i, field in enumerate(field_names):
+            h = _row_hash(i, self.kid_s, field, float(self._init_values[i]),
+                          authority, source, i, prev, "")
+            prev = h
+        self.seq = len(field_names)
+        self.k = len(field_names)
+        self.last_hash = prev if field_names else "GENESIS"
+        return self
+
+    def _initial_hashes(self):
+        if self._init_hashes is None:
+            hashes = []
+            prev = "GENESIS"
+            for i, field in enumerate(self._init_fields):
+                h = _row_hash(i, self.kid_s, field,
+                              float(self._init_values[i]),
+                              self._init_authority, self._init_source,
+                              i, prev, "")
+                hashes.append(h)
+                prev = h
+            self._init_hashes = hashes
+        return self._init_hashes
+
+    def _initial_row(self, field):
+        i = self._init_fields.index(field)
+        hashes = self._initial_hashes()
+        return {"seq": i, "kid": self.kid_s, "field": field,
+                "value": float(self._init_values[i]),
+                "authority": self._init_authority,
+                "source": self._init_source, "k_start": i, "k_end": None,
+                "prev_hash": hashes[i - 1] if i else "GENESIS",
+                "prev_seal": "", "hash": hashes[i]}
+
+    # --- canonical operations ---
+    def standing_row(self, field):
+        if field in self._standing:
+            return self._standing[field]
+        if (self._init_fields is not None and field in self._init_fields
+                and field not in self._touched):
+            return self._initial_row(field)
+        return None
+
+    @property
+    def open_rows(self):
+        fields = list(self._init_fields or [])
+        out = {}
+        for f in fields:
+            r = self.standing_row(f)
+            if r is not None:
+                out[f] = r
+        for f, r in self._standing.items():
+            out[f] = r
+        return out
 
     def open_belief(self, field, value, authority, source, grid_milli=100):
-        # Mirror pinned open_belief: authority quantized inside open,
-        # prev_seal = _last_seal ("" before any close), always present.
+        if self.standing_row(field) is not None:
+            raise ValueError("field already has an open belief")
         authority = q_float(authority, grid_milli)
         k_start = self.k
         self.k += 1
@@ -108,23 +189,65 @@ class NeuronRecord:
                "value": value, "authority": authority, "source": source,
                "k_start": k_start, "k_end": None, "prev_hash": self.last_hash,
                "prev_seal": self._last_seal, "hash": h}
-        self.rows.append(row)
-        self.open_rows[field] = row
+        self._ops.append(("open", field, value, authority, source))
+        self._standing[field] = row
+        self._touched.add(field)
         self.last_hash = h
         self.seq += 1
         return row
 
     def close_belief(self, field):
-        row = self.open_rows.pop(field)
-        row["k_end"] = self.k
+        row = self.standing_row(field)
+        if row is None:
+            raise KeyError(field)
         seal = _close_seal(row["hash"], self.k, self.kid_s, row["seq"])
-        row["close_seal"] = seal
+        self._closed[row["seq"]] = (self.k, seal)
         self._last_seal = seal
-        self.closes.append((self.k, seal))
-        return row
+        self._ops.append(("close", row["seq"]))
+        self._standing.pop(field, None)
+        self._touched.add(field)
+        closed = dict(row)
+        closed["k_end"] = self.k
+        closed["close_seal"] = seal
+        return closed
+
+    def rows(self):
+        """Materialize canonical row dicts (initial + ops replay)."""
+        out = []
+        if self._init_fields is not None:
+            hashes = self._initial_hashes()
+            for i, field in enumerate(self._init_fields):
+                row = self._initial_row(field)
+                if i in self._closed:
+                    row["k_end"], row["close_seal"] = self._closed[i]
+                out.append(row)
+        seq = len(self._init_fields or [])
+        k = seq
+        last_hash = self._initial_hashes()[-1] if self._init_fields else "GENESIS"
+        last_seal = ""
+        open_by_seq = {}
+        for op in self._ops:
+            if op[0] == "close":
+                last_seal = self._closed[op[1]][1]
+                continue
+            _, field, value, authority, source = op
+            h = _row_hash(seq, self.kid_s, field, value, authority,
+                          source, k, last_hash, last_seal)
+            row = {"seq": seq, "kid": self.kid_s, "field": field,
+                   "value": value, "authority": authority, "source": source,
+                   "k_start": k, "k_end": None, "prev_hash": last_hash,
+                   "prev_seal": last_seal, "hash": h}
+            if seq in self._closed:
+                row["k_end"], row["close_seal"] = self._closed[seq]
+            out.append(row)
+            last_hash = h
+            seq += 1
+            k += 1
+        return out
 
     def head_hash(self) -> bytes:
-        return bytes.fromhex(self.last_hash) if self.rows else b"\x00" * 32
+        return (bytes.fromhex(self.last_hash)
+                if self.seq else b"\x00" * 32)
 
 
 class RecordLayer:
@@ -187,12 +310,12 @@ class RecordLayer:
         born_at = int(self.ledger.clock())
         run_table = struct.pack("<IQQ", 1, 0, born_at)
         heads = []
+        field_names = [f"w{j}" for j in range(cols)] + ["b"]
         for i in range(rows):
             kid = make_kid(0, born_at, self.neuron_alloc.base + i)
             rec = NeuronRecord(kid)
-            for j in range(cols):
-                rec.open_belief(f"w{j}", int(ticks[i, j]) / GRID, 0.5, "birth")
-            rec.open_belief("b", 0.0, 0.5, "birth")
+            values = [int(t) / GRID for t in ticks[i]] + [0.0]
+            rec.seat_initial(field_names, values, 0.5, "birth")
             self.neurons.append(rec)
             self.neuron_kids.append(kid)
             heads.append(rec.head_hash())

@@ -81,33 +81,48 @@ class StateAddressedLinear:
         return int(self.table.nbytes)
 
     def tile_workspace_bytes(self) -> int:
-        """Measured resident workspace: one tile of resolved weights."""
+        """Resident execution workspace model, per tile.
+
+        Components (all tile- or chunk-bounded, none scale with the
+        full tensor): resolved BF16 codes (2 B/elem), float32
+        widening (4 B/elem), decoded ranks (8 B/elem), decode index
+        arrays bounded by DECODE_CHUNK (9 arrays x 8 B x chunk).
+        The packed state and table are resident storage, counted
+        separately (state_bytes, table_bytes), not workspace.
+        """
         rows, cols = self.shape
         tile = min(self.tile_rows, rows)
-        return int(tile * cols * 2 + tile * cols * 4)  # BF16 codes + f32 widening
+        elems = tile * cols
+        return int(elems * (2 + 4 + 8) + 9 * 8 * min(self.DECODE_CHUNK, elems))
+
+    DECODE_CHUNK = 8192  # values per decode chunk; bounds index workspace
 
     def _tile_ranks(self, start: int, count: int) -> np.ndarray:
         """Decode only ranks [start, start+count) from the packed stream.
 
-        Word-sliced extraction: resident decode workspace stays
-        tile-sized; the full rank array is never materialized on the
-        execution path. Bits are MSB-first per value (pack_bits).
+        Chunked word-sliced extraction: index arrays are bounded by
+        DECODE_CHUNK, not by tile size, so decode workspace stays
+        chunk-sized. The full rank array is never materialized on
+        the execution path. Bits are MSB-first per value (pack_bits).
         """
-        bit0 = start * RANK_BITS
         words = self._words
-        pos = np.arange(count, dtype=np.int64) * RANK_BITS + bit0
-        wi = (pos // 64).astype(np.intp)
-        shift = 64 - RANK_BITS - (pos % 64)  # may be negative (cross-word)
-        hi = words[wi]
-        nxt = words[np.minimum(wi + 1, len(words) - 1)]
-        sh_pos = np.clip(shift, 0, 63).astype(np.uint64)
-        sh_neg = np.clip(-shift, 0, 63).astype(np.uint64)
-        sh_cross = np.clip(64 + shift, 0, 63).astype(np.uint64)
+        ranks = np.empty(count, dtype=np.uint64)
         mask = np.uint64((1 << RANK_BITS) - 1)
-        ranks = np.where(
-            shift >= 0,
-            (hi >> sh_pos) & mask,
-            ((hi << sh_neg) | (nxt >> sh_cross)) & mask)
+        for c0 in range(0, count, self.DECODE_CHUNK):
+            c1 = min(c0 + self.DECODE_CHUNK, count)
+            n = c1 - c0
+            pos = np.arange(n, dtype=np.int64) * RANK_BITS + (start + c0) * RANK_BITS
+            wi = (pos // 64).astype(np.intp)
+            shift = 64 - RANK_BITS - (pos % 64)
+            hi = words[wi]
+            nxt = words[np.minimum(wi + 1, len(words) - 1)]
+            sh_pos = np.clip(shift, 0, 63).astype(np.uint64)
+            sh_neg = np.clip(-shift, 0, 63).astype(np.uint64)
+            sh_cross = np.clip(64 + shift, 0, 63).astype(np.uint64)
+            ranks[c0:c1] = np.where(
+                shift >= 0,
+                (hi >> sh_pos) & mask,
+                ((hi << sh_neg) | (nxt >> sh_cross)) & mask)
         return ranks
 
     def _tile_weights_f32(self, r0: int, r1: int) -> np.ndarray:

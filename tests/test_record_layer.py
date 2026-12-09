@@ -119,3 +119,23 @@ def test_wal_reload_heads(tmp_path):
     assert reloaded.global_head == head_before
     assert reloaded.frontier.root() == root_before
     reloaded.close()
+
+
+def test_serialized_lengths_match_declared_layout():
+    """V2-2 pin: mutation signed payload 150 B, serialized 214 B."""
+    from sana.events import Event, Mutation
+    mut = Mutation(12345, 500, 0, 2, 0, 0, 1, 0)
+    assert len(mut.pack()) == 27
+    ev = Event(e=7, receipt_t=1700000000, writer_key_id=b"\x01" * 16,
+               writer_seq=3, op=3, flags=0, registry_version=2,
+               prev_hash=b"\x02" * 32, kid=b"\x03" * 24, field_id=5,
+               k=42, payload=mut.pack())
+    assert len(ev.signed_bytes()) == 150
+    ev.signature = b"\x00" * 64
+    assert len(ev.serialize()) == 214
+
+
+def test_anchor_is_288_bytes(tmp_path):
+    layer, registry, ledger, _ = build(tmp_path)
+    anchor = ledger.make_anchor(registry, b"\x00" * 32)
+    assert len(anchor) == 288

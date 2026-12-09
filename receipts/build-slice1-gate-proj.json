@@ -38,20 +38,20 @@
     "state_bytes_packed_15bit_ranks": 17694720,
     "table_bytes": 33266,
     "dense_bf16_bytes": 18874368,
-    "tile_workspace_bytes": 589824,
-    "seat_seconds": 16.67149692700059,
-    "verify_resolution_seconds": 4.481198151999706,
-    "table_build_seconds": 0.0008800430005067028,
-    "forward_median_seconds_tiled_f32": 0.2732622574999368,
-    "forward_median_seconds_dense_f32": 0.0009792569999262923,
+    "tile_workspace_bytes": 1966080,
+    "seat_seconds": 10.535341994999726,
+    "verify_resolution_seconds": 4.264622186999986,
+    "table_build_seconds": 0.0009471140001551248,
+    "forward_median_seconds_tiled_f32": 0.6243436065001333,
+    "forward_median_seconds_dense_f32": 0.013349313499929849,
     "peak_resident_memory": {
       "native_tiled_forward": {
-        "tracemalloc_peak_bytes": 8777144,
+        "tracemalloc_peak_bytes": 1795396,
         "rss_peak_delta_kb": 0
       },
       "dense_reconstruction_forward": {
         "tracemalloc_peak_bytes": 2340423064,
-        "rss_peak_delta_kb": 13408
+        "rss_peak_delta_kb": 6612
       },
       "note": "Native execution resolves one 64-row tile at a time and never materializes the dense tensor; dense reconstruction resolves all 9,437,184 weights before executing. tracemalloc peaks are Python-side allocations during one forward; RSS deltas are process peak growth."
     },

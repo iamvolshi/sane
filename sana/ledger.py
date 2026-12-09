@@ -24,7 +24,7 @@ from sana.events import (
 )
 
 INIT_COMMITMENT_PLACEHOLDER = b"\x00" * 32
-ANCHOR_SIZE = 256
+ANCHOR_SIZE = 288
 ANCHOR_CADENCE_EVENTS = 1024
 ANCHOR_CADENCE_SECONDS = 60
 GOVERNED_RATE = 500  # events/s sustained (bench-measured floor, spec v2)
@@ -252,13 +252,17 @@ class Ledger:
         flags = 1 if voided_span else 0
         prev_anchor_hash = (hashlib.sha256(self.anchors[-1]).digest()
                             if self.anchors else self.init_commitment)
+        wal_head_hash = (hashlib.sha256(self.events[-1].serialize()).digest()
+                         if self.events else self.init_commitment)
+        # 288 B anchor (GePeTto Dec 9 2:24 AM): header 32 + six
+        # authenticated hashes + 64 signature. Anchor 0 carries the
+        # model init commitment in the previous-anchor-hash slot.
         body = struct.pack(
             "<IIQQq32s32s32s32s32s32s",
             1, flags, covered_e, covered_e + 1, int(self.clock()),
             self.frontier.root(), self.global_head, registry.root(),
-            map_root, prev_anchor_hash,
-            self.init_commitment if not self.anchors else b"\x00" * 32)
-        assert len(body) == 192, len(body)
+            map_root, prev_anchor_hash, wal_head_hash)
+        assert len(body) == 224, len(body)
         anchor = body + self.anchor_priv.sign(body)
         assert len(anchor) == ANCHOR_SIZE
         self.anchors.append(anchor)

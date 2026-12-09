@@ -84,14 +84,14 @@ def main():
         if outcome_sana is not None:
             detail["outcome"] = [outcome_sana, outcome_canon]
             ok &= outcome_sana == outcome_canon
-        detail["rows"] = [len(sana_rec.rows), len(canon.rows)]
-        ok &= sana_rec.rows == canon.rows
+        detail["rows"] = [len(sana_rec.rows()), len(canon.rows)]
+        ok &= sana_rec.rows() == canon.rows
         ok &= sana_rec.k == canon.k
         # Historical reconstruction at every k boundary.
         hist_ok = True
         for k in range(canon.k + 1):
             for f in FIELDS:
-                if standing_at(sana_rec.rows, f, k) != standing_at(canon.rows, f, k):
+                if standing_at(sana_rec.rows(), f, k) != standing_at(canon.rows, f, k):
                     hist_ok = False
         detail["historical_all_k"] = hist_ok
         ok &= hist_ok
@@ -151,9 +151,9 @@ def main():
     compare("after scar trajectory (rows unchanged by injury)")
 
     # Two-neuron isolation: mutate neuron 1, neuron 0 rows unchanged.
-    rows0_before = [dict(r) for r in sana_rec.rows]
+    rows0_before = [dict(r) for r in sana_rec.rows()]
     layer.replace(1, 0, 5, 900, 2)
-    isolation_ok = sana_rec.rows == rows0_before
+    isolation_ok = sana_rec.rows() == rows0_before
     checks.append({"step": "two-neuron isolation", "ok": bool(isolation_ok)})
     if not isolation_ok:
         failures.append("two-neuron isolation")

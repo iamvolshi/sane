@@ -1,0 +1,60 @@
+{
+  "gate": "B production-kernel parity",
+  "tensor": "model.language_model.layers.0.mlp.gate_proj.weight",
+  "kernels": {
+    "float64_pinned": "tiled float64 matvec vs dense float64 matvec; bar: exact 0.0",
+    "float32_blas": "numpy BLAS sgemv per tile vs dense sgemv; bar: exact 0.0 (tiling invariance)",
+    "float32_vs_f64": "float32 tiled vs float64 reference; bar: max diff <= cols*eps32*sum|w*x| per row"
+  },
+  "environment": {
+    "interpreter": "/home/hatch/workspace/.fwvenv/bin/python",
+    "python_version": "3.12.3",
+    "numpy_version": "2.5.5",
+    "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39"
+  },
+  "results": {
+    "seeded_uniform_32": {
+      "vectors": 32,
+      "float64_max_abs_diff": 0.0,
+      "float32_tiling_max_abs_diff": 0.0,
+      "float32_vs_f64_worst_diff_over_bound": 0.0003021166135518836,
+      "pass": true
+    },
+    "zeros": {
+      "vectors": 1,
+      "float64_max_abs_diff": 0.0,
+      "float32_tiling_max_abs_diff": 0.0,
+      "float32_vs_f64_worst_diff_over_bound": 0.0,
+      "pass": true
+    },
+    "ones": {
+      "vectors": 1,
+      "float64_max_abs_diff": 0.0,
+      "float32_tiling_max_abs_diff": 0.0,
+      "float32_vs_f64_worst_diff_over_bound": 3.207430300458578e-05,
+      "pass": true
+    },
+    "alternating": {
+      "vectors": 1,
+      "float64_max_abs_diff": 0.0,
+      "float32_tiling_max_abs_diff": 0.0,
+      "float32_vs_f64_worst_diff_over_bound": 3.470000134382024e-05,
+      "pass": true
+    },
+    "large_1e3": {
+      "vectors": 4,
+      "float64_max_abs_diff": 0.0,
+      "float32_tiling_max_abs_diff": 0.0,
+      "float32_vs_f64_worst_diff_over_bound": 0.0002442543611732533,
+      "pass": true
+    },
+    "tiny_1e-6": {
+      "vectors": 4,
+      "float64_max_abs_diff": 0.0,
+      "float32_tiling_max_abs_diff": 0.0,
+      "float32_vs_f64_worst_diff_over_bound": 0.00027881750093278337,
+      "pass": true
+    }
+  },
+  "pass": true
+}

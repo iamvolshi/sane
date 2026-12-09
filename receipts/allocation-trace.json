@@ -1,0 +1,40 @@
+{
+  "what": "allocation lifetime trace: decode -> BF16 resolution -> operator execution",
+  "tensor": "model.language_model.layers.0.mlp.gate_proj.weight",
+  "shape": [
+    6144,
+    1536
+  ],
+  "results": {
+    "tile_32": {
+      "forward_peak_bytes": 1223910,
+      "workspace_model_bytes": 1277952
+    },
+    "tile_64": {
+      "forward_peak_bytes": 1795116,
+      "workspace_model_bytes": 1966080
+    },
+    "tile_128": {
+      "forward_peak_bytes": 3564588,
+      "workspace_model_bytes": 3342336
+    },
+    "rows_512_tile_64": {
+      "forward_peak_bytes": 1772604
+    },
+    "rows_6144_tile_64": {
+      "forward_peak_bytes": 1795116
+    }
+  },
+  "per_stage_peak_bytes_tile64": {
+    "decode_tile_ranks": 1583072,
+    "resolve_tile_weights": 1770292,
+    "matvec_tile": 1770292,
+    "full_forward": 1795116
+  },
+  "analysis": {
+    "tile_scaling_ratio_128_over_32": 2.9124592494546166,
+    "row_count_peak_delta_fraction": 0.01269996005876101,
+    "full_tensor_materialization": false,
+    "explanation": "Peak scales with tile dimensions and is invariant to total rows: no allocation on the execution path scales with the full tensor. The earlier gap (peak 8.78 MB vs the 589,824 B model) came from decode index arrays (pos/wi/shift temporaries at 8 B per element across ~9 arrays) omitted from the original model, not from dense materialization. Decode is now chunked (8192 values), bounding index workspace; the corrected model counts codes (2 B/elem) + f32 widening (4 B/elem) + ranks (8 B/elem) + chunk index arrays. Packed state (17.7 MB) and table (33 KB) are resident storage, counted separately from workspace."
+  }
+}
