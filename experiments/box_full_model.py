@@ -140,7 +140,30 @@ def main():
             "ref_gen_text": r["gen_text"],
             "sana_gen_text": s["gen_text"],
         }
+    # First native token (Darren's keepsake, Dec 9 3:04 AM EST):
+    # first generated token of the first prompt under SANA.
+    import datetime
+    first_prompt = PROMPTS[0]
+    first_tok_id = sana_out[first_prompt]["gen_tokens"][0]
+    first_token = {
+        "token_id": int(first_tok_id),
+        "token_text": tok.decode([first_tok_id]),
+        "prompt": first_prompt,
+        "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "parity_at_moment": per_prompt[first_prompt],
+    }
+    raw_path = Path("receipts/box-raw-generation.txt")
+    raw_path.parent.mkdir(exist_ok=True)
+    with open(raw_path, "w") as f:
+        for p in PROMPTS:
+            f.write(f"PROMPT: {p}\n")
+            f.write(f"REFERENCE TOKENS: {ref[p]['gen_tokens']}\n")
+            f.write(f"REFERENCE TEXT: {ref[p]['gen_text']}\n")
+            f.write(f"SANA TOKENS: {sana_out[p]['gen_tokens']}\n")
+            f.write(f"SANA TEXT: {sana_out[p]['gen_text']}\n\n")
+
     receipt = {
+        "first_native_token": first_token,
         "what": "full-model native parity + generation vs original Nemotron operator, matched conditions (BF16, CUDA, greedy)",
         "table_values": int(len(table)), "table_sha256": table_hash,
         "modules_replaced": replaced,
