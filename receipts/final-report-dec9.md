@@ -12,9 +12,12 @@ measured on the tested revision (commit 65ff995, kid:sana);
 the rename touches the KID identifier and text only. The
 sealed payload bytes are unchanged (sha256 b39a09c5...),
 loader logic is unchanged, and the seal discrimination
-checks re-pass under kid:sane on the VM. The repo rename
-iamvolshi/sana to iamvolshi/sane happens at push time on
-Cain PASS. Identifier disclosure: the env var
+checks re-pass under kid:sane on the VM. Cain delta 11
+returned PASS on commit c93a4e4 (Dec 9, 2026; verdict:
+goals/ktn-knowledge-time-neuron/hidden_files/sana-dec8/cain-delta11-dec9.md).
+The repo rename iamvolshi/sana to iamvolshi/sane and the
+push happen on Darren's word; neither has been executed
+yet. Identifier disclosure: the env var
 SANA_WRAPPER_KEY and the seal keystream domain
 b"sana-roadmap-seal-v2" keep their pre-rename names from
 the tested revision deliberately (renaming the env var
@@ -41,10 +44,20 @@ produced the model: table hash, per-tensor manifest hashes,
 seating receipts, the road map census minted as a KID entry,
 and the Cain verdict chain. Provenance is what makes it
 certified, not exactness alone. The Certified Exact
-designation is pending Cain PASS and verified delivery
-(GePeTto, Dec 9, 10:54): until both land, the package is
-exactness-measured and provenance-bound, not yet
-designated. Nothing pushes until Cain PASS.
+designation is claimed: both halves of GePeTto's Dec 9
+10:54 bar have landed. Verified delivery was established
+in Cain deltas 8-10 (destination hashes independently
+recomputed; package and production-loader fidelity PASS),
+and Cain delta 11 returned PASS on the reviewed commit
+c93a4e41dc8751f311664ad816003aaa353b9355 (Dec 9, 2026;
+verdict: goals/ktn-knowledge-time-neuron/hidden_files/sana-dec8/cain-delta11-dec9.md).
+Certification binds to that reviewed commit and its
+artifact hashes (states.bin sha256 db76aa03...,
+9.61 GB (9,605,960,706 bytes); table sha256 d9120963...;
+manifest sha256 c8da7617...; sealed payload sha256
+b39a09c5...). This commit records the certification; it
+changes report text only. The push and repo rename wait
+for Darren's word.
 
 - 528 modules state-addressed (every Linear and Embedding in
   the model, tied lm_head seated from embed_tokens codes).
@@ -219,16 +232,28 @@ attention in all arms.
   receipt, human-first numbers, modules_total corrected to
   528. Delta 9 returned BREAK (K1, rename sweep) on
   1d3da34; K1 was fixed at af38ba4; delta 10 returned
-  BREAK (L1, this stale verification-state sentence);
-  delta 11 re-attack pending on this fix commit. Nothing
-  has been pushed; pushes wait for Cain PASS.
+  BREAK (L1, stale verification-state sentence); L1 was
+  fixed at c93a4e4; delta 11 returned PASS on c93a4e4
+  (Dec 9, 2026; verdict:
+  goals/ktn-knowledge-time-neuron/hidden_files/sana-dec8/cain-delta11-dec9.md).
+  This commit records that PASS and claims the Certified
+  Exact designation against the reviewed commit c93a4e4;
+  it changes report text only, no artifact, receipt, or
+  hash. No further Cain round is pending on this
+  certification recording. Nothing has been pushed; the
+  push and the repo rename to iamvolshi/sane wait for
+  Darren's word.
 - Commits carry fix, harnesses, receipts (local; remote main
-  remains 9d94d05 until PASS).
+  remains 9d94d05 until the push on Darren's word).
 
 ## Remaining limitations
 
 - Parity proven on four prompts under greedy decoding; wider
-  quality equivalence unmeasured.
+  quality equivalence unmeasured. Multimodal behavioral
+  parity is unverified (text prompts only; vision/audio
+  sections lazy, 0 resolved on text). Quality belongs to
+  the original model; SANE's measured claim is fidelity
+  with a smaller stored representation, not improvement.
 - Stored form 9.6 GB against 10.25 GB dense at naive width
   (640 MB smaller); the large reduction numbers belong to
   derivation/born-in-form, not this seating.
@@ -247,11 +272,13 @@ attention in all arms.
 - Destroyed instance 64891150: $0.54 charged.
 - Instance 64908360 (A100 SXM4 80 GB, $1.452/hr): $6.10
   charged at the 8:48 AM EST console read (balance $4.97,
-  credits out 12:13 PM EST). Latest console read: Darren,
-  11:40 AM EST, balance $0.43, credits exhaust about
-  11:58 AM EST; final preservation was retrieved before
+  credits out 12:13 PM EST). Later console reads by
+  Darren: 11:40 AM EST balance $0.43; 11:52 AM EST
+  balance $0.12, month total $79.87 (Nov 9 to Dec 9, 2026,
+  all instance charges). Credits exhaust about 11:58 AM
+  EST; final preservation was retrieved before
   exhaustion. Final charge and billing-stopped proof are
-  still pending console confirmation at shutdown; no
+  still pending a post-exhaustion console read; no
   final-charge or billing-stopped claim is made here.
 
 ## Artifact locations
