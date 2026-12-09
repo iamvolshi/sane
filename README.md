@@ -49,12 +49,18 @@ the only priority is Nemotron running inside SANA. No Vast spend.
 `scalar_forward_comparisons=33266`, `row_forward_comparisons=32`,
 `row_width=1536`, `seed=29`. Positions are 1-based ticks,
 position = tick/100000, tick 0 reserved for unaddressed zero, so ticks
-0..100000 give 100,001 positions. Tests: 22 passed
+0..100000 give 100,001 positions. Tests: 29 passed
 (`python -m unittest discover -s tests -v`), including headline
 mutation discrimination (seated positions must resolve to the
 expected direct codes; the check fails on a mutated table entry and
 on off-grid positions, passes on the true table), serialized-decode
-verification tests, and GePeTto's trim-handoff tests.
+verification tests, GePeTto's trim-handoff tests, and the round-3
+audit tests (BF16 geometry rank parity against the address table,
+with a flipped-mask-bit mutation that must break parity; derived-trim
+exact reconstruction with a corrupted-correction mutation that must
+break decode). The full-vocabulary parity test runs where the
+checkpoint-derived codes file is present and skips where it is
+absent; the pinned-subset parity test always runs.
 
 **Spec Gate 2 (native tensor proof) — measured, receipt `receipts/gate2-receipt.json`.**
 Scope: this is the numpy tensor proof. Ticks are derived from
@@ -121,6 +127,47 @@ Scope per the script: serialized diagnostic streams including
 headers, excluding the shared BF16 table, KATIE record, and runtime
 memory; not a SANA model bundle. The record measurement above stands
 separately.
+
+BF16 geometric board (GePeTto, receipt
+`receipts/bf16-geometry-nemotron.json`), measured on the real
+Nemotron vocabulary: the 512x128 membership board serializes the
+16,633-code table in 8,192 bytes against 33,266 bytes for the dense
+uint16 table (25,074 bytes saved, 4.06x), with 513 prefix counts
+derived on boot and never serialized; 152 of 512 rows are active.
+Format tests pass exhaustively (65,536 coordinate checks; 65,280
+finite codes bit-exact, 2 infinities, 254 NaN class checks).
+Independent rank parity was checked outside the script's internal
+roundtrip: for all 16,633 codes, board rank and restored-board rank
+equal the sorted-table tick from `sana.packing.ticks_from_codes` and
+`AddressTable.code_at_position(tick/GRID)`, and the coordinate
+inverse returns the code (0 mismatches; rank 0 stays reserved).
+Scope: table-representation measurement only. Per-connection state,
+framing, KATIE record, and runtime memory are excluded, and the
+state/record accounting above stands unchanged; the saving is in
+how the table itself is represented, not in the state stream.
+
+Derived-trim audit (GePeTto, receipt
+`receipts/derived-trim-gateproj.json`), measured on gate_proj ranks
+with corrections counted in every serialized byte: rank stream
+12.73 bits/rank; direct_trim 13.03; base_mode 13.23 (correction
+fraction 0.8937, 8,433,734 corrections); pattern 13.24 (0.8150,
+7,691,366 corrections); base_pattern 13.24 (0.8148, 7,689,118
+corrections). All five arms reconstruct exactly. No derived arm
+beats the raw rank stream on this frozen foreign tensor: pattern
+generators cut corrections against base_mode, but generator and
+selector bytes offset the gain. The rank arm cross-checks against
+the numeral audit's rank arm on the same tensor: both zlib-compress
+the identical 15,018,617-byte payload, and the 17-byte total delta
+(15,018,652 vs 15,018,669) is exactly the JSON header-length
+difference (31 vs 48 bytes) under the same 4-byte length prefix.
+Fit scope, stated in the receipt: the base_mode table is fitted on
+all gate_proj ranks and pattern generators on a 4,096-block sample
+of the same tensor, with corrections counted on all 9,437,184
+ranks; this is an in-sample diagnostic with no held-out claim.
+Scope: serialized base/generator/selector/correction/framing
+streams; BF16 table, KATIE record, and runtime memory excluded.
+These are state-stream diagnostics beside the record accounting
+above, not bundle totals.
 
 Size is stated as measured structure. The 0.16 bits/weight figure
 from Darren's Dec 3 toy nets came from a model where about 2,000

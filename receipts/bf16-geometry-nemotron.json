@@ -1,0 +1,57 @@
+{
+  "kind": "BF16 geometric membership board measured on the real Nemotron vocabulary",
+  "script": "experiments/bf16_geometry.py (main 18eb10a)",
+  "input": "sorted distinct BF16 uint16 codes exported from both hash-verified checkpoint shards; codes .npy stored outside Git (measurement scratch and ~/workspace/sana-data/) and is not committed",
+  "checkpoint": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+  "revision": "a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+  "source_sha256": {
+    "model-00001-of-00001.safetensors": "c6781838e60447855dd8e56f5de8f887d7a574c1ed411b91a59306481f7c1ee9",
+    "model-frozen-shared-kv.safetensors": "d2bc44c8d46c59de46f8a6c8ecd1db734a7292e812e14cd066b478352b52148e"
+  },
+  "table_sha256": "2ca69123f46139c9577f1f103fa59ebfc4bd888f0a302cabda62b603ce7aa7b0",
+  "total_bf16_values_scanned": 5123178979,
+  "tensors_scanned": 2011,
+  "format_tests": {
+    "coordinate_checks": 65536,
+    "finite_bit_exact": 65280,
+    "infinity_bit_exact": 2,
+    "nan_class_checks": 254,
+    "nan_payload_preserved_by_coordinates": true
+  },
+  "vocabulary": {
+    "source": "Nemotron pinned checkpoint vocabulary (sorted distinct BF16 codes from both hash-verified shards)",
+    "distinct_codes": 16633,
+    "active_rows": 152,
+    "occupied_row_bounds": [
+      0,
+      390
+    ],
+    "minimum": -212.0,
+    "maximum": 900.0,
+    "minimum_nonzero_magnitude": 2.064642808932357e-21,
+    "exact_rank_roundtrips": 16633,
+    "dense_table_bytes": 33266,
+    "membership_bytes": 8192,
+    "boot_prefix_entries": 513,
+    "prefix_uint16_bytes": 1026,
+    "membership_sha256": "2162bf73bd93b929585188e71403bb7af2d131d0d3a7821016690919160be69f",
+    "scope": "Membership only; excludes per-connection state, framing, KATIE record and actual Python object overhead."
+  },
+  "independent_rank_parity": {
+    "method": "for every code: VocabularyBoard.rank and restored-board rank vs sorted-table tick from sana.packing.ticks_from_codes and sana.bf16_address.AddressTable.code_at_position(tick/GRID); coordinate inverse checked via code_at",
+    "checked_codes": 16633,
+    "mismatches": 0,
+    "rank_zero_reserved": true
+  },
+  "table_representation": {
+    "membership_bytes": 8192,
+    "dense_table_bytes": 33266,
+    "bytes_saved_vs_dense": 25074,
+    "ratio_dense_to_membership": 4.060791015625,
+    "boot_prefix_entries": 513,
+    "prefix_uint16_bytes_if_materialized": 1026,
+    "prefix_serialized": false
+  },
+  "scope": "Table-representation measurement only: 512x128 membership masks (8,192 B) plus boot-derived prefix counts. Excludes per-connection state, framing, KATIE record, runtime memory, and Python object overhead. Rank parity is exact for the pinned vocabulary; this is not a native layer or model-fidelity result.",
+  "reading": "The geometric board preserves sorted-table rank semantics exactly on all 16,633 Nemotron BF16 codes while serializing the table as membership only. The saving is a table-representation saving, not a state-stream or record saving; Gate 2 state/record accounting stands separately."
+}

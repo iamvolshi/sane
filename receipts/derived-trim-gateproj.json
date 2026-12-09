@@ -1,0 +1,82 @@
+{
+  "kind": "derived trim audit (GePeTto diagnostic), measured on gate_proj ranks",
+  "script": "experiments/derived_trim_audit.py (main e4060b6)",
+  "input": "gate_proj ticks (1-based table ranks) exported from the hash-verified checkpoint via sana.packing.ticks_from_codes; ranks.npy was scratch only and is not committed",
+  "tensor": "model.language_model.layers.0.mlp.gate_proj.weight",
+  "shape": [
+    6144,
+    1536
+  ],
+  "ranks": 9437184,
+  "source_sha256": {
+    "model-00001-of-00001.safetensors": "c6781838e60447855dd8e56f5de8f887d7a574c1ed411b91a59306481f7c1ee9",
+    "model-frozen-shared-kv.safetensors": "d2bc44c8d46c59de46f8a6c8ecd1db734a7292e812e14cd066b478352b52148e"
+  },
+  "table_sha256": "2ca69123f46139c9577f1f103fa59ebfc4bd888f0a302cabda62b603ce7aa7b0",
+  "parameters": {
+    "block_B": 64,
+    "patterns_K": 32,
+    "fit_sample_blocks_max": 4096,
+    "fit_seed": 29,
+    "fit_iterations": 5,
+    "fit_scope": "base_mode table fitted on all gate_proj ranks; pattern generators fitted on a 4,096-block sample of the same tensor; corrections counted on all 9,437,184 ranks; in-sample diagnostic, no held-out generalization claim"
+  },
+  "audit": {
+    "shape": [
+      6144,
+      1536
+    ],
+    "arms": {
+      "rank": {
+        "bytes": 15018652,
+        "bits_per_rank": 12.731469048394096,
+        "exact": true,
+        "correction_fraction": 0.0,
+        "corrections": 0
+      },
+      "direct_trim": {
+        "bytes": 15373157,
+        "bits_per_rank": 13.031986660427517,
+        "exact": true,
+        "correction_fraction": 0.0,
+        "corrections": 0
+      },
+      "base_mode": {
+        "bytes": 15610432,
+        "bits_per_rank": 13.23312717013889,
+        "exact": true,
+        "correction_fraction": 0.8936706119113498,
+        "corrections": 8433734
+      },
+      "pattern": {
+        "bytes": 15617743,
+        "bits_per_rank": 13.239324781629774,
+        "exact": true,
+        "correction_fraction": 0.8150064680311415,
+        "corrections": 7691366
+      },
+      "base_pattern": {
+        "bytes": 15618148,
+        "bits_per_rank": 13.23966810438368,
+        "exact": true,
+        "correction_fraction": 0.8147682613796658,
+        "corrections": 7689118
+      }
+    },
+    "scope": "Serialized base, generator, selectors, corrections and framing; excludes BF16 table, KATIE ledger and runtime memory."
+  },
+  "rank_arm_cross_check": {
+    "tensor": "same gate_proj ranks [6144,1536] as receipts/numeral-audit-gateproj.json",
+    "numeral_rank_bytes": 15018669,
+    "derived_rank_bytes": 15018652,
+    "delta_bytes_derived_minus_numeral": -17,
+    "shared_zlib_payload_bytes": 15018617,
+    "numeral_header_bytes": 48,
+    "derived_header_bytes": 31,
+    "length_prefix_bytes_each": 4,
+    "rebuilt_numeral_bytes": 15018669,
+    "rebuilt_derived_bytes": 15018652,
+    "explanation": "Both rank arms zlib-compress the identical little-endian uint16 rank payload at level 9 and add a 4-byte length prefix plus a JSON header. The byte delta is exactly the header-length difference (derived array header vs numeral object header); rebuilt totals match both receipts."
+  },
+  "reading": "Best measured arm is rank at 12.73 bits/rank. base_mode correction fraction 0.8937; pattern 0.8150; base_pattern 0.8148. All arms reconstruct exactly with corrections counted in the serialized bytes. Scope: serialized base/generator/selector/correction/framing streams only; BF16 table, KATIE record, and runtime memory excluded, so these are state-stream diagnostics beside the Gate 2 record accounting, not bundle totals. Size is reported as measured structure; no toy-net 0.16 target is chased."
+}
