@@ -1,0 +1,60 @@
+{
+  "build_slice": 1,
+  "what": "state-addressed gate_proj native execution, tiled resident decoding",
+  "tensor": "model.language_model.layers.0.mlp.gate_proj.weight",
+  "shape": [
+    6144,
+    1536
+  ],
+  "weights": 9437184,
+  "source_sha256": {
+    "model-00001-of-00001.safetensors": "c6781838e60447855dd8e56f5de8f887d7a574c1ed411b91a59306481f7c1ee9",
+    "model-frozen-shared-kv.safetensors": "d2bc44c8d46c59de46f8a6c8ecd1db734a7292e812e14cd066b478352b52148e"
+  },
+  "environment": {
+    "interpreter": "/home/hatch/workspace/.fwvenv/bin/python",
+    "python_version": "3.12.3",
+    "numpy_version": "2.5.5",
+    "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39"
+  },
+  "gate_a_exact_resolution": {
+    "bit_mismatches": 0,
+    "bit_comparisons": 9437184,
+    "exact": true,
+    "table_entries": 16633,
+    "table_sha256": "2ca69123f46139c9577f1f103fa59ebfc4bd888f0a302cabda62b603ce7aa7b0"
+  },
+  "native_execution": {
+    "tile_rows": 64,
+    "tiles": 96,
+    "vectors": 32,
+    "seed": 29,
+    "float64_pinned_max_abs_diff_vs_dense": 0.0,
+    "float64_exact_equality": true,
+    "float32_blas_max_abs_diff_vs_dense": 0.0,
+    "note": "float64 leg: identical accumulation order tiled and dense, exact equality is the bar. float32 leg: per-row BLAS matvec, tiling invariance check."
+  },
+  "cost_1_native_execution": {
+    "state_bytes_packed_15bit_ranks": 17694720,
+    "table_bytes": 33266,
+    "dense_bf16_bytes": 18874368,
+    "tile_workspace_bytes": 589824,
+    "seat_seconds": 16.67149692700059,
+    "verify_resolution_seconds": 4.481198151999706,
+    "table_build_seconds": 0.0008800430005067028,
+    "forward_median_seconds_tiled_f32": 0.2732622574999368,
+    "forward_median_seconds_dense_f32": 0.0009792569999262923,
+    "peak_resident_memory": {
+      "native_tiled_forward": {
+        "tracemalloc_peak_bytes": 8777144,
+        "rss_peak_delta_kb": 0
+      },
+      "dense_reconstruction_forward": {
+        "tracemalloc_peak_bytes": 2340423064,
+        "rss_peak_delta_kb": 13408
+      },
+      "note": "Native execution resolves one 64-row tile at a time and never materializes the dense tensor; dense reconstruction resolves all 9,437,184 weights before executing. tracemalloc peaks are Python-side allocations during one forward; RSS deltas are process peak growth."
+    },
+    "note": "Tile workspace = one 64-row tile of BF16 codes + float32 widening, the resident decode workspace. State+table is the stored form; dense BF16 is the checkpoint form of this tensor."
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "gate": "C differential replay vs pinned KRecord 0a3ae744",
+  "cases": [
+    {
+      "step": "initial seating",
+      "ok": true,
+      "rows": [
+        4,
+        4
+      ],
+      "historical_all_k": true,
+      "canon_verify": "OK: 4 rows, chain sealed, intervals contiguous, k now 4"
+    },
+    {
+      "step": "candidate weaker claim",
+      "ok": true,
+      "outcome": [
+        "candidate",
+        "candidate"
+      ],
+      "rows": [
+        4,
+        4
+      ],
+      "historical_all_k": true,
+      "canon_verify": "OK: 4 rows, chain sealed, intervals contiguous, k now 4"
+    },
+    {
+      "step": "seated stronger claim",
+      "ok": true,
+      "outcome": [
+        "seated",
+        "seated"
+      ],
+      "rows": [
+        5,
+        5
+      ],
+      "historical_all_k": true,
+      "canon_verify": "OK: 5 rows, chain sealed, intervals contiguous, k now 5"
+    },
+    {
+      "step": "reaffirmed different value",
+      "ok": true,
+      "outcome": [
+        "reaffirmed",
+        "reaffirmed"
+      ],
+      "rows": [
+        5,
+        5
+      ],
+      "historical_all_k": true,
+      "canon_verify": "OK: 5 rows, chain sealed, intervals contiguous, k now 5"
+    },
+    {
+      "step": "seated w1",
+      "ok": true,
+      "outcome": [
+        "seated",
+        "seated"
+      ],
+      "rows": [
+        6,
+        6
+      ],
+      "historical_all_k": true,
+      "canon_verify": "OK: 6 rows, chain sealed, intervals contiguous, k now 6"
+    },
+    {
+      "step": "candidate after seat",
+      "ok": true,
+      "outcome": [
+        "candidate",
+        "candidate"
+      ],
+      "rows": [
+        6,
+        6
+      ],
+      "historical_all_k": true,
+      "canon_verify": "OK: 6 rows, chain sealed, intervals contiguous, k now 6"
+    },
+    {
+      "step": "seated with dock",
+      "ok": true,
+      "outcome": [
+        "seated",
+        "seated"
+      ],
+      "rows": [
+        7,
+        7
+      ],
+      "historical_all_k": true,
+      "canon_verify": "OK: 7 rows, chain sealed, intervals contiguous, k now 7"
+    },
+    {
+      "step": "seated w1 again (interleaved closures)",
+      "ok": true,
+      "outcome": [
+        "seated",
+        "seated"
+      ],
+      "rows": [
+        8,
+        8
+      ],
+      "historical_all_k": true,
+      "canon_verify": "OK: 8 rows, chain sealed, intervals contiguous, k now 8"
+    },
+    {
+      "step": "seated w0 third time",
+      "ok": true,
+      "outcome": [
+        "seated",
+        "seated"
+      ],
+      "rows": [
+        9,
+        9
+      ],
+      "historical_all_k": true,
+      "canon_verify": "OK: 9 rows, chain sealed, intervals contiguous, k now 9"
+    },
+    {
+      "step": "candidate w2",
+      "ok": true,
+      "outcome": [
+        "reaffirmed",
+        "reaffirmed"
+      ],
+      "rows": [
+        9,
+        9
+      ],
+      "historical_all_k": true,
+      "canon_verify": "OK: 9 rows, chain sealed, intervals contiguous, k now 9"
+    },
+    {
+      "step": "seated w2 equal-ish",
+      "ok": true,
+      "outcome": [
+        "seated",
+        "seated"
+      ],
+      "rows": [
+        10,
+        10
+      ],
+      "historical_all_k": true,
+      "canon_verify": "OK: 10 rows, chain sealed, intervals contiguous, k now 10"
+    },
+    {
+      "step": "after scar trajectory (rows unchanged by injury)",
+      "ok": true,
+      "rows": [
+        10,
+        10
+      ],
+      "historical_all_k": true,
+      "canon_verify": "OK: 10 rows, chain sealed, intervals contiguous, k now 10"
+    },
+    {
+      "step": "two-neuron isolation",
+      "ok": true
+    },
+    {
+      "step": "restart WAL reload heads",
+      "ok": true
+    }
+  ],
+  "scar_trajectory": [
+    {
+      "step": "injure 1",
+      "sana_milli": 0,
+      "canon_milli": 0,
+      "deficit_sana": 60,
+      "deficit_canon": 60,
+      "ok": true
+    },
+    {
+      "step": "injure 2",
+      "sana_milli": 160,
+      "canon_milli": 160,
+      "deficit_sana": 120,
+      "deficit_canon": 120,
+      "ok": true
+    },
+    {
+      "step": "injure 3",
+      "sana_milli": 640,
+      "canon_milli": 640,
+      "deficit_sana": 180,
+      "deficit_canon": 180,
+      "ok": true
+    },
+    {
+      "step": "injure 4",
+      "sana_milli": 1120,
+      "canon_milli": 1120,
+      "deficit_sana": 240,
+      "deficit_canon": 240,
+      "ok": true
+    },
+    {
+      "step": "injure 5",
+      "sana_milli": 840,
+      "canon_milli": 840,
+      "deficit_sana": 300,
+      "deficit_canon": 300,
+      "ok": true
+    },
+    {
+      "step": "injure 6",
+      "sana_milli": 600,
+      "canon_milli": 600,
+      "deficit_sana": 360,
+      "deficit_canon": 360,
+      "ok": true
+    },
+    {
+      "step": "heal 1",
+      "sana_milli": 816,
+      "canon_milli": 816,
+      "deficit_sana": 350,
+      "deficit_canon": 350,
+      "ok": true
+    },
+    {
+      "step": "heal 2",
+      "sana_milli": 1032,
+      "canon_milli": 1032,
+      "deficit_sana": 340,
+      "deficit_canon": 340,
+      "ok": true
+    },
+    {
+      "step": "heal 3",
+      "sana_milli": 1147,
+      "canon_milli": 1147,
+      "deficit_sana": 330,
+      "deficit_canon": 330,
+      "ok": true
+    },
+    {
+      "step": "heal 4",
+      "sana_milli": 907,
+      "canon_milli": 907,
+      "deficit_sana": 320,
+      "deficit_canon": 320,
+      "ok": true
+    }
+  ],
+  "scar_note": "SANA pressure state is milli-canonical; canonical ScarState accumulates float pressure (+0.18 steps). Scar compared within 1 milli, deficit exact.",
+  "failures": [],
+  "pass": true
+}
