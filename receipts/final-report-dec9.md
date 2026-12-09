@@ -90,7 +90,7 @@ attention in all arms.
   same-process and claimable.
 - Fused Triton state-resolution matmul (resident-small path):
   receipts/fused-measure-dec9.json (pending). Target 75% of matched
-  reference = 10.82 tokens/sec.
+  reference = 10.81 tokens/sec (0.75 x 14.416).
 - Boot-preload mode (Darren's ruling): weights resolve once
   at boot into resident BF16 tensors; boot time, speed, peak,
   parity in receipts/preload-measure-dec9.json (pending).
@@ -141,11 +141,12 @@ attention in all arms.
 
 ## Artifact locations
 
-- Runnable package: ~/workspace/sana-package-dec9 (states,
-  table, manifest, loader, instructions, receipts).
+- Runnable package: ~/workspace/sana-package-dec9 (states
+  transfer in progress, table, manifest, loader, instructions,
+  receipts; integrity hashes in receipts/package-integrity-dec9.json).
 - Receipts: ~/workspace/sana-repo/receipts/ (consolidated,
-  Gate A, codec accounting, A/B/C arms, profile, fused,
-  preload, throughput, first-token keepsake, introduction,
+  Gate A, codec accounting, A/B/C arms, profile, fused (pending),
+  preload (pending), throughput, first-token keepsake, introduction,
   sampled token, packing equivalence, diagnosis).
 - Code: ~/workspace/sana-repo. Slice-2 seat (stopped):
   ~/workspace/slice2-seat.
