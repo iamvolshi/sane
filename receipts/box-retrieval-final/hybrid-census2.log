@@ -1,0 +1,12 @@
+W1209 15:31:13.638000 139314 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 15:31:13.671000 139314 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  15%|█▍        | 285/1951 [00:00<00:00, 2843.64it/s]Loading weights:  29%|██▉       | 570/1951 [00:00<00:00, 2615.80it/s]Loading weights:  43%|████▎     | 833/1951 [00:00<00:01, 713.55it/s] Loading weights:  51%|█████     | 993/1951 [00:01<00:01, 807.87it/s]Loading weights:  58%|█████▊    | 1139/1951 [00:01<00:01, 752.93it/s]Loading weights:  64%|██████▍   | 1255/1951 [00:01<00:00, 712.62it/s]Loading weights:  73%|███████▎  | 1422/1951 [00:01<00:00, 873.65it/s]Loading weights:  88%|████████▊ | 1712/1951 [00:01<00:00, 1265.62it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1102.71it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 885.25it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 889.35it/s]
+A speed 15.58
+census: 279/528 modules touched in 14.1s
+roadmap: pre-derive 279
+hybrid boot 344.44s boot_peak 26805524992
+cold first token 0.08s resolved 277/526 vision/audio 0
+HYBRID parity top1=True gen=True speed 15.27 peak 26805524992 steady 16932374528
+== HYBRID DONE ==

@@ -1,0 +1,12 @@
+package: 2011 tensors, states 9605960706 B, table (16633,)
+W1209 15:56:04.172000 147818 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 15:56:04.208000 147818 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+decoded 0/2011
+decoded 500/2011
+decoded 1000/2011
+decoded 1500/2011
+decoded 2000/2011
+missing: ['lm_head.weight'] unexpected: ['model.language_model.layers.15.self_attn.k_norm.weight', 'model.language_model.layers.15.self_attn.k_proj.weight', 'model.language_model.layers.15.self_attn.v_proj.weight', 'model.language_model.layers.16.self_attn.k_norm.weight', 'model.language_model.layers.16.self_attn.k_proj.weight', 'model.language_model.layers.16.self_attn.v_proj.weight', 'model.language_model.layers.17.self_attn.k_norm.weight', 'model.language_model.layers.17.self_attn.k_proj.weight', 'model.language_model.layers.17.self_attn.v_proj.weight', 'model.language_model.layers.18.self_attn.k_norm.weight']
+generated ids: [7001, 563, 7001, 563, 7001, 563, 7001, 563]
+text:  France is France is France is France is
+SMOKE PASS

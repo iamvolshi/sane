@@ -207,9 +207,16 @@ attention in all arms.
 
 ## Artifact locations
 
-- Runnable package: ~/workspace/sana-package-dec9 (states
-  transfer in progress, table, manifest, loader, instructions,
-  receipts; integrity hashes in receipts/package-integrity-dec9.json).
+- Runnable package: ~/workspace/sana-package-dec9 (states,
+  table, manifest with road_map KID entry, sealed road map
+  loader sequence, loader, instructions, receipts).
+  Transfer complete and destination-verified: states.bin
+  9,605,960,706 B, sha256 db76aa03... matching the on-box
+  hash (receipts/package-integrity-dec9.json). Package-load
+  smoke test without dense checkpoint weights PASS: model
+  built from config only, every tensor materialized from
+  package states, first generated token 7001 " France"
+  (receipts/package-smoke-dec9.json).
 - Receipts: ~/workspace/sana-repo/receipts/ (consolidated,
   Gate A, codec accounting, A/B/C arms, profile, hybrid +
   road map, preload, throughput, first-token keepsake,

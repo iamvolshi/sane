@@ -19,8 +19,8 @@
   "table_sha256_in_manifest": "2ca69123f46139c9577f1f103fa59ebfc4bd888f0a302cabda62b603ce7aa7b0 (table values hash; table.npy file hash differs by npy header)",
   "transfer": {
     "destination": "~/workspace/sana-package-dec9/",
-    "method": "rsync --partial resume from byte offset",
-    "status": "in progress at receipt time; destination verification after completion"
+    "method": "rsync --partial --append-verify resumes",
+    "status": "complete; destination states.bin 9,605,960,706 B, sha256 verified against on-box hash db76aa03... (see destination_verification)"
   },
   "what": "runnable package integrity receipt (on-box evidence for Cain delta 5)",
   "manifest_packaging_amendment": "Dec 9 packaging: manifest gained the road_map KID + hash entry (sealed priority sequence in roadmap_sealed.py; no readable census bytes ship). Tensor entries unchanged; states.bin/table.npy hashes unchanged.",
@@ -31,5 +31,10 @@
     "sealed_sequence_count": 277,
     "census_touched_total": 279,
     "note": "Road map census minted at translation time as a KID-bound record entry. Package ships no readable census bytes: loader consumes the sealed priority sequence in roadmap_sealed.py and verifies it against this KID + hash entry."
+  },
+  "destination_verification": {
+    "states_bin_sha256": "db76aa035229241040d18c3f614a43681079c8a06682af050d1b0bc2082a61a0",
+    "matches_on_box": true,
+    "verified_utc": "2026-12-09T16:03Z"
   }
 }
