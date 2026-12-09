@@ -11,7 +11,7 @@ correction stream.
 Discrimination: each parity/exactness check is paired with a targeted
 mutation (flipped membership mask bit; semantically corrupted
 correction digit) that must break the check. Run with:
-    python -m unittest discover -s tests -v
+    ~/workspace/.fwvenv/bin/python -m unittest discover -s tests
 """
 import importlib.util
 import json

@@ -1,4 +1,13 @@
 {
+  "environment": {
+    "interpreter": "/home/hatch/workspace/.fwvenv/bin/python",
+    "python_version": "3.12.3",
+    "numpy_version": "2.5.5",
+    "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+    "blas_config": "Build Dependencies:\n  blas:\n    detection method: pkgconfig\n    found: true\n    include directory: /opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/include\n    lib directory: /opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      SkylakeX MAX_THREADS=64\n    pc file directory: /project/.openblas\n    version: 0.3.34.237.2\n  lapack:\n    detection method: pkgconfig\n    found: true\n    include directory: /opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/include\n    lib directory: /opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      SkylakeX MAX_THREADS=64\n    pc file directory: /project/.openblas\n    version: 0.3.34.237.2\nCompilers:\n  c:\n    commands: cc\n    linker: ld.bfd\n    name: gcc\n    version: 14.2.1\n  c++:\n    commands: c++\n    linker: ld.bfd\n    name: gcc\n    version: 14.2.1\n  cython:\n    commands: cython\n    linker: cython\n    name: cython\n    version: 3.3.1\nMachine Information:\n  build:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\n  host:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\nPython Information:\n  path: /tmp/build-env-zqq_wkgx/bin/python\n  version: '3.12'\nSIMD Extensions:\n  baseline:\n  - X86_V2\n  found:\n  - X86_V3\n  - X86_V4\n  - AVX512_ICL\n  not found:\n  - AVX512_SPR",
+    "canonical_command": "~/workspace/.fwvenv/bin/python experiments/gate2_native_tensor.py CHECKPOINT_DIR [KTN_CHECKOUT] > receipts/gate2-receipt.json",
+    "note": "The BLAS chunked-partials figure depends on this environment (fwvenv numpy 2.5.5 reproduces the receipt; system numpy 1.26.4 reads a different BLAS figure). The sequential-float32 chunked variant is BLAS-independent and carries the sensitivity claim."
+  },
   "gate": "spec Gate 2 (native tensor proof); README layer-path gate remains open",
   "spec": "docs/native-integration-math.md",
   "tensor": "model.language_model.layers.0.mlp.gate_proj.weight",
@@ -28,6 +37,9 @@
     "output_exact_equality": true,
     "blas_float32_tiling_invariance_check_max_abs_diff": 0.0,
     "chunked_float32_partials_max_abs_diff_vs_f64_ref": 6.229301403593013e-07,
+    "chunked_float32_partials_environment_note": "BLAS @ partials (4 chunks of 384, pairwise float32 sum); environment-specific, see top-level environment block. System numpy 1.26.4 reads 1.7047e-06 for this variant (Cain delta D1).",
+    "chunked_float32_partials_sequential_max_abs_diff_vs_f64_ref": 1.704696495963276e-06,
+    "chunked_float32_partials_sequential_method": "BLAS-independent leg: sequential float32 accumulation within each 384-wide chunk (input-dim order), partials summed pairwise in float32; identical under fwvenv and system interpreters (verified round 5)",
     "bf16_rounded_accumulation_max_abs_diff_vs_f64_ref": 0.3125009240377743,
     "bf16_accumulation_choice": "running sum rounded to BF16 (round-to-nearest-even) after every step",
     "dense_bf16_bytes": 18874368,
@@ -38,15 +50,442 @@
   "record_metadata_accounting": {
     "formula": "M_SANA = M_state + M_table + M_record + M_metadata",
     "record_sample": {
-      "sample": "gate_proj row 0: 1536 states seated through KTNeuron/KRecord (birth beliefs replaced at authority 0.8, source 'checkpoint', bias seated), record verify() OK",
-      "record_rows_total": 3074,
-      "full_record_json_bytes": 1257189,
-      "standing_rows_json_bytes": 622725,
-      "bytes_per_state_full_record": 818.482421875,
-      "bytes_per_state_standing_only": 405.419921875,
-      "gate_proj_record_bytes_extrapolated_full": 7724169216,
-      "gate_proj_record_bytes_extrapolated_standing": 3826022400,
-      "extrapolation": "bytes_per_state x 9437184 weights; a bound under the current KRecord JSON row form. Tensor-scale record design (shared entries, pattern-level records) is open layer work and could change this by orders of magnitude; the sample measurement is what is claimed."
+      "sample": "68 seatings of 1536 states each through KTNeuron/KRecord (birth beliefs replaced at authority 0.8, source 'checkpoint', bias seated, record verify() OK): 64 rows spread across gate_proj (indices round(i*6143/63)) plus 4 constant-tick extremes (all tick 1, all 8320, all 16633, alternating 1/16633)",
+      "sampled_rows": [
+        {
+          "row": 0,
+          "full_record_json_bytes": 1257189,
+          "standing_rows_json_bytes": 622725,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 98,
+          "full_record_json_bytes": 1257209,
+          "standing_rows_json_bytes": 622745,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 195,
+          "full_record_json_bytes": 1257219,
+          "standing_rows_json_bytes": 622755,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 293,
+          "full_record_json_bytes": 1257210,
+          "standing_rows_json_bytes": 622746,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 390,
+          "full_record_json_bytes": 1257195,
+          "standing_rows_json_bytes": 622731,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 488,
+          "full_record_json_bytes": 1257180,
+          "standing_rows_json_bytes": 622716,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 585,
+          "full_record_json_bytes": 1257208,
+          "standing_rows_json_bytes": 622744,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 683,
+          "full_record_json_bytes": 1257179,
+          "standing_rows_json_bytes": 622715,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 780,
+          "full_record_json_bytes": 1257202,
+          "standing_rows_json_bytes": 622738,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 878,
+          "full_record_json_bytes": 1257199,
+          "standing_rows_json_bytes": 622735,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 975,
+          "full_record_json_bytes": 1257179,
+          "standing_rows_json_bytes": 622715,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 1073,
+          "full_record_json_bytes": 1257195,
+          "standing_rows_json_bytes": 622731,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 1170,
+          "full_record_json_bytes": 1257204,
+          "standing_rows_json_bytes": 622740,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 1268,
+          "full_record_json_bytes": 1257193,
+          "standing_rows_json_bytes": 622729,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 1365,
+          "full_record_json_bytes": 1257191,
+          "standing_rows_json_bytes": 622727,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 1463,
+          "full_record_json_bytes": 1257190,
+          "standing_rows_json_bytes": 622726,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 1560,
+          "full_record_json_bytes": 1257190,
+          "standing_rows_json_bytes": 622726,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 1658,
+          "full_record_json_bytes": 1257194,
+          "standing_rows_json_bytes": 622730,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 1755,
+          "full_record_json_bytes": 1257191,
+          "standing_rows_json_bytes": 622727,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 1853,
+          "full_record_json_bytes": 1257179,
+          "standing_rows_json_bytes": 622715,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 1950,
+          "full_record_json_bytes": 1257174,
+          "standing_rows_json_bytes": 622710,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 2048,
+          "full_record_json_bytes": 1257182,
+          "standing_rows_json_bytes": 622718,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 2145,
+          "full_record_json_bytes": 1257190,
+          "standing_rows_json_bytes": 622726,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 2243,
+          "full_record_json_bytes": 1257193,
+          "standing_rows_json_bytes": 622729,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 2340,
+          "full_record_json_bytes": 1257199,
+          "standing_rows_json_bytes": 622735,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 2438,
+          "full_record_json_bytes": 1257193,
+          "standing_rows_json_bytes": 622729,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 2535,
+          "full_record_json_bytes": 1257164,
+          "standing_rows_json_bytes": 622700,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 2633,
+          "full_record_json_bytes": 1257208,
+          "standing_rows_json_bytes": 622744,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 2730,
+          "full_record_json_bytes": 1257191,
+          "standing_rows_json_bytes": 622727,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 2828,
+          "full_record_json_bytes": 1257184,
+          "standing_rows_json_bytes": 622720,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 2925,
+          "full_record_json_bytes": 1257198,
+          "standing_rows_json_bytes": 622734,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 3023,
+          "full_record_json_bytes": 1257187,
+          "standing_rows_json_bytes": 622723,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 3120,
+          "full_record_json_bytes": 1257195,
+          "standing_rows_json_bytes": 622731,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 3218,
+          "full_record_json_bytes": 1257168,
+          "standing_rows_json_bytes": 622704,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 3315,
+          "full_record_json_bytes": 1257197,
+          "standing_rows_json_bytes": 622733,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 3413,
+          "full_record_json_bytes": 1257201,
+          "standing_rows_json_bytes": 622737,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 3510,
+          "full_record_json_bytes": 1257196,
+          "standing_rows_json_bytes": 622732,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 3608,
+          "full_record_json_bytes": 1257190,
+          "standing_rows_json_bytes": 622726,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 3705,
+          "full_record_json_bytes": 1257181,
+          "standing_rows_json_bytes": 622717,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 3803,
+          "full_record_json_bytes": 1257215,
+          "standing_rows_json_bytes": 622751,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 3900,
+          "full_record_json_bytes": 1257212,
+          "standing_rows_json_bytes": 622748,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 3998,
+          "full_record_json_bytes": 1257155,
+          "standing_rows_json_bytes": 622691,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 4095,
+          "full_record_json_bytes": 1257205,
+          "standing_rows_json_bytes": 622741,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 4193,
+          "full_record_json_bytes": 1257201,
+          "standing_rows_json_bytes": 622737,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 4290,
+          "full_record_json_bytes": 1257195,
+          "standing_rows_json_bytes": 622731,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 4388,
+          "full_record_json_bytes": 1257176,
+          "standing_rows_json_bytes": 622712,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 4485,
+          "full_record_json_bytes": 1257191,
+          "standing_rows_json_bytes": 622727,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 4583,
+          "full_record_json_bytes": 1257186,
+          "standing_rows_json_bytes": 622722,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 4680,
+          "full_record_json_bytes": 1257198,
+          "standing_rows_json_bytes": 622734,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 4778,
+          "full_record_json_bytes": 1257179,
+          "standing_rows_json_bytes": 622715,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 4875,
+          "full_record_json_bytes": 1257188,
+          "standing_rows_json_bytes": 622724,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 4973,
+          "full_record_json_bytes": 1257192,
+          "standing_rows_json_bytes": 622728,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 5070,
+          "full_record_json_bytes": 1257206,
+          "standing_rows_json_bytes": 622742,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 5168,
+          "full_record_json_bytes": 1257215,
+          "standing_rows_json_bytes": 622751,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 5265,
+          "full_record_json_bytes": 1257179,
+          "standing_rows_json_bytes": 622715,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 5363,
+          "full_record_json_bytes": 1257194,
+          "standing_rows_json_bytes": 622730,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 5460,
+          "full_record_json_bytes": 1257203,
+          "standing_rows_json_bytes": 622739,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 5558,
+          "full_record_json_bytes": 1257185,
+          "standing_rows_json_bytes": 622721,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 5655,
+          "full_record_json_bytes": 1257182,
+          "standing_rows_json_bytes": 622718,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 5753,
+          "full_record_json_bytes": 1257168,
+          "standing_rows_json_bytes": 622704,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 5850,
+          "full_record_json_bytes": 1257190,
+          "standing_rows_json_bytes": 622726,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 5948,
+          "full_record_json_bytes": 1257201,
+          "standing_rows_json_bytes": 622737,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 6045,
+          "full_record_json_bytes": 1257184,
+          "standing_rows_json_bytes": 622720,
+          "record_rows_total": 3074
+        },
+        {
+          "row": 6143,
+          "full_record_json_bytes": 1257199,
+          "standing_rows_json_bytes": 622735,
+          "record_rows_total": 3074
+        },
+        {
+          "row": "constant_tick_1",
+          "full_record_json_bytes": 1254291,
+          "standing_rows_json_bytes": 619827,
+          "record_rows_total": 3074
+        },
+        {
+          "row": "constant_tick_8320",
+          "full_record_json_bytes": 1255827,
+          "standing_rows_json_bytes": 621363,
+          "record_rows_total": 3074
+        },
+        {
+          "row": "constant_tick_16633",
+          "full_record_json_bytes": 1257363,
+          "standing_rows_json_bytes": 622899,
+          "record_rows_total": 3074
+        },
+        {
+          "row": "alternating_1_16633",
+          "full_record_json_bytes": 1255827,
+          "standing_rows_json_bytes": 621363,
+          "record_rows_total": 3074
+        }
+      ],
+      "bytes_per_state_full_record_spread_rows": {
+        "min": 818.4602864583334,
+        "mean": 818.4843546549479,
+        "max": 818.501953125
+      },
+      "bytes_per_state_standing_only_spread_rows": {
+        "min": 405.3977864583333,
+        "mean": 405.42185465494794,
+        "max": 405.439453125
+      },
+      "bytes_per_state_full_record_extremes": {
+        "min": 816.595703125,
+        "mean": 817.595703125,
+        "max": 818.595703125
+      },
+      "bytes_per_state_standing_only_extremes": {
+        "min": 403.533203125,
+        "mean": 404.533203125,
+        "max": 405.533203125
+      },
+      "gate_proj_record_bytes_estimate_full_mean_based": 7724187456,
+      "gate_proj_record_bytes_upper_full_max_based": 7724353536,
+      "gate_proj_record_bytes_estimate_standing_mean_based": 3826040640,
+      "gate_proj_record_bytes_upper_standing_max_based": 3826206720,
+      "extrapolation": "Sample estimate, not a bound: spread-row mean bytes_per_state x 9437184 weights, spread-row max as the upper end of the sampled range; constant-tick extremes reported separately as a range check and excluded from the estimate. Measured variance under this seating protocol is small (spread rows span about 0.04 B/state full-record; extremes span about 2 B/state, below row 0 at the low end). Cain's delta seating reported larger variance (up to +23 B/state on sampled rows, +174 B/state on constant-tick rows, about 1.07 MB / 0.014% above the row-0 extrapolation); that variance was not reproduced under the round-2 seating protocol used here, so the estimate is stated on this sample and protocol only. Tensor-scale record design (shared entries, pattern-level records) is open layer work and could change this by orders of magnitude; the sample measurements are what is claimed."
     },
     "metadata": {
       "manifest": {
@@ -76,11 +515,14 @@
       "state_bytes": 17694720,
       "table_bytes": 33266,
       "state_plus_table_bytes": 17727986,
-      "record_bytes_extrapolated_full_record": 7724169216,
+      "record_bytes_estimate_full_record_mean_based": 7724187456,
+      "record_bytes_upper_full_record_max_based": 7724353536,
       "metadata_bytes": 579,
-      "combined_total_bytes": 7741897781,
+      "combined_total_bytes_estimate": 7741916021,
+      "combined_total_bytes_upper": 7742082101,
       "effective_bits_per_weight_state_plus_table": 15.028199937608507,
-      "effective_bits_per_weight_combined": 6562.88806576199,
+      "effective_bits_per_weight_combined_estimate": 6562.903528001573,
+      "effective_bits_per_weight_combined_upper": 6563.04431576199,
       "packed_bytes": 17694720,
       "serialized_decode_verified": true
     },
@@ -88,11 +530,14 @@
       "state_bytes": 20054016,
       "table_bytes": 33266,
       "state_plus_table_bytes": 20087282,
-      "record_bytes_extrapolated_full_record": 7724169216,
+      "record_bytes_estimate_full_record_mean_based": 7724187456,
+      "record_bytes_upper_full_record_max_based": 7724353536,
       "metadata_bytes": 579,
-      "combined_total_bytes": 7744257077,
+      "combined_total_bytes_estimate": 7744275317,
+      "combined_total_bytes_upper": 7744441397,
       "effective_bits_per_weight_state_plus_table": 17.028199937608505,
-      "effective_bits_per_weight_combined": 6564.88806576199,
+      "effective_bits_per_weight_combined_estimate": 6564.903528001573,
+      "effective_bits_per_weight_combined_upper": 6565.04431576199,
       "packed_bytes": 20054016,
       "serialized_decode_verified": true
     },
@@ -106,11 +551,14 @@
       "state_bytes": 18026496,
       "table_bytes": 33266,
       "state_plus_table_bytes": 18059762,
-      "record_bytes_extrapolated_full_record": 7724169216,
+      "record_bytes_estimate_full_record_mean_based": 7724187456,
+      "record_bytes_upper_full_record_max_based": 7724353536,
       "metadata_bytes": 579,
-      "combined_total_bytes": 7742229557,
+      "combined_total_bytes_estimate": 7742247797,
+      "combined_total_bytes_upper": 7742413877,
       "effective_bits_per_weight_state_plus_table": 15.309449937608507,
-      "effective_bits_per_weight_combined": 6563.16931576199,
+      "effective_bits_per_weight_combined_estimate": 6563.184778001573,
+      "effective_bits_per_weight_combined_upper": 6563.32556576199,
       "serialized_decode_verified": true
     },
     "structured_block32": {
@@ -123,11 +571,14 @@
       "state_bytes": 18395136,
       "table_bytes": 33266,
       "state_plus_table_bytes": 18428402,
-      "record_bytes_extrapolated_full_record": 7724169216,
+      "record_bytes_estimate_full_record_mean_based": 7724187456,
+      "record_bytes_upper_full_record_max_based": 7724353536,
       "metadata_bytes": 579,
-      "combined_total_bytes": 7742598197,
+      "combined_total_bytes_estimate": 7742616437,
+      "combined_total_bytes_upper": 7742782517,
       "effective_bits_per_weight_state_plus_table": 15.621949937608507,
-      "effective_bits_per_weight_combined": 6563.48181576199,
+      "effective_bits_per_weight_combined_estimate": 6563.497278001573,
+      "effective_bits_per_weight_combined_upper": 6563.63806576199,
       "serialized_decode_verified": true
     },
     "structured_block16": {
@@ -140,11 +591,14 @@
       "state_bytes": 19169280,
       "table_bytes": 33266,
       "state_plus_table_bytes": 19202546,
-      "record_bytes_extrapolated_full_record": 7724169216,
+      "record_bytes_estimate_full_record_mean_based": 7724187456,
+      "record_bytes_upper_full_record_max_based": 7724353536,
       "metadata_bytes": 579,
-      "combined_total_bytes": 7743372341,
+      "combined_total_bytes_estimate": 7743390581,
+      "combined_total_bytes_upper": 7743556661,
       "effective_bits_per_weight_state_plus_table": 16.278199937608505,
-      "effective_bits_per_weight_combined": 6564.13806576199,
+      "effective_bits_per_weight_combined_estimate": 6564.153528001573,
+      "effective_bits_per_weight_combined_upper": 6564.29431576199,
       "serialized_decode_verified": true
     },
     "delta_block64": {
@@ -156,11 +610,14 @@
       "state_bytes": 17971200,
       "table_bytes": 33266,
       "state_plus_table_bytes": 18004466,
-      "record_bytes_extrapolated_full_record": 7724169216,
+      "record_bytes_estimate_full_record_mean_based": 7724187456,
+      "record_bytes_upper_full_record_max_based": 7724353536,
       "metadata_bytes": 579,
-      "combined_total_bytes": 7742174261,
+      "combined_total_bytes_estimate": 7742192501,
+      "combined_total_bytes_upper": 7742358581,
       "effective_bits_per_weight_state_plus_table": 15.262574937608507,
-      "effective_bits_per_weight_combined": 6563.12244076199,
+      "effective_bits_per_weight_combined_estimate": 6563.137903001573,
+      "effective_bits_per_weight_combined_upper": 6563.27869076199,
       "serialized_decode_verified": true
     },
     "zlib_packed_ranks": {
@@ -169,11 +626,14 @@
       "state_bytes": 17372427,
       "table_bytes": 33266,
       "state_plus_table_bytes": 17405693,
-      "record_bytes_extrapolated_full_record": 7724169216,
+      "record_bytes_estimate_full_record_mean_based": 7724187456,
+      "record_bytes_upper_full_record_max_based": 7724353536,
       "metadata_bytes": 579,
-      "combined_total_bytes": 7741575488,
+      "combined_total_bytes_estimate": 7741593728,
+      "combined_total_bytes_upper": 7741759808,
       "effective_bits_per_weight_state_plus_table": 14.754988776312935,
-      "effective_bits_per_weight_combined": 6562.614854600694,
+      "effective_bits_per_weight_combined_estimate": 6562.630316840277,
+      "effective_bits_per_weight_combined_upper": 6562.771104600694,
       "serialized_decode_verified": true
     },
     "zlib_raw_codes": {
@@ -182,11 +642,14 @@
       "state_bytes": 15003459,
       "table_bytes": 33266,
       "state_plus_table_bytes": 15036725,
-      "record_bytes_extrapolated_full_record": 7724169216,
+      "record_bytes_estimate_full_record_mean_based": 7724187456,
+      "record_bytes_upper_full_record_max_based": 7724353536,
       "metadata_bytes": 579,
-      "combined_total_bytes": 7739206520,
+      "combined_total_bytes_estimate": 7739224760,
+      "combined_total_bytes_upper": 7739390840,
       "effective_bits_per_weight_state_plus_table": 12.746789720323351,
-      "effective_bits_per_weight_combined": 6560.606655544705,
+      "effective_bits_per_weight_combined_estimate": 6560.622117784288,
+      "effective_bits_per_weight_combined_upper": 6560.762905544705,
       "serialized_decode_verified": true
     },
     "finding": "Measured structure on this tensor: exact block-pattern sharing on tick states measured zero shared patterns at blocks 16/32/64 (every block unique); tick deltas need the full 15-bit width. Entropy coding is the only measured reduction so far (12.75 bits/weight state+table on raw codes) and lands near the marginal entropy. Record bytes under the current KRecord JSON form dominate every combined total; tensor-scale record design is the open cost, stated as measured sample plus labeled extrapolation. Size is reported as measured structure; the 0.16 bits/weight figure from Darren's Dec 3 toy nets came from a model where about 2,000 weights carried 99.9% of the traffic and is not a Nemotron expectation (Darren, Dec 8, 8:21 PM EST).",
@@ -198,13 +661,14 @@
     }
   },
   "full_model_projections": {
-    "kind": "projection with arithmetic shown; gate_proj ratios scaled by N_full/N_gate. Not a measurement.",
+    "kind": "projection with arithmetic shown; gate_proj ratios scaled by N_full/N_gate, byte counts ceilinged. Not a measurement.",
     "N_full": 5123178979,
-    "naive_15bit_state_plus_table_bytes": 9605993851,
-    "naive_17bit_state_plus_table_bytes": 10886788596,
-    "record_bytes_extrapolated_full_record": 4193231938431,
-    "structured_block64_scaled_bytes": 9804131512,
-    "delta_block64_scaled_bytes": 9774112885,
+    "naive_15bit_state_plus_table_bytes": 9605993852,
+    "naive_17bit_state_plus_table_bytes": 10886788597,
+    "record_bytes_estimate_full_record_mean_based": 4193241840409,
+    "record_bytes_upper_full_record_max_based": 4193332000520,
+    "structured_block64_scaled_bytes": 9804131513,
+    "delta_block64_scaled_bytes": 9774112886,
     "budget_99pct_bytes": 102463579
   }
 }

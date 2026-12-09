@@ -1,5 +1,5 @@
 """CPU exact BF16 board-row inheritance audit; numpy only.
-Run: python geometric_row_audit.py [tensor_codes.npy]
+Run: ~/workspace/.fwvenv/bin/python experiments/geometric_row_audit.py [tensor_codes.npy]
 Input: 2-D uint16 BF16 bit patterns in original tensor order, not ranks.
 No permutation, quality loss, or checkpoint modification.
 """

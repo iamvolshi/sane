@@ -53,13 +53,19 @@ codebook; frozen Nemotron ranks never had that. Darren's correction
 about 2,000 weights carried 99.9% of the traffic. It is provenance, not a
 target. The size number follows measured structure.
 
-## The record term is now measured (bound, current form)
+## The record term is now measured (sample estimate, current form)
 
 Cain's round 1 caught that record/metadata bytes were missing from the
 accounting. Abel measured real KRecord seating on gate_proj row 0
 (1,536 states, verify OK): full-record JSON 818.5 B/state, standing-only
-405.4 B/state; gate_proj extrapolation 7,724,169,216 B, labeled as a bound
-under the current JSON row form. Metadata manifest: 579 B. Under the
+405.4 B/state; gate_proj extrapolation 7,724,169,216 B. Round-5
+correction (Cain delta D3): that figure was a row-0 sample
+extrapolation, not a bound. The widened sample (64 spread rows plus
+constant-tick extremes) measures 818.46-818.50 B/state full-record
+on spread rows; the estimate is 7,724,187,456 B with a max-based
+upper figure of 7,724,353,536 B. Cain's larger reported variance
+was not reproduced under this seating protocol; the receipt states
+both. Metadata manifest: 579 B. Under the
 present record form the record dominates combined totals. Tensor-scale
 record design (shared entries, pattern-level records) is the open cost,
 and it is architectural work, not a receipt tweak.
@@ -81,7 +87,7 @@ his PASS, per Darren's order.
 1. Native layer path: Gate 2's proof resolves ticks from codes in numpy.
    Darren's objective 2 (complete native state-addressed Nemotron layer,
    KRecord seating at tensor scale) is open. Your layer integration spec
-   is the natural next artifact; the record-cost bound above is the number
+   is the natural next artifact; the record-cost estimate above is the number
    it has to design against.
 2. Born-in-form vs value-space derivation: exact reduction on this foreign
    checkpoint has no measured path. Born-in-form training (states cluster

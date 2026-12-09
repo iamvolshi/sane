@@ -1,6 +1,6 @@
 """Lossless numeral-state audit for a 2-D Nemotron rank tensor (.npy).
 Offline storage diagnostic only: no change to the native KTN firing path.
-Run: python numeral_state_audit.py ranks.npy
+Run: ~/workspace/.fwvenv/bin/python experiments/numeral_state_audit.py ranks.npy
 """
 import json
 import sys

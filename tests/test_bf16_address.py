@@ -1,4 +1,4 @@
-"""CPU-only address-resolution tests. Run with python -m unittest discover -s tests -v."""
+"""CPU-only address-resolution tests. Run with ~/workspace/.fwvenv/bin/python -m unittest discover -s tests."""
 import math
 import unittest
 

@@ -103,13 +103,37 @@ class TestInheritanceExactness(unittest.TestCase):
 
     def test_implicit_inherits_exactly_on_tensor_row_geometry(self):
         # Board row determined by tensor row index (skip nonfinite
-        # row 255): implicit arm must inherit every position.
-        n, m = 64, 96
+        # row 255): implicit arm must inherit every position. With
+        # >= 512 tensor rows the skip is actually exercised: tensor
+        # row 254 predicts board row 254, row 255 predicts 256 (255
+        # skipped), row 509 predicts 510, row 510 wraps to 0; board
+        # rows 255 and 511 never appear in the prediction.
+        n, m = 600, 32
         y = np.arange(n, dtype=np.int64) % 510
-        rows = np.broadcast_to((y + (y >= 255))[:, None], (n, m)).copy()
+        pred_rows = y + (y >= 255)
+        self.assertEqual(int(pred_rows[254]), 254)
+        self.assertEqual(int(pred_rows[255]), 256)
+        self.assertEqual(int(pred_rows[509]), 510)
+        self.assertEqual(int(pred_rows[510]), 0)
+        self.assertNotIn(255, set(pred_rows.tolist()))
+        self.assertNotIn(511, set(pred_rows.tolist()))
+        rows = np.broadcast_to(pred_rows[:, None], (n, m)).copy()
         a = _codes(rows)
         blob, miss = gra.encode(a, "implicit")
         self.assertEqual(miss, 0.0)
+        self.assertTrue(np.array_equal(a, gra.decode(blob)))
+
+    def test_implicit_misses_board_row_255_positions(self):
+        # Codes whose board row is 255 (nonfinite exponent row) can
+        # never be predicted by the implicit arm: those positions
+        # must be counted as exceptions and still decode exactly.
+        n, m = 600, 32
+        y = np.arange(n, dtype=np.int64) % 510
+        rows = np.broadcast_to((y + (y >= 255))[:, None], (n, m)).copy()
+        rows[255, :8] = 255  # tensor row 255 predicts 256; force 255
+        a = _codes(rows)
+        blob, miss = gra.encode(a, "implicit")
+        self.assertAlmostEqual(miss, 8 / (n * m), places=12)
         self.assertTrue(np.array_equal(a, gra.decode(blob)))
 
     def test_noisy_structure_exact_with_exceptions_counted(self):

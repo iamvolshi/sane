@@ -1,4 +1,4 @@
-"""Run: python ktn_position_fire.py KTN_CHECKOUT NEMOTRON_CHECKPOINT > receipt.json"""
+"""Run: ~/workspace/.fwvenv/bin/python experiments/ktn_position_fire.py KTN_CHECKOUT NEMOTRON_CHECKPOINT > receipt.json"""
 import hashlib
 import json
 import math

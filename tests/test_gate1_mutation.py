@@ -2,7 +2,7 @@
 
 Each headline check must FAIL when a table entry is mutated or a position
 is off-grid, and pass on the true table. Run with:
-    python -m unittest discover -s tests -v
+    ~/workspace/.fwvenv/bin/python -m unittest discover -s tests
 """
 import unittest
 

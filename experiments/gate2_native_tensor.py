@@ -16,15 +16,27 @@ scale remains open (Darren's objective 2 is not yet met).
 Accounting follows the spec formula
 M_SANA = M_state + M_table + M_record + M_metadata. Every serialized
 arm is decoded back to ticks and codes and asserted equal to the
-tensor's codes. Record bytes are measured on a bounded KRecord
-seating sample (gate_proj row 0) and extrapolated with arithmetic
-shown; metadata bytes are the serialized manifest actually produced.
+tensor's codes. Record bytes are measured on a KRecord seating
+sample (64 rows spread across the tensor plus constant-tick
+extremes) and extrapolated as a sample estimate with min/mean/max
+bytes-per-state stated; metadata bytes are the serialized manifest
+actually produced.
 
-Run: python experiments/gate2_native_tensor.py CHECKPOINT_DIR [KTN_CHECKOUT] > receipts/gate2-receipt.json
+Accumulation variants: the BLAS chunked-partials figure is
+environment-specific (BLAS build), so the receipt records the
+interpreter, numpy version, and BLAS configuration, and a
+BLAS-independent sequential-float32 chunked-partials variant carries
+the sensitivity claim. Canonical environment: the fwvenv
+interpreter below.
+
+Run: ~/workspace/.fwvenv/bin/python experiments/gate2_native_tensor.py CHECKPOINT_DIR [KTN_CHECKOUT] > receipts/gate2-receipt.json
 """
+import contextlib
 import hashlib
+import io
 import json
 import math
+import platform
 import struct
 import sys
 import zlib
@@ -114,7 +126,22 @@ max_diff_tiled_vs_dense_f64 = 0.0
 exact_f64 = True
 max_diff_blas_tiling = 0.0
 max_diff_chunked_f32 = 0.0
+max_diff_chunked_f32_sequential = 0.0
 max_diff_bf16_accum = 0.0
+
+def chunked_sequential_f32(W, x, chunk=384):
+    """BLAS-independent chunked partials: sequential float32
+    accumulation within each chunk (input-dim order, vectorized over
+    rows), partials summed pairwise in float32. Elementwise float32
+    add/multiply are IEEE-deterministic, so this figure does not
+    depend on the BLAS build (Cain delta D1)."""
+    partials = []
+    for c in range(0, W.shape[1], chunk):
+        acc = np.zeros(W.shape[0], dtype=np.float32)
+        for j in range(c, min(c + chunk, W.shape[1])):
+            acc = acc + W[:, j] * x[j]
+        partials.append(acc)
+    return (partials[0] + partials[1]) + (partials[2] + partials[3])
 
 def bf16_round(values_f32):
     """Round float32 values to BF16 (round-to-nearest-even), back to f32."""
@@ -150,11 +177,22 @@ for v in range(N_VECTORS):
 
     # Split-accumulation variant (i): 4 chunks of 384, float32 partials
     # summed pairwise in float32. Compared against the f64 reference.
+    # The @ partials go through BLAS, so this figure is
+    # environment-specific; the receipt records the environment and
+    # variant (i-b) below carries the implementation-independent leg.
     partials = [dense_f32[:, c:c + 384] @ x[c:c + 384] for c in range(0, cols, 384)]
     y_chunked = (partials[0] + partials[1]) + (partials[2] + partials[3])
     max_diff_chunked_f32 = max(
         max_diff_chunked_f32,
         float(np.abs(y_chunked.astype(np.float64) - y_ref).max()))
+
+    # Split-accumulation variant (i-b): same chunking, sequential
+    # float32 accumulation within chunks (no BLAS). Deterministic
+    # across interpreters/BLAS builds.
+    y_chunked_seq = chunked_sequential_f32(dense_f32, x)
+    max_diff_chunked_f32_sequential = max(
+        max_diff_chunked_f32_sequential,
+        float(np.abs(y_chunked_seq.astype(np.float64) - y_ref).max()))
 
     # Split-accumulation variant (ii): BF16-rounded accumulation.
     # Running sum rounded to BF16 after every step (stated choice).
@@ -166,32 +204,71 @@ for v in range(N_VECTORS):
         max_diff_bf16_accum,
         float(np.abs(acc.astype(np.float64) - y_ref).max()))
 
-# --- Record + metadata accounting (B3) ---
-# Bounded sample: seat gate_proj row 0's 1,536 states through the real
-# KRecord path (KTNeuron birth beliefs replaced by tick positions at
-# authority 0.8, source "checkpoint", mirroring Gate 1's seating).
+# --- Record + metadata accounting (B3, D3) ---
+# Sample estimate, not a bound: seat 64 rows spread across the tensor
+# plus constant-tick extremes through the real KRecord path (KTNeuron
+# birth beliefs replaced by tick positions at authority 0.8, source
+# "checkpoint", mirroring Gate 1's seating). Per-row serialized
+# bytes vary with the tick values (JSON float rendering), so the
+# receipt reports min/mean/max bytes-per-state; the gate_proj figure
+# is a mean-based estimate with a max-based upper figure beside it.
 sys.path.insert(0, str(ktn_checkout.resolve()))
 from kt_neuron.neuron import KTNeuron
 
-sample_neuron = KTNeuron(cols)
-sample_neuron.rec.grid = 1 / GRID
-row0_ticks = ticks[0]
-for j in range(cols):
-    status, _ = sample_neuron.rec.replace(
-        f"w{j}", int(row0_ticks[j]) / GRID, 0.8, "checkpoint")
+def seat_row(row_ticks):
+    neuron = KTNeuron(cols)
+    neuron.rec.grid = 1 / GRID
+    for j in range(cols):
+        status, _ = neuron.rec.replace(
+            f"w{j}", int(row_ticks[j]) / GRID, 0.8, "checkpoint")
+        assert status == "seated", status
+    status, _ = neuron.rec.replace("b", 0.25, 0.8, "bias")
     assert status == "seated", status
-status, _ = sample_neuron.rec.replace("b", 0.25, 0.8, "bias")
-assert status == "seated", status
-assert sample_neuron.verify().startswith("OK")
+    assert neuron.verify().startswith("OK")
+    full = len(json.dumps(neuron.rec.rows, sort_keys=True).encode())
+    standing = len(json.dumps(
+        [r for r in neuron.rec.rows if r["k_end"] is None],
+        sort_keys=True).encode())
+    return full, standing, len(neuron.rec.rows)
 
-full_record_bytes = len(json.dumps(sample_neuron.rec.rows, sort_keys=True).encode())
-standing_rows = [r for r in sample_neuron.rec.rows if r["k_end"] is None]
-standing_record_bytes = len(json.dumps(standing_rows, sort_keys=True).encode())
-record_rows_total = len(sample_neuron.rec.rows)
-record_bytes_per_state_full = full_record_bytes / cols
-record_bytes_per_state_standing = standing_record_bytes / cols
-record_gate_proj_full = int(round(record_bytes_per_state_full * n_weights))
-record_gate_proj_standing = int(round(record_bytes_per_state_standing * n_weights))
+sample_row_indices = sorted({round(i * (rows - 1) / 63) for i in range(64)})
+extremes = {
+    "constant_tick_1": np.full(cols, 1, dtype=np.int64),
+    "constant_tick_8320": np.full(cols, 8320, dtype=np.int64),
+    "constant_tick_16633": np.full(cols, FULL_D, dtype=np.int64),
+    "alternating_1_16633": np.where(
+        np.arange(cols) % 2 == 0, 1, FULL_D).astype(np.int64),
+}
+
+per_row = []
+for idx in sample_row_indices:
+    full, standing, n_rows_rec = seat_row(ticks[idx])
+    per_row.append({"row": int(idx), "full_record_json_bytes": int(full),
+                    "standing_rows_json_bytes": int(standing),
+                    "record_rows_total": int(n_rows_rec)})
+for name, ext_ticks in extremes.items():
+    full, standing, n_rows_rec = seat_row(ext_ticks)
+    per_row.append({"row": name, "full_record_json_bytes": int(full),
+                    "standing_rows_json_bytes": int(standing),
+                    "record_rows_total": int(n_rows_rec)})
+
+def bps_stats(rows_subset, key):
+    vals = [r[key] / cols for r in rows_subset]
+    return {"min": float(min(vals)), "mean": float(sum(vals) / len(vals)),
+            "max": float(max(vals))}
+
+spread_rows = [r for r in per_row if isinstance(r["row"], int)]
+extreme_rows = [r for r in per_row if isinstance(r["row"], str)]
+bps_full = bps_stats(spread_rows, "full_record_json_bytes")
+bps_standing = bps_stats(spread_rows, "standing_rows_json_bytes")
+bps_full_extremes = bps_stats(extreme_rows, "full_record_json_bytes")
+bps_standing_extremes = bps_stats(extreme_rows, "standing_rows_json_bytes")
+record_bytes_per_state_full = bps_full["mean"]
+record_bytes_per_state_standing = bps_standing["mean"]
+record_gate_proj_full = int(round(bps_full["mean"] * n_weights))
+record_gate_proj_full_upper = int(round(bps_full["max"] * n_weights))
+record_gate_proj_standing = int(round(bps_standing["mean"] * n_weights))
+record_gate_proj_standing_upper = int(round(bps_standing["max"] * n_weights))
 
 manifest = {
     "tensor": TENSOR, "shape": shape, "dtype": "BF16", "grid": GRID,
@@ -212,15 +289,19 @@ def verify_arm(name, decoded_ticks):
 def arm_totals(state_bytes):
     subtotal = state_bytes + table_bytes
     combined = subtotal + record_gate_proj_full + metadata_bytes
+    combined_upper = subtotal + record_gate_proj_full_upper + metadata_bytes
     return {
         "state_bytes": int(state_bytes),
         "table_bytes": int(table_bytes),
         "state_plus_table_bytes": int(subtotal),
-        "record_bytes_extrapolated_full_record": int(record_gate_proj_full),
+        "record_bytes_estimate_full_record_mean_based": int(record_gate_proj_full),
+        "record_bytes_upper_full_record_max_based": int(record_gate_proj_full_upper),
         "metadata_bytes": int(metadata_bytes),
-        "combined_total_bytes": int(combined),
+        "combined_total_bytes_estimate": int(combined),
+        "combined_total_bytes_upper": int(combined_upper),
         "effective_bits_per_weight_state_plus_table": subtotal * 8 / n_weights,
-        "effective_bits_per_weight_combined": combined * 8 / n_weights,
+        "effective_bits_per_weight_combined_estimate": combined * 8 / n_weights,
+        "effective_bits_per_weight_combined_upper": combined_upper * 8 / n_weights,
     }
 
 ranks = (ticks - 1).ravel().astype(np.uint64)
@@ -310,9 +391,26 @@ zlib_codes = zlib_arm(
         table, np.frombuffer(raw, dtype="<u2").reshape(rows, cols)))
 
 def project(total_bytes_gate):
-    return total_bytes_gate * FULL_N / n_weights
+    return math.ceil(total_bytes_gate * FULL_N / n_weights)
+
+def ceil_bits(n_values, bits):
+    return -(-n_values * bits // 8)
+
+_blas_buf = io.StringIO()
+with contextlib.redirect_stdout(_blas_buf):
+    np.show_config()
+environment = {
+    "interpreter": sys.executable,
+    "python_version": sys.version.split()[0],
+    "numpy_version": np.__version__,
+    "platform": platform.platform(),
+    "blas_config": _blas_buf.getvalue().strip(),
+    "canonical_command": "~/workspace/.fwvenv/bin/python experiments/gate2_native_tensor.py CHECKPOINT_DIR [KTN_CHECKOUT] > receipts/gate2-receipt.json",
+    "note": "The BLAS chunked-partials figure depends on this environment (fwvenv numpy 2.5.5 reproduces the receipt; system numpy 1.26.4 reads a different BLAS figure). The sequential-float32 chunked variant is BLAS-independent and carries the sensitivity claim.",
+}
 
 receipt = {
+    "environment": environment,
     "gate": "spec Gate 2 (native tensor proof); README layer-path gate remains open",
     "spec": "docs/native-integration-math.md",
     "tensor": TENSOR,
@@ -336,6 +434,9 @@ receipt = {
         "output_exact_equality": exact_f64,
         "blas_float32_tiling_invariance_check_max_abs_diff": max_diff_blas_tiling,
         "chunked_float32_partials_max_abs_diff_vs_f64_ref": max_diff_chunked_f32,
+        "chunked_float32_partials_environment_note": "BLAS @ partials (4 chunks of 384, pairwise float32 sum); environment-specific, see top-level environment block. System numpy 1.26.4 reads 1.7047e-06 for this variant (Cain delta D1).",
+        "chunked_float32_partials_sequential_max_abs_diff_vs_f64_ref": max_diff_chunked_f32_sequential,
+        "chunked_float32_partials_sequential_method": "BLAS-independent leg: sequential float32 accumulation within each 384-wide chunk (input-dim order), partials summed pairwise in float32; identical under fwvenv and system interpreters (verified round 5)",
         "bf16_rounded_accumulation_max_abs_diff_vs_f64_ref": max_diff_bf16_accum,
         "bf16_accumulation_choice": "running sum rounded to BF16 (round-to-nearest-even) after every step",
         "dense_bf16_bytes": int(rows * cols * 2),
@@ -346,15 +447,17 @@ receipt = {
     "record_metadata_accounting": {
         "formula": "M_SANA = M_state + M_table + M_record + M_metadata",
         "record_sample": {
-            "sample": "gate_proj row 0: 1536 states seated through KTNeuron/KRecord (birth beliefs replaced at authority 0.8, source 'checkpoint', bias seated), record verify() OK",
-            "record_rows_total": int(record_rows_total),
-            "full_record_json_bytes": int(full_record_bytes),
-            "standing_rows_json_bytes": int(standing_record_bytes),
-            "bytes_per_state_full_record": record_bytes_per_state_full,
-            "bytes_per_state_standing_only": record_bytes_per_state_standing,
-            "gate_proj_record_bytes_extrapolated_full": int(record_gate_proj_full),
-            "gate_proj_record_bytes_extrapolated_standing": int(record_gate_proj_standing),
-            "extrapolation": "bytes_per_state x 9437184 weights; a bound under the current KRecord JSON row form. Tensor-scale record design (shared entries, pattern-level records) is open layer work and could change this by orders of magnitude; the sample measurement is what is claimed.",
+            "sample": "68 seatings of 1536 states each through KTNeuron/KRecord (birth beliefs replaced at authority 0.8, source 'checkpoint', bias seated, record verify() OK): 64 rows spread across gate_proj (indices round(i*6143/63)) plus 4 constant-tick extremes (all tick 1, all 8320, all 16633, alternating 1/16633)",
+            "sampled_rows": per_row,
+            "bytes_per_state_full_record_spread_rows": bps_full,
+            "bytes_per_state_standing_only_spread_rows": bps_standing,
+            "bytes_per_state_full_record_extremes": bps_full_extremes,
+            "bytes_per_state_standing_only_extremes": bps_standing_extremes,
+            "gate_proj_record_bytes_estimate_full_mean_based": int(record_gate_proj_full),
+            "gate_proj_record_bytes_upper_full_max_based": int(record_gate_proj_full_upper),
+            "gate_proj_record_bytes_estimate_standing_mean_based": int(record_gate_proj_standing),
+            "gate_proj_record_bytes_upper_standing_max_based": int(record_gate_proj_standing_upper),
+            "extrapolation": "Sample estimate, not a bound: spread-row mean bytes_per_state x 9437184 weights, spread-row max as the upper end of the sampled range; constant-tick extremes reported separately as a range check and excluded from the estimate. Measured variance under this seating protocol is small (spread rows span about 0.04 B/state full-record; extremes span about 2 B/state, below row 0 at the low end). Cain's delta seating reported larger variance (up to +23 B/state on sampled rows, +174 B/state on constant-tick rows, about 1.07 MB / 0.014% above the row-0 extrapolation); that variance was not reproduced under the round-2 seating protocol used here, so the estimate is stated on this sample and protocol only. Tensor-scale record design (shared entries, pattern-level records) is open layer work and could change this by orders of magnitude; the sample measurements are what is claimed.",
         },
         "metadata": {
             "manifest": manifest,
@@ -381,13 +484,14 @@ receipt = {
         },
     },
     "full_model_projections": {
-        "kind": "projection with arithmetic shown; gate_proj ratios scaled by N_full/N_gate. Not a measurement.",
+        "kind": "projection with arithmetic shown; gate_proj ratios scaled by N_full/N_gate, byte counts ceilinged. Not a measurement.",
         "N_full": FULL_N,
-        "naive_15bit_state_plus_table_bytes": int(FULL_N * 15 / 8) + table_bytes,
-        "naive_17bit_state_plus_table_bytes": int(FULL_N * 17 / 8) + table_bytes,
-        "record_bytes_extrapolated_full_record": int(round(record_bytes_per_state_full * FULL_N)),
-        "structured_block64_scaled_bytes": int(project(structured64["state_plus_table_bytes"])),
-        "delta_block64_scaled_bytes": int(project(delta64["state_plus_table_bytes"])),
+        "naive_15bit_state_plus_table_bytes": ceil_bits(FULL_N, 15) + table_bytes,
+        "naive_17bit_state_plus_table_bytes": ceil_bits(FULL_N, 17) + table_bytes,
+        "record_bytes_estimate_full_record_mean_based": int(round(record_bytes_per_state_full * FULL_N)),
+        "record_bytes_upper_full_record_max_based": int(round(bps_full["max"] * FULL_N)),
+        "structured_block64_scaled_bytes": project(structured64["state_plus_table_bytes"]),
+        "delta_block64_scaled_bytes": project(delta64["state_plus_table_bytes"]),
         "budget_99pct_bytes": 102463579,
     },
 }

@@ -49,18 +49,26 @@ the only priority is Nemotron running inside SANA. No Vast spend.
 `scalar_forward_comparisons=33266`, `row_forward_comparisons=32`,
 `row_width=1536`, `seed=29`. Positions are 1-based ticks,
 position = tick/100000, tick 0 reserved for unaddressed zero, so ticks
-0..100000 give 100,001 positions. Tests: 29 passed
-(`python -m unittest discover -s tests -v`), including headline
-mutation discrimination (seated positions must resolve to the
-expected direct codes; the check fails on a mutated table entry and
-on off-grid positions, passes on the true table), serialized-decode
-verification tests, GePeTto's trim-handoff tests, and the round-3
+0..100000 give 100,001 positions. Tests: 54 passed
+(`~/workspace/.fwvenv/bin/python -m unittest discover -s tests`),
+including headline mutation discrimination (seated positions must
+resolve to the expected direct codes; the check fails on a mutated
+table entry and on off-grid positions, passes on the true table),
+serialized-decode verification tests, packing domain-boundary tests
+(float/bool/negative/over-width values, duplicate tables,
+out-of-range codes and ticks, and nonzero padding bits all raise
+ValueError; each case silently truncated, wrapped, or was accepted
+before the round-5 fix), GePeTto's trim-handoff tests, the round-3
 audit tests (BF16 geometry rank parity against the address table,
 with a flipped-mask-bit mutation that must break parity; derived-trim
 exact reconstruction with a corrupted-correction mutation that must
-break decode). The full-vocabulary parity test runs where the
-checkpoint-derived codes file is present and skips where it is
-absent; the pinned-subset parity test always runs.
+break decode), and the round-4 geometric tests (implicit inheritance
+exercised across the row-255 skip with 600 tensor rows). The
+full-vocabulary parity test runs where the checkpoint-derived codes
+file is present and skips where it is absent; the pinned-subset
+parity test always runs. The fwvenv interpreter is canonical: the
+receipts record its environment, and BLAS-dependent figures are
+labeled as such.
 
 **Spec Gate 2 (native tensor proof) — measured, receipt `receipts/gate2-receipt.json`.**
 Scope: this is the numpy tensor proof. Ticks are derived from
@@ -76,13 +84,20 @@ exact (0 mismatches over 9,437,184 weights, counted once per weight);
 tiled linear output exactly equal to direct dense output under pinned
 float64 sequential accumulation (max abs diff 0.0, 8 vectors, seed 29).
 Caveat, measured: that 0.0 holds under the pinned accumulation only.
-Split-accumulation variants against the same float64 reference measure
-6.23e-07 max abs diff for chunked float32 partials (4 chunks of 384,
-pairwise sum) and 0.3125 for BF16-rounded accumulation (running sum
-rounded to BF16 after every step). Accumulation sensitivity is real;
-production-kernel floating-point parity remains an open test. The
-float32 BLAS figure (0.0) is a tiling-invariance check only: per-row
-sgemv cannot change under row tiling, so it is not parity evidence.
+Split-accumulation variants against the same float64 reference:
+chunked float32 partials (4 chunks of 384, pairwise sum) measure
+6.23e-07 max abs diff through BLAS under the canonical fwvenv
+environment (numpy 2.5.5, recorded in the receipt; system numpy
+1.26.4 reads 1.7047e-06 for the same variant, so the BLAS figure is
+environment-specific), and 1.70e-06 for the BLAS-independent
+sequential-float32 chunked variant (sequential accumulation within
+chunks), which reads identically under both interpreters and
+carries the sensitivity claim. BF16-rounded accumulation (running
+sum rounded to BF16 after every step) measures 0.3125. Accumulation
+sensitivity is real; production-kernel floating-point parity
+remains an open test. The float32 BLAS figure (0.0) is a
+tiling-invariance check only: per-row sgemv cannot change under row
+tiling, so it is not parity evidence.
 Tile workspace measured: 196,608 bytes BF16 per 64-row tile vs
 18,874,368 bytes dense (temporary workspace only).
 
@@ -99,21 +114,30 @@ above the measured marginal entropy of 10.53 bits/weight (zlib is
 byte-oriented; an order-0 arithmetic coder would approach 10.53,
 which is a bound for marginal coding, not a measured result).
 
-Record and metadata bytes, measured: seating gate_proj row 0's 1,536
-states through the real KRecord path (birth beliefs replaced at
-authority 0.8, record verify OK) serializes to 1,257,189 bytes of
-full-record JSON (3,074 rows), 818.5 bytes per state; standing rows
-only are 622,725 bytes, 405.4 bytes per state. Extrapolated to
-gate_proj at the same per-state cost: 7,724,169,216 bytes full-record
-(labeled extrapolation with arithmetic in the receipt). Metadata
-(the serialized manifest: tensor, shape, table SHA-256, source pins,
-state mapping) measures 579 bytes. Under the current KRecord JSON row
-form, record bytes dominate every combined total (about 6,560
-effective bits/weight combined); tensor-scale record design (shared
-entries, pattern-level records) is the open cost and could change
-this by orders of magnitude. The sample measurement is what is
-claimed; the extrapolation is a bound under the current form, not an
-architecture requirement.
+Record and metadata bytes, measured as a sample estimate: 68
+seatings of 1,536 states each through the real KRecord path (birth
+beliefs replaced at authority 0.8, record verify OK) — 64 rows
+spread across gate_proj plus 4 constant-tick extremes. Spread rows
+measure 818.46 to 818.50 bytes per state full-record JSON (mean
+818.48; row 0 alone: 1,257,189 bytes, 818.48 per state) and 405.40
+to 405.44 standing-only (mean 405.42). Constant-tick extremes span
+816.60 to 818.60 full-record and are reported as a range check,
+excluded from the estimate. Gate_proj record estimate (spread-row
+mean x 9,437,184): 7,724,187,456 bytes full-record, with a
+max-based upper figure of 7,724,353,536 bytes. This is a sample
+estimate under the stated seating protocol, not a bound: Cain's
+delta seating reported larger per-row variance (up to +23 B/state
+sampled, +174 B/state constant-tick, about 0.014% above the row-0
+extrapolation), which was not reproduced under this protocol; the
+receipt states both. Metadata (the serialized manifest: tensor,
+shape, table SHA-256, source pins, state mapping) measures 579
+bytes. Under the current KRecord JSON row form, record bytes
+dominate every combined total (about 6,561 effective bits/weight
+combined, estimate); tensor-scale record design (shared entries,
+pattern-level records) is the open cost and could change this by
+orders of magnitude. The sample measurements are what is claimed;
+the estimate is under the current form, not an architecture
+requirement.
 
 Numeral-state audit (GePeTto's diagnostic, receipt
 `receipts/numeral-audit-gateproj.json`), measured on gate_proj ranks:

@@ -33,8 +33,11 @@ the final head before anything pushes to main.
 - Membership board: boot-derived prefix counts are not serialized.
   Confirm boot derivation is acceptable in the native path, or
   specify a serialized prefix form and its byte cost.
-- Record accounting from round 2 stands unchanged: KRecord JSON
-  form measured 818.5 B/state full-record on the row-0 sample;
+- Record accounting: KRecord JSON form measured 818.5 B/state
+  full-record on the row-0 sample (round-5 widened sample: spread
+  rows 818.46-818.50 B/state, estimate 7,724,187,456 B for
+  gate_proj; a sample estimate, not a bound — see the Gate 2
+  receipt);
   tensor-scale record design (shared entries, pattern-level
   records) remains the open cost under spec Gate 3. The geometry
   saving is table representation only and does not touch that term.
