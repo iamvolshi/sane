@@ -148,3 +148,28 @@ def test_template_hash_matches_canonical():
                          "ab" * 32, "") == \
             _row_hash_fast(7, "kidABC", "w42", v, 0.5, "birth", 7,
                            "ab" * 32, "")
+
+
+def test_grid_must_divide_one():
+    """Cain v2-1: grid milli 300 admitted by registry, rejected by
+    pinned KRecord (grid must divide 1.0)."""
+    from sana.registry import Registry
+    from sana.events import Reject
+    reg = Registry()
+    try:
+        reg.register_grid(300)
+        raise AssertionError("grid 300 admitted")
+    except Reject:
+        pass
+    assert reg.register_grid(100) == 0
+
+
+def test_authority_quantization_single_path():
+    """Cain v2-1 split: claim 590 dock 40 must seat 0.5 (pinned
+    float path) on every path."""
+    from sana.record_layer import q_float, q_milli
+    # Pinned float subtraction: 0.59 - 0.04 = 0.5499... seats 0.5.
+    assert q_float(590 / 1000 - 40 / 1000, 100) == 0.5
+    assert q_milli(590, 100) == 600  # claim gate quantizes the claim
+    for milli in range(0, 1001, 7):
+        assert q_milli(milli, 100) == round(q_float(milli / 1000, 100) * 1000)

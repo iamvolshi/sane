@@ -228,6 +228,9 @@ class Registry:
         return new_id
 
     def register_grid(self, milli):
+        # Pinned KRecord: grid must divide 1.0 (1/g integer).
+        if milli <= 0 or milli > 1000 or 1000 % milli != 0:
+            raise Reject("grid_must_divide_1")
         if milli in self.grids.values():
             raise Reject("duplicate_grid")
         self.version += 1
@@ -282,6 +285,9 @@ class Registry:
         else:
             self.dictionaries[DICT_SOURCE] = {1: b"birth", 2: b"injury-runtime"}
         self.dictionaries[DICT_REASON] = {REASON_TRUNCATION: b"truncation"}
+        for m in [grid_milli, *extra_grids]:
+            if m <= 0 or m > 1000 or 1000 % m != 0:
+                raise Reject("grid_must_divide_1")
         self.grids[0] = grid_milli
         for m in extra_grids:
             if m == grid_milli or m in self.grids.values():

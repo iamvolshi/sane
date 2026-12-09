@@ -36,15 +36,11 @@ def kid_str(kid_bytes: bytes) -> str:
 def q_milli(authority_milli: int, grid_milli: int) -> int:
     """Canonical authority quantization in milliunits.
 
-    q(a, g) = round(clamp(a,0,1)*n)/n, n = round(1/g), half-even.
-    In milli: level = round_half_even(clamp(a_milli,0,1000) * n / 1000);
-    seated milli = level * 1000 / n rounded to nearest milli (the
-    canonical float value is level/n; milli storage rounds half-even).
+    Delegates to the pinned float path q_float so milli and float
+    seats can never split (Cain v2-1: claim 590 dock 40 seats 0.5
+    on the float path, 0.6 on a milli-integer path). One path.
     """
-    n = round(1000 / grid_milli)
-    a = max(0, min(1000, authority_milli))
-    level = round(a * n / 1000)  # Python round is half-even
-    return round(level * 1000 / n)
+    return round(q_float(authority_milli / 1000, grid_milli) * 1000)
 
 
 def scar_shape(pressure: float) -> float:
@@ -525,8 +521,11 @@ class RecordLayer:
         if ev.op != expected_op:
             raise Reject("op_mismatch")
         if ev.op == OP_SEAT:
-            seated = q_float((mut.authority_milli - mut.dock_milli) / 1000,
-                             grid_milli)
+            # Pinned: seated = q(authority - authority_dock) with
+            # float subtraction (0.59 - 0.04 = 0.5499... seats 0.5;
+            # milli-integer subtraction would seat 0.6).
+            seated = q_float(mut.authority_milli / 1000
+                             - mut.dock_milli / 1000, grid_milli)
             rec.close_belief(field)
             rec.open_belief(field, mut.value_tick / GRID, seated,
                             source_str, grid_milli=grid_milli)
