@@ -1,7 +1,10 @@
 {
   "what": "optimization step 1: block-unpack tile decode (static 64-value blocks, no per-element index tensors), tile_rows 4096, lm_head shares embed_tokens words resident once",
   "modules_replaced": 528,
-  "tied_words_shared": true,
+  "tied_words_shared": {
+    "data_ptr_equal_computed_at_runtime": true,
+    "source": "opt-measure.log line 'lm_head shares embed words: data_ptr equal = True' (computed lin.words.data_ptr() == words.data_ptr() in seat_linear)"
+  },
   "tied_words_bytes_saved": 754974720,
   "parity": {
     "The capital of France is": {
@@ -48,5 +51,6 @@
     "prefill_s_median": 0.41748853400349617
   },
   "speed_reference_median_tok_s": 17.552529761124546,
-  "compute_asymmetry": "SanaLinear accumulates in float32; reference linear computes in BF16. Speed comparison carries that asymmetry."
+  "compute_asymmetry": "SanaLinear accumulates in float32; reference linear computes in BF16. Speed comparison carries that asymmetry.",
+  "speed_ratio_status": "reference median in this receipt was carried from the consolidated process; speed ratio claimable only from one-process A/B/C re-measure (receipts/abc-arms-dec9.json, Cain E3)"
 }

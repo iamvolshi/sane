@@ -79,11 +79,14 @@ class SharedTable:
         self.codes = np.asarray(table_codes, dtype=np.uint16)
         f32 = (self.codes.astype(np.uint32) << 16).view(np.float32)
         self.f32 = torch.from_numpy(f32.copy())
+        self.bf16 = torch.from_numpy(self.codes.copy()).view(
+            torch.bfloat16)
         self._lut = np.full(65536, -1, dtype=np.int64)
         self._lut[self.codes] = np.arange(len(self.codes))
 
     def to(self, device):
         self.f32 = self.f32.to(device)
+        self.bf16 = self.bf16.to(device)
         return self
 
     def ranks_of(self, codes: np.ndarray) -> np.ndarray:
@@ -144,9 +147,38 @@ class SanaLinear(nn.Module):
                                (r1 - r0) * self.cols)
         return self.table[ranks].reshape(r1 - r0, self.cols)
 
+    # Arm C switch (Dec 9 A/B/C experiment): reference-equivalent
+    # BF16 compute path. Class-level so a whole model flips arms
+    # without reseating; state representation unchanged.
+    # GePeTto Dec 9 9:02: BF16 path is the default (validated:
+    # bit-identical logits vs reference on tested prompts).
+    compute_bf16 = True
+    # Fused state-resolution matmul (Triton): same dtype
+    # semantics (BF16 values, float32 accumulation, BF16 out);
+    # accumulation order differs from cuBLAS GEMM, validated at
+    # model level before adoption.
+    compute_fused = False
+
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        out = torch.empty(*x.shape[:-1], self.rows,
-                          device=x.device, dtype=torch.float32)
+        if self.compute_fused:
+            from sana.fused_kernel import fused_linear
+            return fused_linear(x, self.words, self._shared_table.f32,
+                                self.rows, bias=self.bias)
+        if self.compute_bf16:
+            xf = x.reshape(-1, self.cols).to(torch.bfloat16)
+            res = torch.empty(xf.shape[0], self.rows,
+                              device=x.device, dtype=torch.bfloat16)
+            for r0 in range(0, self.rows, self.tile_rows):
+                r1 = min(r0 + self.tile_rows, self.rows)
+                ranks = _unpack_values(self.words, r0 * self.cols,
+                                       (r1 - r0) * self.cols)
+                w = self._shared_table.bf16[ranks].reshape(
+                    r1 - r0, self.cols)
+                res[:, r0:r1] = xf @ w.t()
+            out = res.reshape(*x.shape[:-1], self.rows)
+            if self.bias is not None:
+                out = out + self.bias.to(torch.bfloat16)
+            return out.to(x.dtype)
         xf = x.reshape(-1, self.cols).float()
         res = torch.empty(xf.shape[0], self.rows,
                           device=x.device, dtype=torch.float32)

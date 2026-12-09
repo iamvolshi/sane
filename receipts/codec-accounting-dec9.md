@@ -82,16 +82,18 @@ plus the tied lm_head seated from embed_tokens codes; the
   in the inter-run difference and instead explains the
   SANA-vs-reference excess: corrected run 10,981,981,184 −
   10,224,064,000 = 757,917,184 B ≈ 754,974,720 (duplicated
-  tied words) + 2,942,464 (float32 tile workspace and the
-  66,532 B lookup buffer). The inter-run delta of
+  tied words) + 2,942,464 remainder, unallocated (Cain E5:
+  no attribution of the remainder is claimed; the profile
+  receipt measures decode time split, not this byte
+  remainder, and no GPU time is spent on historical
+  accounting). The inter-run delta of
   804,782,080 B (11,786,763,264 − 10,981,981,184) is process
   history and measurement window: the consolidated process
   ran reference captures, diag3 cumulative swaps, and speed
   runs before its peak window, carrying allocator state the
-  fresh-process rerun did not. Direct measurement of the
-  allocator/workspace contributions is recorded in the
-  profile receipt (receipts/profile-decode-dec9.json,
-  forthcoming at this writing).
+  fresh-process rerun did not. The inter-run remainder
+  beyond process history is unallocated (Cain E5); no direct
+  allocator measurement is claimed.
 - Reference peaks differ by 66,560 B between receipts
   (10,224,130,560 consolidated vs 10,224,064,000 rerun): the
   consolidated process allocated the 66,532 B float32 lookup
@@ -124,9 +126,13 @@ plus the tied lm_head seated from embed_tokens codes; the
   receipts/opt-measure-dec9.json): decode 2.45 tok/s, prefill
   417.5 ms, parity preserved 4/4. Recoverable share beyond
   step 1 is measured by the decode profile
-  (receipts/profile-decode-dec9.json, forthcoming); no claim
-  about the architectural share is made before those
-  measurements.
+  (receipts/profile-decode-dec9.json, landed: decode+lookup
+  76.5% of decode wall, unpack ops top GPU consumers) and
+  the one-process A/B/C arms (receipts/abc-arms-dec9.json:
+  A 14.42, B 2.47, C 2.53 tok/s; C bit-identical logits vs
+  A, so precision path is not the gap; fused
+  state-resolution matmul is the prioritized follow-on,
+  bounded by the 11:15 AM EST change freeze).
 
 ## Parity (corrected revision)
 
@@ -148,10 +154,13 @@ plus the tied lm_head seated from embed_tokens codes; the
 - Naive stored form is 6.25% smaller than dense on the
   canonical basis; no 99%-class claim attaches to this
   seating.
-- Decode throughput measured 19.5x slower than reference in
-  the current tile-decode implementation (float32
-  accumulation vs reference BF16 disclosed above); recoverable
-  share under optimization measurement.
+- Decode throughput: first implementation measured 19.5x
+  slower than reference (0.90 vs 17.55 tok/s, consolidated
+  protocol). Optimization step 1 measured 2.45 tok/s in its
+  own process; the claimable ratio comes only from the
+  one-process A/B/C re-measure (receipts/abc-arms-dec9.json,
+  Cain E3). Float32-vs-BF16 accumulation asymmetry disclosed
+  above; recoverable share under measurement.
 - Slice-2 record receipt pending; record-layer full-model
   costs remain projections until it lands.
 - The model's introduction text is a historical artifact of

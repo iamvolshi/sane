@@ -1,0 +1,110 @@
+{
+  "what": "matched operator arms A/B/C: same model, prompts, hardware (A100 SXM4 80GB), 256-token greedy speed protocol; B and C share one seating",
+  "arms": {
+    "A_dense_bf16": {
+      "speed": {
+        "decode_tok_s_median": 14.416436551087429,
+        "prefill_s_median": 0.07015054300427437,
+        "decode_runs": [
+          14.416436551087429,
+          14.311740057470812,
+          15.194174905571392
+        ],
+        "prefill_runs": [
+          0.07015054300427437,
+          0.08912869496271014,
+          0.07001910195685923
+        ]
+      },
+      "peak_gpu_bytes": 10225066496
+    },
+    "B_sana_fp32": {
+      "speed": {
+        "decode_tok_s_median": 2.466775189566024,
+        "prefill_s_median": 0.4147983230650425,
+        "decode_runs": [
+          2.4659390445743554,
+          2.466775189566024,
+          2.466939601170954
+        ],
+        "prefill_runs": [
+          0.41261547105386853,
+          0.4147983230650425,
+          0.415145596023649
+        ]
+      },
+      "peak_gpu_bytes": 10587117056,
+      "vs_A": {
+        "The capital of France is": {
+          "logit_max_abs_diff": 0.9375,
+          "logit_mean_abs_diff": 0.09059882164001465,
+          "top1_agree": true,
+          "gen_equal": true
+        },
+        "Water is made of hydrogen and": {
+          "logit_max_abs_diff": 0.625,
+          "logit_mean_abs_diff": 0.28445449471473694,
+          "top1_agree": true,
+          "gen_equal": true
+        },
+        "def fibonacci(n):": {
+          "logit_max_abs_diff": 0.625,
+          "logit_mean_abs_diff": 0.21460139751434326,
+          "top1_agree": true,
+          "gen_equal": true
+        },
+        "The mitochondria is known as the": {
+          "logit_max_abs_diff": 0.5625,
+          "logit_mean_abs_diff": 0.20135414600372314,
+          "top1_agree": true,
+          "gen_equal": true
+        }
+      }
+    },
+    "C_sana_bf16": {
+      "speed": {
+        "decode_tok_s_median": 2.5273818173515923,
+        "prefill_s_median": 0.4015947610605508,
+        "decode_runs": [
+          2.526287359852393,
+          2.5273818173515923,
+          2.5283823749169403
+        ],
+        "prefill_runs": [
+          0.39883458288386464,
+          0.4015947610605508,
+          0.40362998889759183
+        ]
+      },
+      "peak_gpu_bytes": 10587064832,
+      "vs_A": {
+        "The capital of France is": {
+          "logit_max_abs_diff": 0.0,
+          "logit_mean_abs_diff": 0.0,
+          "top1_agree": true,
+          "gen_equal": true
+        },
+        "Water is made of hydrogen and": {
+          "logit_max_abs_diff": 0.0,
+          "logit_mean_abs_diff": 0.0,
+          "top1_agree": true,
+          "gen_equal": true
+        },
+        "def fibonacci(n):": {
+          "logit_max_abs_diff": 0.0,
+          "logit_mean_abs_diff": 0.0,
+          "top1_agree": true,
+          "gen_equal": true
+        },
+        "The mitochondria is known as the": {
+          "logit_max_abs_diff": 0.0,
+          "logit_mean_abs_diff": 0.0,
+          "top1_agree": true,
+          "gen_equal": true
+        }
+      }
+    }
+  },
+  "profile_basis": "decode+lookup 76.5% of wall (synchronized upper bound); unpack elementwise ops top CUDA consumers (profile-decode-dec9.json)",
+  "interpretation_rule": "if C closes the gap with parity, recoverable implementation cost is identified; fused state-resolution matmul remains the intrinsic-cost experiment"
+}

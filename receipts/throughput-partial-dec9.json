@@ -6,7 +6,7 @@
     "windows": {
       "sana_corrected_run": "reset before SANA prompts in fresh process, read after",
       "sana_consolidated_run": "reset after swap+diag3 in same process, before SANA parity prompts, read after",
-      "reconciliation": "tied lm_head words 754,974,720 B resident twice in both runs + float32 tile workspace; delta 804,782,080 B"
+      "reconciliation": "corrected attribution (Cain D1/E1/E5): tied lm_head words 754,974,720 B resident twice in BOTH SANA runs, so duplication cancels in the inter-run difference and explains the SANA-vs-reference excess (757,917,184 = 754,974,720 + 2,942,464 remainder, unallocated); inter-run delta 804,782,080 B is process history/measurement window (diag3 + speed runs in consolidated process), remainder unallocated. Reference peaks differ 66,560 B: consolidated allocated 66,532 B f32 lookup buffer before reference window (+28 B rounding)."
     },
     "sana_consolidated_run": 11786763264,
     "reconciliation": "tied lm_head words 754,974,720 B resident twice in BOTH SANA runs: duplication explains SANA-vs-reference excess (757,917,184 = 754,974,720 + 2,942,464 workspace/buffer), cancels in inter-run difference; inter-run delta 804,782,080 B is process history/measurement window (diag3 + speed runs in consolidated process). Reference peaks differ 66,560 B: consolidated allocated 66,532 B f32 lookup buffer before reference window (+28 B rounding)."
@@ -32,6 +32,7 @@
     "prefill_ms_median": 417.48853400349617,
     "peak_gpu_bytes": 10583266304,
     "parity": "top1/gen 4/4 preserved",
-    "change": "block-unpack tile decode, tile_rows 4096, tied words shared once"
+    "change": "block-unpack tile decode, tile_rows 4096, tied words shared once",
+    "ratio_status": "cross-protocol comparison superseded: ratio claimable only from one-process A/B/C re-measure (receipts/abc-arms-dec9.json, E3)"
   }
 }
