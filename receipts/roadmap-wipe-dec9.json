@@ -1,17 +1,24 @@
 {
-  "what": "Mission Impossible wipe receipt: priority sequence / census-derived data wiped from memory after derivation completes",
+  "what": "Mission Impossible wipe receipt (resealed, Cain delta 8 J3): priority sequence canonical bytes held in a bytearray, zeroed in place after derivation, then released",
   "kid": "kid:sana:roadmap:nemotron-3.5-bolt-e2b:20261209",
   "census_sha256": "c666b33083d4dc3645f4630dadb088225d5278dc28f7bc06b11526798f8491b7",
   "sealed_sequence_sha256": "1579c1cf156c603b14a7f88dc5fcff1dffcc90839276b32c5e1ffcd785bdfb97",
   "sealed_sequence_count": 277,
-  "memory": {
-    "rss_before_wipe_bytes": 17084416,
-    "rss_after_wipe_bytes": 17084416,
-    "rss_baseline_bytes": 17035264,
-    "sequence_object_bytes_approx": 26661,
-    "sequence_reachable_bytes_after_wipe": 0,
-    "rss_delta_bytes": 0
+  "seal": {
+    "scheme": "zlib+XOR keystream sha256(b'sana-roadmap-seal-v2'+wrapper_key)",
+    "key_source": "wrapper-held key supplied at runtime (SANA_WRAPPER_KEY env or --wrapper-key-file); key material is not in any package file",
+    "wrapper_key_sha256": "6263cd6875dc2ace9deb9462bc538ef141d3a43c68684382841a2529cd05790c",
+    "manifest_role": "KID + hashes: integrity binding only, cannot decode"
   },
-  "method": "VM process: load sealed sequence via roadmap_sealed.load_priority_sequence (KID + hash verified against manifest), measure RSS, wipe_priority_sequence (overwrite entries, clear, gc), measure RSS again. Loader performs the same wipe after hybrid pre-derive / preload resolve and prints rss_before/rss_after.",
-  "note": "RSS unchanged at this scale (sequence ~26 KB, below allocator page granularity; Python retains arenas). The wipe guarantee measured here is overwrite + release: sequence reachable bytes go from ~26,661 to 0 and entries are overwritten before clear. Loader prints RSS before/after in model runs where census data rides a larger process."
+  "memory": {
+    "rss_baseline_bytes": 17600512,
+    "rss_before_wipe_bytes": 17629184,
+    "rss_after_wipe_bytes": 17629184,
+    "rss_delta_bytes": 0,
+    "canonical_buffer_bytes": 13616,
+    "sequence_reachable_bytes_before_wipe": 26400,
+    "sequence_reachable_bytes_after_wipe": 0
+  },
+  "measurement_method": "reachable bytes = len(canonical bytearray) + sum(len(name.encode()) for name in names), measured on the live SealedSequence object before wipe and after wipe. Wipe zeroes every byte of the canonical bytearray in place (verified all-zero in tests/test_roadmap_seal.py::test_wipe_zeroes_payload), clears the name list, drops references, runs gc. RSS read from /proc/self/status VmRSS.",
+  "note": "RSS may not move at this scale (canonical buffer ~13.6 KB, below allocator page granularity; Python retains arenas). The measured guarantee is payload overwrite: canonical bytes read all-zero after wipe, reachable bytes 0. Name strings are transient Python objects released by refcount after list clear; the canonical payload they were parsed from is scrubbed."
 }

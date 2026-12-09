@@ -9,7 +9,7 @@
   "cold_first_token_s": 0.07843182608485222,
   "resolved_after_first_token": 277,
   "vision_audio_resolved_on_text": 0,
-  "modules_total": 526,
+  "modules_total": 528,
   "speed": {
     "decode_tok_s_median": 15.269011208878316,
     "prefill_s_median": 0.06869955500587821,
@@ -81,5 +81,7 @@
   "memory_disclosure": {
     "resident_memory_advantage_demonstrated": false,
     "note": "Steady resident 16,932,374,528 B exceeds dense reference peak class (~10.2 GB); boot-window peak 26,805,524,992 B includes dense model resident during seating plus SANA words plus resolved weights. Hybrid's measured wins are stored form, lazy modality sections, and dense-class warm speed; no resident-memory advantage is claimed. Section state release after resolve is implemented (HybridLinear drops its SanaLinear) but no allocation-level evidence was measured, so no packed-state-release saving is claimed. Sectional tightening is follow-on work."
-  }
+  },
+  "hybrid_linears_total": 526,
+  "modules_total_note": "528 = 526 HybridLinear + 2 HybridEmbedding (see denominator_reconciliation). Corrected per Cain delta 8 J6: top-level field previously carried the HybridLinear count mislabeled as modules_total."
 }

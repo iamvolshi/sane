@@ -26,9 +26,10 @@ designated. Nothing pushes until Cain PASS.
 
 - 528 modules state-addressed (every Linear and Embedding in
   the model, tied lm_head seated from embed_tokens codes).
-- Gate A: 2,011/2,011 checkpoint tensors resolve bit-exact,
-  5,123,178,979 weight values, 0 mismatches
-  (receipts/gate-a-all-tensors.json).
+- Gate A: 5.12 billion weights, 100% accurate
+  (5,123,178,979 of 5,123,178,979 weight values, 2,011 of
+  2,011 checkpoint tensors, 0 mismatches;
+  receipts/gate-a-all-tensors.json).
 - Parity vs the original model: top-1 agreement 4/4 prompts,
   48-token greedy generations identical 4/4. On the
   reference-equivalent BF16 path, logits are bit-identical to
@@ -71,18 +72,20 @@ receipts/parity-diagnosis-dec9.md.
 
 ## Size (canonical basis, receipts/codec-accounting-dec9.md)
 
-- Fully seated weight representation: 9,605,993,972 B
-  (packed states 9,605,960,706 + shared table 33,266) vs
-  dense BF16 10,246,357,958 B: 6.25% smaller, 640.36 MB
-  saved. That is the naive 15-bit rank form, stated plainly;
-  it is not the reduction claim. Reduction beyond the naive
-  form lives in derivation and state structure, measured
-  separately (parent:32 12.0637 bits/weight,
+- Fully seated weight representation: 9.6 GB against 10.25 GB
+  dense, 640 MB smaller (9,605,993,972 bytes against
+  10,246,357,958 bytes, 6.25% smaller). Packed states
+  9.61 GB (9,605,960,706 bytes) plus shared table 33.3 KB
+  (33,266 bytes). That is the naive 15-bit rank form, stated
+  plainly; it is not the reduction claim. Reduction beyond
+  the naive form lives in derivation and state structure,
+  measured separately (parent:32 12.0637 bits/weight,
   receipts/parent32-accounting-dec9.json, resident-bound
   failure recorded separately there).
 - Peak execution memory is a separate axis from stored size.
-  Reference 10,225,066,496 B; SANA BF16 tile path
-  10,587,064,832 B (both A/B/C process, same windows).
+  Reference 10.2 GB (10,225,066,496 bytes); SANA BF16 tile
+  path 10.6 GB (10,587,064,832 bytes), both A/B/C process,
+  same windows.
   Boot-preload mode keeps
   stored size and pays dense-sized resident memory, labeled
   as its own axis in receipts/preload-measure-dec9.json.
@@ -112,21 +115,31 @@ attention in all arms.
   not ship readable: the package manifest carries the KID +
   hash reference only, the census touch order is compiled
   into a sealed loader priority sequence
-  (roadmap_sealed.py, hash-verified against the manifest
-  entry), and the loader consumes that KID-bound entry,
-  never an unauthenticated sidecar, with no runtime
-  profiling. After derivation completes, the loader wipes
-  the priority sequence from memory (Mission Impossible
-  wipe; receipts/roadmap-wipe-dec9.json measures memory
-  before/after). The full census receipt
-  (receipts/hybrid-roadmap-dec9.json, 148,754 B) stays in
+  (roadmap_sealed.py). The seal key is held by the wrapper
+  and supplied at runtime; it is not in any package file,
+  and the manifest KID + hashes bind integrity only, they
+  cannot decode the sequence (Cain delta 8 J1 fix;
+  tests/test_roadmap_seal.py proves a manifest-only decode
+  fails and the wrapper key succeeds). Honest scope: the
+  seal stops the map traveling readable with a shared model
+  file; a determined reverse-engineer of the wrapper is out
+  of scope for the free tier, and the paid tier adds
+  server-issued activation permits. After derivation
+  completes, the loader wipes the priority sequence: the
+  canonical bytes live in a bytearray zeroed in place
+  before release (Mission Impossible wipe;
+  receipts/roadmap-wipe-dec9.json states the measurement
+  method, reachable bytes 26.4 KB to 0, RSS disclosed).
+  The full census receipt
+  (receipts/hybrid-roadmap-dec9.json, 148.8 KB) stays in
   the repo record for verification; its 14.1 s census cost
   was paid once at translation time. Boot 344.4 s with
-  boot-window peak 26,805,524,992 B; cold first token 0.078 s;
-  warm decode 15.27 tokens/sec vs matched A 15.58 (ratio
-  0.9803); logits bit-identical to A on the hybrid path
-  itself (diff 0.0, generations 4/4); steady resident
-  16,932,374,528 B with vision/audio sections still lazy
+  boot-window peak 26.8 GB (26,805,524,992 bytes); cold
+  first token 0.078 s; warm decode 15.27 tokens/sec vs
+  matched A 15.58 (ratio 0.9803); logits bit-identical to A
+  on the hybrid path itself (diff 0.0, generations 4/4);
+  steady resident 16.9 GB (16,932,374,528 bytes) with
+  vision/audio sections still lazy
   (0 resolved on text). Denominators reconciled in the
   receipt: 528 = 526 linears + 2 embeddings; touched 279 =
   277 linears + 2 embeddings. Memory disclosure: no
@@ -147,11 +160,12 @@ attention in all arms.
   for 528 modules; decode 15.53 tokens/sec vs matched A 15.51
   in the same process (ratio 1.0013, dense-class decode);
   logits bit-identical to A on all four prompts (diff 0.0),
-  generations 4/4; post-resolve window peak 10,224,164,352 B
-  (reset after preload). The rerun also held resolve-time
-  second copies during resolve, so its boot-window peak is
-  unmeasured; the first run's 20,408,163,328 B stands as the
-  observed boot-cycle peak evidence. Steady resident after
+  generations 4/4; post-resolve window peak 10.2 GB
+  (10,224,164,352 bytes, reset after preload). The rerun
+  also held resolve-time second copies during resolve, so
+  its boot-window peak is unmeasured; the first run's
+  20.4 GB (20,408,163,328 bytes) stands as the observed
+  boot-cycle peak evidence. Steady resident after
   release is dense-sized, a separate axis from stored size.
 
 ## Record layer
@@ -168,14 +182,21 @@ attention in all arms.
 
 ## Verification state
 
-- Cain: packing PASS. Deltas 1-6 breaks fixed and
-  re-measured; delta 7 BREAK with H1 genuinely closed
-  (Cain ran the discrimination proof), I-items fixed in
-  9b01735, plus the Dec 9 10:54/10:55 rulings (Certified
-  Exact designation pending Cain PASS + verified delivery;
-  KID-bound sealed road map; Mission Impossible wipe
-  receipt). Delta 8 re-attack pending on this commit.
-  Nothing has been pushed; pushes wait for Cain PASS.
+- Cain: packing PASS. Deltas 1-7 breaks fixed and
+  re-measured. Delta 8 BREAK (J1-J6): sealed road map
+  decodable from package files alone, smoke sentence
+  overstated, wipe overwrite claim false for string
+  payloads, packaged loader not standalone, number format,
+  hybrid receipt denominator field. J-fixes on this commit:
+  wrapper-held seal key (manifest-only decode fails,
+  discrimination-tested), smoke sentence at true scope
+  with fidelity receipt carrying generation parity,
+  bytearray-scrub wipe with stated measurement method,
+  standalone loader.py (config skeleton, norms materialized
+  from package states) with production-loader fidelity
+  receipt, human-first numbers, modules_total corrected to
+  528. Delta 9 re-attack pending on this commit. Nothing
+  has been pushed; pushes wait for Cain PASS.
 - Commits carry fix, harnesses, receipts (local; remote main
   remains 9d94d05 until PASS).
 
@@ -183,9 +204,9 @@ attention in all arms.
 
 - Parity proven on four prompts under greedy decoding; wider
   quality equivalence unmeasured.
-- Stored form 6.25% smaller than dense at naive width; the
-  large reduction numbers belong to derivation/born-in-form,
-  not this seating.
+- Stored form 9.6 GB against 10.25 GB dense at naive width
+  (640 MB smaller); the large reduction numbers belong to
+  derivation/born-in-form, not this seating.
 - Resident-small decode speed 2.53 vs 14.42 tokens/sec on
   matched arms. Hybrid lazy-cache is the locked shipping
   default (measured above; boot-window peak 26.8 GB during
@@ -209,14 +230,40 @@ attention in all arms.
 
 - Runnable package: ~/workspace/sana-package-dec9 (states,
   table, manifest with road_map KID entry, sealed road map
-  loader sequence, loader, instructions, receipts).
-  Transfer complete and destination-verified: states.bin
-  9,605,960,706 B, sha256 db76aa03... matching the on-box
-  hash (receipts/package-integrity-dec9.json). Package-load
-  smoke test without dense checkpoint weights PASS: model
-  built from config only, every tensor materialized from
-  package states, first generated token 7001 " France"
-  (receipts/package-smoke-dec9.json).
+  loader sequence, standalone loader, instructions,
+  receipts). Transfer complete and destination-verified:
+  states.bin 9.61 GB (9,605,960,706 bytes), sha256
+  db76aa03... matching the on-box hash
+  (receipts/package-integrity-dec9.json).
+  Standalone evidence, two separate harnesses, not merged:
+  (1) Package-load smoke (receipts/package-smoke-dec9.json):
+  config-only skeleton, 1,951 of 2,011 package tensors
+  materialized into the model; the remaining 60 are frozen
+  shared-KV checkpoint copies (layers 15-34 k/v/k_norm,
+  config num_kv_shared_layers=20) with no parameter in the
+  architecture, decoded but correctly not materialized;
+  lm_head tied to embed_tokens. Smoke pass criterion is
+  first-token scope (first generated token 7001 " France"),
+  and its 8 generated tokens match the reference's tokens
+  1-8 exactly, alternating output included, because the
+  reference itself generates that way under greedy decode.
+  (2) Packaged-model fidelity
+  (receipts/package-fidelity-dec9.json): standalone package
+  decode vs dense reference, logit diffs 0.0/0.0 and 12
+  greedy tokens equal on all 4 prompts; 60-key accounting
+  and lm_head tie proven there (config + data_ptr
+  identity). Generation parity is carried by the fidelity
+  receipt and the hybrid-path receipt, not by the smoke.
+  (3) Production-loader fidelity
+  (receipts/loader-fidelity-dec9.json): the shipped
+  loader.py itself, standalone hybrid path including
+  wrapper-key road map unseal and wipe in the model run:
+  logit diffs 0.0/0.0 and 12 greedy tokens equal on all 4
+  prompts; 528 SANA tensors seated, 1,423 dense tensors
+  materialized from package states, 60 frozen shared-KV
+  tensors skipped as no-parameter; wipe reachable bytes
+  26.4 KB to 0 inside the model run (RSS 11.3 GB before
+  and after, disclosed).
 - Receipts: ~/workspace/sana-repo/receipts/ (consolidated,
   Gate A, codec accounting, A/B/C arms, profile, hybrid +
   road map, preload, throughput, first-token keepsake,
