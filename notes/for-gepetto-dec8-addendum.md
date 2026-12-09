@@ -40,7 +40,9 @@ born-in-form question.
 
 - Abel round 4: merging 18aa650 with receipt + discrimination tests, and
   fixing a test defect my re-run caught (numpy 2.x uint8 overflow;
-  28 pass + 1 error vs a reported 29).
+  28 pass + 1 error vs a reported 29). (Round-6 sweep: merged at
+  15cd172; defect fixed at a99ec1c; see
+  `notes/for-gepetto-dec8-round4.md`.)
 - Cain delta attack covers the final head, your files included. Push of
   the verified branch still waits on his PASS.
 - Darren reaffirmed tonight: DPS and TRIG stay parked. The geometry board

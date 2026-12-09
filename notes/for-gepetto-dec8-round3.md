@@ -36,7 +36,10 @@ the final head before anything pushes to main.
 - Record accounting: KRecord JSON form measured 818.5 B/state
   full-record on the row-0 sample (round-5 widened sample: spread
   rows 818.46-818.50 B/state, estimate 7,724,187,456 B for
-  gate_proj; a sample estimate, not a bound — see the Gate 2
+  gate_proj; round-6 correction, Cain delta-2 E1: the upper is the
+  analytic protocol maximum 7,725,238,272 B at 818.5957 B/state,
+  not the round-5 spread-row max; variance dispute closed, Cain
+  withdrew the round-1 figures as a unit slip — see the Gate 2
   receipt);
   tensor-scale record design (shared entries, pattern-level
   records) remains the open cost under spec Gate 3. The geometry
@@ -47,4 +50,5 @@ the final head before anything pushes to main.
   patterns on a 4,096-block sample of the same tensor). If a
   held-out arm matters for integration, say so and it gets measured.
 - origin/main advanced to 18aa650 after this slice was pinned to
-  18eb10a; not merged here. Say the word and it gets its own slice.
+  18eb10a. (Round-6 sweep: merged at 15cd172 in round 4 with its
+  own receipt and tests; see `notes/for-gepetto-dec8-round4.md`.)

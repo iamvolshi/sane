@@ -11,6 +11,11 @@ table entries, out-of-range codes/ticks, and nonzero padding bits are
 all rejected with ValueError. Nothing is truncated, wrapped, or
 silently reinterpreted. For valid inputs the serialized bytes are
 identical to the pre-validation implementation.
+
+The table must be strictly increasing (Cain delta-2 hardening): tick
+is rank in the sorted table (the manifest's state mapping), so an
+unsorted table would silently assign positional ranks that disagree
+with sorted-table rank semantics. Unsorted tables raise ValueError.
 """
 from __future__ import annotations
 
@@ -45,6 +50,12 @@ def _require_table(table) -> np.ndarray:
         raise ValueError(
             "table contains duplicate codes; rank would be ambiguous "
             "(last-rank-wins is rejected)")
+    if table.size > 1 and not bool(
+            (np.diff(table.astype(np.int64)) > 0).all()):
+        raise ValueError(
+            "table must be strictly increasing: tick is rank in the "
+            "sorted table (manifest state mapping); an unsorted table "
+            "would assign positional ranks, not sorted-table ranks")
     return table
 
 
@@ -109,8 +120,9 @@ def ticks_from_codes(table: np.ndarray, codes: np.ndarray) -> np.ndarray:
     Raises ValueError if any code is absent from the table, if codes
     or table are non-integer (float/bool rejected, never truncated),
     if any code or table entry is outside [0, 65535], or if the table
-    contains duplicate codes. Tick 0 is the reserved
-    unaddressed-zero position and is never emitted here.
+    contains duplicate codes or is not strictly increasing (tick is
+    sorted-table rank). Tick 0 is the reserved unaddressed-zero
+    position and is never emitted here.
     """
     table = _require_table(table)
     codes = _require_int_array(codes, "codes")

@@ -59,8 +59,11 @@ returns 512 where the shipped guard returns the real mode.
 ## Open
 
 - Scope stands: storage diagnostic on raw codes, not the
-  state-addressed path. Table/record/runtime excluded; round-2
-  record accounting unchanged. Geometry proceeds as SANA table
+  state-addressed path. Table/record/runtime excluded. (Round-6
+  sweep: record accounting has since been revised in rounds 5-6 —
+  sample estimate plus analytic protocol-maximum upper; see the
+  Gate 2 receipt. This diagnostic's exclusion of the record term
+  stands.) Geometry proceeds as SANA table
   representation only (DPS/TRIG parked per Darren).
 - The parent:32 gain (~1.7%) is real but small. Whether
   board-row inheritance composes with the state-addressed path

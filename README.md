@@ -114,22 +114,27 @@ above the measured marginal entropy of 10.53 bits/weight (zlib is
 byte-oriented; an order-0 arithmetic coder would approach 10.53,
 which is a bound for marginal coding, not a measured result).
 
-Record and metadata bytes, measured as a sample estimate: 68
+Record and metadata bytes, measured on a seating sample: 68
 seatings of 1,536 states each through the real KRecord path (birth
 beliefs replaced at authority 0.8, record verify OK) — 64 rows
 spread across gate_proj plus 4 constant-tick extremes. Spread rows
 measure 818.46 to 818.50 bytes per state full-record JSON (mean
 818.48; row 0 alone: 1,257,189 bytes, 818.48 per state) and 405.40
-to 405.44 standing-only (mean 405.42). Constant-tick extremes span
-816.60 to 818.60 full-record and are reported as a range check,
-excluded from the estimate. Gate_proj record estimate (spread-row
-mean x 9,437,184): 7,724,187,456 bytes full-record, with a
-max-based upper figure of 7,724,353,536 bytes. This is a sample
-estimate under the stated seating protocol, not a bound: Cain's
-delta seating reported larger per-row variance (up to +23 B/state
-sampled, +174 B/state constant-tick, about 0.014% above the row-0
-extrapolation), which was not reproduced under this protocol; the
-receipt states both. Metadata (the serialized manifest: tensor,
+to 405.44 standing-only (mean 405.42). The full sampled range
+including extremes ends at 818.60 (constant tick 16633). Gate_proj
+record estimate (spread-row mean x 9,437,184): 7,724,187,456 bytes
+full-record. The upper figure is the analytic protocol maximum,
+7,725,238,272 bytes: under this seating protocol the only
+tick-dependent term in the serialized JSON is the standing value's
+float repr length (3 to 7 chars over ticks 1..16633), the model
+row bytes = C + sum of repr lengths reproduces all 68 sampled rows
+byte-exact, and the maximum (818.5957 bytes/state, witness constant
+tick 16633) dominates every row seatable under the protocol. The
+round-5 spread-row-max upper (7,724,353,536 bytes) understated this
+and is retired (Cain delta-2 E1). The variance dispute is closed:
+Cain withdrew the round-1 larger-variance figures (unit slip,
+B/row mislabeled B/state) and verified the estimate arithmetic and
+protocol reproduction byte-exact. Metadata (the serialized manifest: tensor,
 shape, table SHA-256, source pins, state mapping) measures 579
 bytes. Under the current KRecord JSON row form, record bytes
 dominate every combined total (about 6,561 effective bits/weight

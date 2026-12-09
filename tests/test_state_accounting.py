@@ -39,7 +39,7 @@ class TestPacking(unittest.TestCase):
     def test_corrupted_stream_detected_by_decode(self):
         # The shipped verification decodes serialized bytes and compares
         # against ground truth; a single flipped byte must be caught.
-        table = np.array([0xBF80, 0x0000, 0x3F80, 0x4000], dtype=np.uint16)
+        table = np.array([0x0000, 0x3F80, 0x4000, 0xBF80], dtype=np.uint16)
         codes = np.array([0x3F80, 0xBF80, 0x4000, 0x0000], dtype=np.uint16)
         ticks = ticks_from_codes(table, codes)
         stream = bytearray(pack_bits((ticks - 1).astype(np.uint64), 15))
@@ -60,11 +60,14 @@ class TestPacking(unittest.TestCase):
 
 
 class TestTicksFromCodes(unittest.TestCase):
-    TABLE = np.array([0xBF80, 0x0000, 0x3F80, 0x4000], dtype=np.uint16)
+    # Sorted table: tick is rank in the sorted table (manifest
+    # semantics). Round 6 hardening rejects unsorted tables, so the
+    # positional-rank table used in rounds 2-5 is replaced here.
+    TABLE = np.array([0x0000, 0x3F80, 0x4000, 0xBF80], dtype=np.uint16)
 
     def test_mapped_codes_get_ticks_from_1(self):
         ticks = ticks_from_codes(self.TABLE, np.array([0x3F80, 0xBF80]))
-        self.assertEqual(ticks.tolist(), [3, 1])
+        self.assertEqual(ticks.tolist(), [2, 4])
 
     def test_unmapped_code_raises(self):
         # 0x1234 is absent from the table. The pre-fix mapping
@@ -93,7 +96,7 @@ class TestPackingDomainBoundaries(unittest.TestCase):
     as tick 1 and raised IndexError for float ticks.
     """
 
-    TABLE = np.array([0xBF80, 0x0000, 0x3F80, 0x4000], dtype=np.uint16)
+    TABLE = np.array([0x0000, 0x3F80, 0x4000, 0xBF80], dtype=np.uint16)
 
     def test_pack_rejects_float_values(self):
         with self.assertRaises(ValueError):
@@ -152,6 +155,28 @@ class TestPackingDomainBoundaries(unittest.TestCase):
         with self.assertRaises(ValueError):
             ticks_from_codes(dup, np.array([0x3F80]))
 
+    def test_ticks_rejects_unsorted_table(self):
+        # Cain delta-2 hardening: tick is sorted-table rank. Pre-fix,
+        # an unsorted table was accepted and assigned positional
+        # ranks (0x3F80 -> tick 3 below), silently disagreeing with
+        # sorted-table rank semantics (0x3F80 -> rank 2).
+        unsorted = np.array([0xBF80, 0x0000, 0x3F80, 0x4000], dtype=np.uint16)
+        with self.assertRaises(ValueError):
+            ticks_from_codes(unsorted, np.array([0x3F80]))
+        with self.assertRaises(ValueError):
+            codes_from_ticks(unsorted, np.array([1]))
+        # A single descent anywhere rejects, even at the tail.
+        tail = np.array([0x0000, 0x3F80, 0xBF80, 0x4000], dtype=np.uint16)
+        with self.assertRaises(ValueError):
+            ticks_from_codes(tail, np.array([0x4000]))
+        # Sorted and single-entry tables still work.
+        self.assertEqual(
+            ticks_from_codes(self.TABLE, np.array([0x4000])).tolist(), [3])
+        self.assertEqual(
+            ticks_from_codes(
+                np.array([0x3F80], dtype=np.uint16),
+                np.array([0x3F80])).tolist(), [1])
+
     def test_ticks_rejects_out_of_range_codes_valueerror(self):
         # Pre-fix: code 65536 raised IndexError; code -1 wrapped to
         # rank[65535]. Both must now raise ValueError explicitly.
@@ -176,6 +201,98 @@ class TestPackingDomainBoundaries(unittest.TestCase):
     def test_codes_from_ticks_rejects_negative(self):
         with self.assertRaises(ValueError):
             codes_from_ticks(self.TABLE, np.array([-3]))
+
+
+class TestRecordUpperAnalytic(unittest.TestCase):
+    """Cain delta-2 E1/E2: the record upper is the analytic protocol
+    maximum, dominates every sampled row, and projections ceiling.
+
+    Pre-fix failure (round 5 receipt): upper basis was the spread-row
+    max 818.502 B/state, below the sampled constant-tick-16633
+    extreme 818.596 in the same receipt; projections used round()
+    under a "byte counts ceilinged" kind string.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        import math
+        from pathlib import Path
+        cls.math = math
+        path = (Path(__file__).resolve().parent.parent
+                / "receipts" / "gate2-receipt.json")
+        cls.receipt = json.loads(path.read_text())
+        cls.sample = cls.receipt["record_metadata_accounting"]["record_sample"]
+        cls.cols = cls.receipt["shape"][1]
+        cls.rows = cls.receipt["shape"][0]
+        cls.n_weights = cls.receipt["weights"]
+
+    def test_upper_dominates_every_sampled_row(self):
+        upper = self.sample["analytic_upper"]
+        for row in self.sample["sampled_rows"]:
+            self.assertGreaterEqual(
+                upper["row_bytes_upper_full_record"],
+                row["full_record_json_bytes"], f"row {row['row']}")
+            self.assertGreaterEqual(
+                upper["row_bytes_upper_standing_only"],
+                row["standing_rows_json_bytes"], f"row {row['row']}")
+
+    def test_analytic_model_from_receipt_rows(self):
+        # Re-derive C and the maximum from the receipt's own sampled
+        # rows: bytes = C + sum of standing-value repr lengths.
+        grid = 100_000
+        repr_len = {t: len(repr(t / grid)) for t in range(1, 16634)}
+        self.assertEqual(min(repr_len.values()), 3)
+        self.assertEqual(max(repr_len.values()), 7)
+        upper = self.sample["analytic_upper"]
+        self.assertEqual(upper["repr_len_max_chars"], 7)
+        witness = next(r for r in self.sample["sampled_rows"]
+                       if r["row"] == "constant_tick_16633")
+        self.assertEqual(upper["row_bytes_upper_full_record"],
+                         witness["full_record_json_bytes"])
+        self.assertEqual(upper["row_bytes_upper_standing_only"],
+                         witness["standing_rows_json_bytes"])
+        self.assertEqual(
+            upper["c_full_record_bytes"] + self.cols * 7,
+            witness["full_record_json_bytes"])
+        self.assertEqual(
+            upper["c_standing_bytes"] + self.cols * 7,
+            witness["standing_rows_json_bytes"])
+
+    def test_gate_proj_and_projection_uppers_exact_and_ceilinged(self):
+        upper = self.sample["analytic_upper"]
+        self.assertEqual(
+            self.sample["gate_proj_record_bytes_upper_full_analytic_max_based"],
+            upper["row_bytes_upper_full_record"] * self.rows)
+        self.assertEqual(
+            self.sample["gate_proj_record_bytes_upper_standing_analytic_max_based"],
+            upper["row_bytes_upper_standing_only"] * self.rows)
+        proj = self.receipt["full_model_projections"]
+        full_n = proj["N_full"]
+        expect_upper = -(-upper["row_bytes_upper_full_record"] * full_n
+                         // self.cols)
+        self.assertEqual(
+            proj["record_bytes_upper_full_record_analytic_max_based"],
+            expect_upper)
+        mean_bps = self.sample["bytes_per_state_full_record_spread_rows"]["mean"]
+        self.assertEqual(
+            proj["record_bytes_estimate_full_record_mean_based"],
+            self.math.ceil(mean_bps * full_n))
+
+    def test_arm_combined_uppers_use_analytic_record_upper(self):
+        record_upper = self.sample[
+            "gate_proj_record_bytes_upper_full_analytic_max_based"]
+        arms = self.receipt["state_accounting_measured_gate_proj"]
+        for name, arm in arms.items():
+            if not isinstance(arm, dict) or "combined_total_bytes_upper" not in arm:
+                continue
+            self.assertEqual(
+                arm["record_bytes_upper_full_record_analytic_max_based"],
+                record_upper, name)
+            self.assertEqual(
+                arm["combined_total_bytes_upper"],
+                arm["state_plus_table_bytes"] + record_upper
+                + arm["metadata_bytes"], name)
 
 
 if __name__ == "__main__":

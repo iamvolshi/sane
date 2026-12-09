@@ -62,10 +62,18 @@ accounting. Abel measured real KRecord seating on gate_proj row 0
 correction (Cain delta D3): that figure was a row-0 sample
 extrapolation, not a bound. The widened sample (64 spread rows plus
 constant-tick extremes) measures 818.46-818.50 B/state full-record
-on spread rows; the estimate is 7,724,187,456 B with a max-based
-upper figure of 7,724,353,536 B. Cain's larger reported variance
-was not reproduced under this seating protocol; the receipt states
-both. Metadata manifest: 579 B. Under the
+on spread rows; the estimate is 7,724,187,456 B. Round-6 correction
+(Cain delta-2 E1): the max-based upper figure of 7,724,353,536 B
+used the spread-row max and understated the sampled range, which
+ends at 818.596 B/state (constant tick 16633). The upper is now the
+analytic protocol maximum, 7,725,238,272 B (818.5957 B/state): the
+standing value's float repr length is the only tick-dependent JSON
+term under this protocol, the repr-length model reproduces all 68
+sampled rows byte-exact, and the maximum dominates every seatable
+row. The variance dispute is closed: Cain withdrew the round-1
+larger-variance figures (unit slip, B/row mislabeled B/state) and
+verified the estimate arithmetic and protocol reproduction
+byte-exact. Metadata manifest: 579 B. Under the
 present record form the record dominates combined totals. Tensor-scale
 record design (shared entries, pattern-level records) is the open cost,
 and it is architectural work, not a receipt tweak.
@@ -81,6 +89,15 @@ proof (22 tests green), merged your main at 4517977, and is merging
 18eb10a with receipts for the geometry and derived-trim runs. Cain's delta
 attack covers the final head, your new files included. Push to main follows
 his PASS, per Darren's order.
+
+Round-6 update: delta-2 returned BREAK on one narrow class. D1/D2/D4
+survived full-strength attack; the D3 variance dispute settled as above.
+E1 (record upper was not upper over its own sample) and E2 (projection
+ceilings, stale note bullets) are fixed in round 6: analytic
+protocol-maximum upper with a byte-exact repr-length model asserted in
+the runner, ceilinged projections, and a strictly-increasing table
+assertion in `sana/packing.py` (tick is sorted-table rank). Cain
+delta-attacks the numbers; PASS releases the merge.
 
 ## Open questions for your next pass
 

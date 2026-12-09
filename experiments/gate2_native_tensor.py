@@ -18,8 +18,10 @@ M_SANA = M_state + M_table + M_record + M_metadata. Every serialized
 arm is decoded back to ticks and codes and asserted equal to the
 tensor's codes. Record bytes are measured on a KRecord seating
 sample (64 rows spread across the tensor plus constant-tick
-extremes) and extrapolated as a sample estimate with min/mean/max
-bytes-per-state stated; metadata bytes are the serialized manifest
+extremes): the estimate is the spread-row mean, and the upper is
+the analytic protocol maximum (standing-value repr length is the
+only tick-dependent JSON term; the model is asserted byte-exact on
+all sampled rows). Metadata bytes are the serialized manifest
 actually produced.
 
 Accumulation variants: the BLAS chunked-partials figure is
@@ -204,14 +206,21 @@ for v in range(N_VECTORS):
         max_diff_bf16_accum,
         float(np.abs(acc.astype(np.float64) - y_ref).max()))
 
-# --- Record + metadata accounting (B3, D3) ---
-# Sample estimate, not a bound: seat 64 rows spread across the tensor
-# plus constant-tick extremes through the real KRecord path (KTNeuron
-# birth beliefs replaced by tick positions at authority 0.8, source
-# "checkpoint", mirroring Gate 1's seating). Per-row serialized
-# bytes vary with the tick values (JSON float rendering), so the
-# receipt reports min/mean/max bytes-per-state; the gate_proj figure
-# is a mean-based estimate with a max-based upper figure beside it.
+# --- Record + metadata accounting (B3, D3, E1) ---
+# Seat 64 rows spread across the tensor plus constant-tick extremes
+# through the real KRecord path (KTNeuron birth beliefs replaced by
+# tick positions at authority 0.8, source "checkpoint", mirroring
+# Gate 1's seating). The gate_proj figure is a mean-based sample
+# estimate. The upper figure is the analytic protocol maximum, not
+# a sample max (Cain delta-2 E1: the spread-row max 818.502 B/state
+# sat below the sampled constant-tick-16633 extreme 818.596, so a
+# sample max understated the upper). Under this protocol the only
+# tick-dependent term in the serialized KRecord JSON is the standing
+# value's float repr length: row bytes = C + sum_j len(repr(tick_j /
+# GRID)). The runner derives C from the constant-tick-1 seating,
+# asserts the model reproduces all 68 sampled rows byte-exact, and
+# takes the upper as C + cols * max_repr_len (repr lengths over
+# ticks 1..16633 span 3..7 chars; witness constant tick 16633).
 sys.path.insert(0, str(ktn_checkout.resolve()))
 from kt_neuron.neuron import KTNeuron
 
@@ -241,16 +250,19 @@ extremes = {
 }
 
 per_row = []
+seated_ticks = []  # parallel to per_row; feeds the analytic model check
 for idx in sample_row_indices:
     full, standing, n_rows_rec = seat_row(ticks[idx])
     per_row.append({"row": int(idx), "full_record_json_bytes": int(full),
                     "standing_rows_json_bytes": int(standing),
                     "record_rows_total": int(n_rows_rec)})
+    seated_ticks.append(np.asarray(ticks[idx]))
 for name, ext_ticks in extremes.items():
     full, standing, n_rows_rec = seat_row(ext_ticks)
     per_row.append({"row": name, "full_record_json_bytes": int(full),
                     "standing_rows_json_bytes": int(standing),
                     "record_rows_total": int(n_rows_rec)})
+    seated_ticks.append(np.asarray(ext_ticks))
 
 def bps_stats(rows_subset, key):
     vals = [r[key] / cols for r in rows_subset]
@@ -266,9 +278,42 @@ bps_standing_extremes = bps_stats(extreme_rows, "standing_rows_json_bytes")
 record_bytes_per_state_full = bps_full["mean"]
 record_bytes_per_state_standing = bps_standing["mean"]
 record_gate_proj_full = int(round(bps_full["mean"] * n_weights))
-record_gate_proj_full_upper = int(round(bps_full["max"] * n_weights))
 record_gate_proj_standing = int(round(bps_standing["mean"] * n_weights))
-record_gate_proj_standing_upper = int(round(bps_standing["max"] * n_weights))
+
+# Analytic protocol maximum (E1). Model: row bytes = C + sum of
+# standing-value repr lengths. C is derived from the constant-tick-1
+# seating; the model must then reproduce every sampled row
+# byte-exact, or the upper claim does not ship.
+repr_len = {t: len(repr(t / GRID)) for t in range(1, FULL_D + 1)}
+repr_len_min = min(repr_len.values())
+repr_len_max = max(repr_len.values())
+witness_tick = FULL_D
+assert repr_len[witness_tick] == repr_len_max, "witness tick must attain max repr length"
+tick1_row = next(r for r in per_row if r["row"] == "constant_tick_1")
+c_full = tick1_row["full_record_json_bytes"] - cols * repr_len[1]
+c_standing = tick1_row["standing_rows_json_bytes"] - cols * repr_len[1]
+for row_entry, row_ticks in zip(per_row, seated_ticks):
+    repr_sum = int(sum(repr_len[int(t)] for t in row_ticks))
+    assert c_full + repr_sum == row_entry["full_record_json_bytes"], (
+        f"analytic model fails on row {row_entry['row']} (full record)")
+    assert c_standing + repr_sum == row_entry["standing_rows_json_bytes"], (
+        f"analytic model fails on row {row_entry['row']} (standing rows)")
+row_bytes_upper_full = c_full + cols * repr_len_max
+row_bytes_upper_standing = c_standing + cols * repr_len_max
+witness_row = next(r for r in per_row if r["row"] == "constant_tick_16633")
+assert row_bytes_upper_full == witness_row["full_record_json_bytes"]
+assert row_bytes_upper_standing == witness_row["standing_rows_json_bytes"]
+# Discrimination (E1): the upper must dominate every sampled row,
+# extremes included; the round-5 spread-max basis failed this.
+for row_entry in per_row:
+    assert row_bytes_upper_full >= row_entry["full_record_json_bytes"], (
+        f"upper below sampled row {row_entry['row']} (full record)")
+    assert row_bytes_upper_standing >= row_entry["standing_rows_json_bytes"], (
+        f"upper below sampled row {row_entry['row']} (standing rows)")
+bps_upper_full = row_bytes_upper_full / cols
+bps_upper_standing = row_bytes_upper_standing / cols
+record_gate_proj_full_upper = int(row_bytes_upper_full * rows)
+record_gate_proj_standing_upper = int(row_bytes_upper_standing * rows)
 
 manifest = {
     "tensor": TENSOR, "shape": shape, "dtype": "BF16", "grid": GRID,
@@ -295,7 +340,7 @@ def arm_totals(state_bytes):
         "table_bytes": int(table_bytes),
         "state_plus_table_bytes": int(subtotal),
         "record_bytes_estimate_full_record_mean_based": int(record_gate_proj_full),
-        "record_bytes_upper_full_record_max_based": int(record_gate_proj_full_upper),
+        "record_bytes_upper_full_record_analytic_max_based": int(record_gate_proj_full_upper),
         "metadata_bytes": int(metadata_bytes),
         "combined_total_bytes_estimate": int(combined),
         "combined_total_bytes_upper": int(combined_upper),
@@ -453,11 +498,25 @@ receipt = {
             "bytes_per_state_standing_only_spread_rows": bps_standing,
             "bytes_per_state_full_record_extremes": bps_full_extremes,
             "bytes_per_state_standing_only_extremes": bps_standing_extremes,
+            "analytic_upper": {
+                "derivation": f"Under this seating protocol the only tick-dependent term in the serialized KRecord JSON is the standing value's float repr length: row bytes = C + sum_j len(repr(tick_j/{GRID})), with C_full={c_full} and C_standing={c_standing} derived from the constant-tick-1 seating. The model reproduces all 68 sampled rows byte-exact (asserted in the runner). Repr lengths over ticks 1..{FULL_D} span {repr_len_min}..{repr_len_max} chars, so the protocol maximum is C + {cols}*{repr_len_max}, achieved by any constant max-repr row (witness: constant tick {witness_tick}, repr {repr(witness_tick / GRID)!r}). The upper therefore dominates every row seatable under this protocol, not only the sampled rows; the round-5 spread-row-max basis (818.502 B/state) understated it and is retired (Cain delta-2 E1).",
+                "repr_len_min_chars": int(repr_len_min),
+                "repr_len_max_chars": int(repr_len_max),
+                "witness_tick": int(witness_tick),
+                "c_full_record_bytes": int(c_full),
+                "c_standing_bytes": int(c_standing),
+                "row_bytes_upper_full_record": int(row_bytes_upper_full),
+                "row_bytes_upper_standing_only": int(row_bytes_upper_standing),
+                "bytes_per_state_upper_full_record": float(bps_upper_full),
+                "bytes_per_state_upper_standing_only": float(bps_upper_standing),
+                "model_reproduces_all_sampled_rows": True,
+                "upper_ge_every_sampled_row": True,
+            },
             "gate_proj_record_bytes_estimate_full_mean_based": int(record_gate_proj_full),
-            "gate_proj_record_bytes_upper_full_max_based": int(record_gate_proj_full_upper),
+            "gate_proj_record_bytes_upper_full_analytic_max_based": int(record_gate_proj_full_upper),
             "gate_proj_record_bytes_estimate_standing_mean_based": int(record_gate_proj_standing),
-            "gate_proj_record_bytes_upper_standing_max_based": int(record_gate_proj_standing_upper),
-            "extrapolation": "Sample estimate, not a bound: spread-row mean bytes_per_state x 9437184 weights, spread-row max as the upper end of the sampled range; constant-tick extremes reported separately as a range check and excluded from the estimate. Measured variance under this seating protocol is small (spread rows span about 0.04 B/state full-record; extremes span about 2 B/state, below row 0 at the low end). Cain's delta seating reported larger variance (up to +23 B/state on sampled rows, +174 B/state on constant-tick rows, about 1.07 MB / 0.014% above the row-0 extrapolation); that variance was not reproduced under the round-2 seating protocol used here, so the estimate is stated on this sample and protocol only. Tensor-scale record design (shared entries, pattern-level records) is open layer work and could change this by orders of magnitude; the sample measurements are what is claimed.",
+            "gate_proj_record_bytes_upper_standing_analytic_max_based": int(record_gate_proj_standing_upper),
+            "extrapolation": "Estimate: spread-row mean bytes_per_state x 9437184 weights (sample estimate on this seating protocol). Upper: analytic protocol maximum bytes_per_state (see analytic_upper) x 9437184, exact integer arithmetic (witness row bytes x 6144 rows). Sampled range for reference: spread rows span 818.46-818.50 B/state full-record; the full sampled range including constant-tick extremes ends at 818.596 B/state. Variance dispute closed (Cain delta-2): Cain withdrew the round-1 larger-variance figures (unit slip, B/row mislabeled B/state) and verified the estimate arithmetic and protocol reproduction byte-exact. Tensor-scale record design (shared entries, pattern-level records) is open layer work and could change this by orders of magnitude; the sample measurements and the analytic protocol maximum are what is claimed.",
         },
         "metadata": {
             "manifest": manifest,
@@ -488,8 +547,8 @@ receipt = {
         "N_full": FULL_N,
         "naive_15bit_state_plus_table_bytes": ceil_bits(FULL_N, 15) + table_bytes,
         "naive_17bit_state_plus_table_bytes": ceil_bits(FULL_N, 17) + table_bytes,
-        "record_bytes_estimate_full_record_mean_based": int(round(record_bytes_per_state_full * FULL_N)),
-        "record_bytes_upper_full_record_max_based": int(round(bps_full["max"] * FULL_N)),
+        "record_bytes_estimate_full_record_mean_based": int(math.ceil(record_bytes_per_state_full * FULL_N)),
+        "record_bytes_upper_full_record_analytic_max_based": int(-(-row_bytes_upper_full * FULL_N // cols)),
         "structured_block64_scaled_bytes": project(structured64["state_plus_table_bytes"]),
         "delta_block64_scaled_bytes": project(delta64["state_plus_table_bytes"]),
         "budget_99pct_bytes": 102463579,
