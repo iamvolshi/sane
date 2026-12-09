@@ -1,0 +1,43 @@
+{
+  "kind": "numeral state audit (GePeTto diagnostic), measured on gate_proj ranks",
+  "script": "experiments/numeral_state_audit.py (main 4517977)",
+  "input": "gate_proj ticks (1-based table ranks) exported from the hash-verified checkpoint via sana.packing.ticks_from_codes; ranks.npy was scratch only and is not committed",
+  "tensor": "model.language_model.layers.0.mlp.gate_proj.weight",
+  "source_sha256": {
+    "model-00001-of-00001.safetensors": "c6781838e60447855dd8e56f5de8f887d7a574c1ed411b91a59306481f7c1ee9",
+    "model-frozen-shared-kv.safetensors": "d2bc44c8d46c59de46f8a6c8ecd1db734a7292e812e14cd066b478352b52148e"
+  },
+  "audit": {
+    "shape": [
+      6144,
+      1536
+    ],
+    "ranks": 9437184,
+    "rank_entropy": 10.529959148211523,
+    "base_entropy": 7.212244380417683,
+    "trim_entropy": 3.321926668016583,
+    "conditional_trim_entropy": 3.3177147677938397,
+    "zero_trim_fraction": 0.10028341081407335,
+    "zero_delta_fraction": 0.0008526908026801215,
+    "fixed_rank_bits": 15,
+    "arms": {
+      "rank": {
+        "bytes": 15018669,
+        "bits_per_rank": 12.731483459472656,
+        "exact": true
+      },
+      "base_trim": {
+        "bytes": 15834550,
+        "bits_per_rank": 13.423114352756077,
+        "exact": true
+      },
+      "row_anchor_delta": {
+        "bytes": 15940023,
+        "bits_per_rank": 13.512524922688803,
+        "exact": true
+      }
+    },
+    "scope": "Serialized diagnostic streams including headers, excluding shared BF16 table, KATIE record and runtime memory. Not a SANA model bundle."
+  },
+  "reading": "base_trim conditional trim entropy 3.318 vs trim entropy 3.322: independence gap 0.004 bits, so the decimal base/trim split exposes no structure beyond the marginal rank entropy 10.53 on this frozen foreign tensor. row_anchor_delta zero-delta fraction 0.00085: row-local rank steps almost never repeat. All three arms round-trip exact in-code. Diagnostic streams only: shared BF16 table, KATIE record, and runtime memory excluded per the script's scope; record accounting stands separately in receipts/gate2-receipt.json."
+}

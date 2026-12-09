@@ -49,10 +49,12 @@ the only priority is Nemotron running inside SANA. No Vast spend.
 `scalar_forward_comparisons=33266`, `row_forward_comparisons=32`,
 `row_width=1536`, `seed=29`. Positions are 1-based ticks,
 position = tick/100000, tick 0 reserved for unaddressed zero, so ticks
-0..100000 give 100,001 positions. Tests: 9 passed
-(`python -m unittest discover -s tests -v`), including mutation
-discrimination (checks fail on a mutated table entry and on off-grid
-positions, pass on the true table).
+0..100000 give 100,001 positions. Tests: 22 passed
+(`python -m unittest discover -s tests -v`), including headline
+mutation discrimination (seated positions must resolve to the
+expected direct codes; the check fails on a mutated table entry and
+on off-grid positions, passes on the true table), serialized-decode
+verification tests, and GePeTto's trim-handoff tests.
 
 **Spec Gate 2 (native tensor proof) — measured, receipt `receipts/gate2-receipt.json`.**
 Scope: this is the numpy tensor proof. Ticks are derived from
@@ -106,6 +108,19 @@ entries, pattern-level records) is the open cost and could change
 this by orders of magnitude. The sample measurement is what is
 claimed; the extrapolation is a bound under the current form, not an
 architecture requirement.
+
+Numeral-state audit (GePeTto's diagnostic, receipt
+`receipts/numeral-audit-gateproj.json`), measured on gate_proj ranks:
+rank stream 12.73 bits/rank, base_trim split (q=r//10, d=r%10) 13.42,
+row_anchor_delta 13.51, all round-trip exact in code with header bytes
+counted. Conditional trim entropy measures 3.318 against trim entropy
+3.322, an independence gap of 0.004 bits: the decimal split exposes
+no structure beyond the marginal rank entropy of 10.53 on this frozen
+foreign tensor, and row-local rank steps repeat with fraction 0.00085.
+Scope per the script: serialized diagnostic streams including
+headers, excluding the shared BF16 table, KATIE record, and runtime
+memory; not a SANA model bundle. The record measurement above stands
+separately.
 
 Size is stated as measured structure. The 0.16 bits/weight figure
 from Darren's Dec 3 toy nets came from a model where about 2,000
