@@ -139,3 +139,12 @@ def test_anchor_is_288_bytes(tmp_path):
     layer, registry, ledger, _ = build(tmp_path)
     anchor = ledger.make_anchor(registry, b"\x00" * 32)
     assert len(anchor) == 288
+
+
+def test_template_hash_matches_canonical():
+    from sana.record_layer import _row_hash, _row_hash_fast
+    for v in (0.0, 0.5, 1e-6, 12345 / 100000, 99999 / 100000, 1 / 100000):
+        assert _row_hash(7, "kidABC", "w42", v, 0.5, "birth", 7,
+                         "ab" * 32, "") == \
+            _row_hash_fast(7, "kidABC", "w42", v, 0.5, "birth", 7,
+                           "ab" * 32, "")

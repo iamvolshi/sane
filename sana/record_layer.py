@@ -76,6 +76,24 @@ def q_float(a: float, grid_milli: int) -> float:
     return round(min(1.0, max(0.0, a)) * n) / n
 
 
+def _row_hash_fast(seq, kid_s, field, value, authority, source,
+                   k_start, prev_hash, prev_seal="") -> str:
+    """Template form of _row_hash: byte-identical canonical JSON.
+
+    json.dumps(sort_keys=True) orders keys alphabetically and uses
+    float repr; the template reproduces both. Verified against
+    _row_hash in tests over tick values and edge floats. Full-model
+    seating (5.1B rows) needs this path; json.dumps per row does
+    not scale.
+    """
+    body = ('{"authority": %r, "field": "%s", "k_start": %d, '
+            '"kid": "%s", "prev_hash": "%s", "prev_seal": "%s", '
+            '"seq": %d, "source": "%s", "value": %r}'
+            % (authority, field, k_start, kid_s, prev_hash,
+               prev_seal, seq, source, value))
+    return hashlib.sha256(body.encode()).hexdigest()
+
+
 def _close_seal(row_hash, k_end, kid_s, seq) -> str:
     body = {"hash": row_hash, "k_end": k_end, "kid": kid_s, "seq": seq}
     return hashlib.sha256(
@@ -124,8 +142,9 @@ class NeuronRecord:
         self._init_source = source
         prev = "GENESIS"
         for i, field in enumerate(field_names):
-            h = _row_hash(i, self.kid_s, field, float(self._init_values[i]),
-                          authority, source, i, prev, "")
+            h = _row_hash_fast(i, self.kid_s, field,
+                               float(self._init_values[i]),
+                               authority, source, i, prev, "")
             prev = h
         self.seq = len(field_names)
         self.k = len(field_names)
