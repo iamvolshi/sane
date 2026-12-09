@@ -21,30 +21,60 @@ def _pack_words(packed: bytes) -> torch.Tensor:
     return torch.from_numpy(raw.view(">u8").astype(np.int64).copy())
 
 
+class SharedTable:
+    """One canonical table per model; one resident lookup buffer per
+    device/dtype, shared by every SANA module (GePeTto, Dec 9
+    2:44 AM: per-module copies are an implementation defect). The
+    float32 buffer is a runtime representation of the canonical
+    BF16 table, not a second state table; both are accounted
+    wherever both remain resident.
+    """
+
+    def __init__(self, table_codes: np.ndarray):
+        self.codes = np.asarray(table_codes, dtype=np.uint16)
+        f32 = (self.codes.astype(np.uint32) << 16).view(np.float32)
+        self.f32 = torch.from_numpy(f32.copy())
+        self._lut = np.full(65536, -1, dtype=np.int64)
+        self._lut[self.codes] = np.arange(len(self.codes))
+
+    def to(self, device):
+        self.f32 = self.f32.to(device)
+        return self
+
+    def ranks_of(self, codes: np.ndarray) -> np.ndarray:
+        ranks = self._lut[np.asarray(codes).ravel()]
+        assert (ranks >= 0).all()
+        return ranks
+
+    def accounting(self) -> dict:
+        return {"canonical_table_bytes": int(self.codes.nbytes),
+                "f32_lookup_buffer_bytes": int(self.f32.numel() * 4)}
+
+
 class SanaLinear(nn.Module):
     """nn.Linear replacement: weight held as packed 15-bit ranks."""
 
-    def __init__(self, packed: bytes, table_codes: np.ndarray,
+    def __init__(self, packed: bytes, shared_table: SharedTable,
                  rows: int, cols: int, bias: torch.Tensor | None = None,
                  tile_rows: int = 512):
         super().__init__()
         self.rows, self.cols = rows, cols
         self.tile_rows = tile_rows
         self.register_buffer("words", _pack_words(packed))
-        table_f32 = (table_codes.astype(np.uint32) << 16).view(np.float32)
-        self.register_buffer("table", torch.from_numpy(table_f32.copy()))
+        self._shared_table = shared_table  # reference, never cloned
         self.bias = nn.Parameter(bias) if bias is not None else None
 
+    @property
+    def table(self) -> torch.Tensor:
+        return self._shared_table.f32
+
     @classmethod
-    def from_codes(cls, codes: np.ndarray, table_codes: np.ndarray,
+    def from_codes(cls, codes: np.ndarray, shared_table: SharedTable,
                    bias=None, tile_rows: int = 512):
         rows, cols = codes.shape
-        lut = np.full(65536, -1, dtype=np.int64)
-        lut[table_codes] = np.arange(len(table_codes))
-        ranks = lut[codes.ravel()]
-        assert (ranks >= 0).all()
+        ranks = shared_table.ranks_of(codes)
         packed = pack_bits(ranks.astype(np.uint64), RANK_BITS)
-        return cls(packed, table_codes, rows, cols, bias, tile_rows)
+        return cls(packed, shared_table, rows, cols, bias, tile_rows)
 
     def _tile_weight(self, r0: int, r1: int) -> torch.Tensor:
         cols = self.cols
@@ -83,24 +113,23 @@ class SanaLinear(nn.Module):
 class SanaEmbedding(nn.Module):
     """Embedding lookup decoding only the requested rows."""
 
-    def __init__(self, packed: bytes, table_codes: np.ndarray,
+    def __init__(self, packed: bytes, shared_table: SharedTable,
                  rows: int, cols: int):
         super().__init__()
         self.rows, self.cols = rows, cols
         self.register_buffer("words", _pack_words(packed))
-        table_f32 = (table_codes.astype(np.uint32) << 16).view(np.float32)
-        self.register_buffer("table", torch.from_numpy(table_f32.copy()))
-        self._linear = None
+        self._shared_table = shared_table
+
+    @property
+    def table(self) -> torch.Tensor:
+        return self._shared_table.f32
 
     @classmethod
-    def from_codes(cls, codes, table_codes):
+    def from_codes(cls, codes, shared_table: SharedTable):
         rows, cols = codes.shape
-        lut = np.full(65536, -1, dtype=np.int64)
-        lut[table_codes] = np.arange(len(table_codes))
-        ranks = lut[codes.ravel()]
-        assert (ranks >= 0).all()
+        ranks = shared_table.ranks_of(codes)
         packed = pack_bits(ranks.astype(np.uint64), RANK_BITS)
-        return cls(packed, table_codes, rows, cols)
+        return cls(packed, shared_table, rows, cols)
 
     def forward(self, ids: torch.Tensor) -> torch.Tensor:
         flat = ids.reshape(-1)

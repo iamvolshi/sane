@@ -25,7 +25,7 @@ import torch.nn as nn
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from sana.native_layer import read_safetensors_tensor
-from sana.torch_layer import SanaEmbedding, SanaLinear
+from sana.torch_layer import SanaEmbedding, SanaLinear, SharedTable
 
 model_dir = Path(sys.argv[1])
 PROMPTS = [
@@ -87,6 +87,7 @@ def main():
             if name != "__metadata__":
                 shard_map[name] = (shard, meta)
 
+    shared = SharedTable(table).to("cuda")
     replaced = 0
     state_bytes = 0
     not_represented = []
@@ -102,7 +103,7 @@ def main():
                     continue
                 codes = read_safetensors_tensor(shard, wname)
                 bias = child.bias.detach().clone() if child.bias is not None else None
-                sana = SanaLinear.from_codes(codes, table, bias=bias)
+                sana = SanaLinear.from_codes(codes, shared, bias=bias)
                 state_bytes += len(sana.words.numpy().tobytes())
                 setattr(module, name, sana.cuda())
                 replaced += 1
@@ -112,7 +113,7 @@ def main():
                     not_represented.append({"tensor": wname, "dtype": meta["dtype"]})
                     continue
                 codes = read_safetensors_tensor(shard, wname)
-                sana = SanaEmbedding.from_codes(codes, table)
+                sana = SanaEmbedding.from_codes(codes, shared)
                 state_bytes += len(sana.words.numpy().tobytes())
                 setattr(module, name, sana.cuda())
                 replaced += 1
@@ -121,6 +122,10 @@ def main():
 
     swap(model)
     gc.collect(); torch.cuda.empty_cache()
+    sana_modules = [m for m in model.modules()
+                    if isinstance(m, (SanaLinear, SanaEmbedding))]
+    ptrs = {m.table.data_ptr() for m in sana_modules}
+    sharing_ok = len(ptrs) == 1 and len(sana_modules) > 1
     sana_out, sana_peak = run_all("sana")
 
     per_prompt = {}
@@ -139,10 +144,13 @@ def main():
         "what": "full-model native parity + generation vs original Nemotron operator, matched conditions (BF16, CUDA, greedy)",
         "table_values": int(len(table)), "table_sha256": table_hash,
         "modules_replaced": replaced,
+        "shared_table_storage_verified": sharing_ok,
+        "shared_table_module_count": len(sana_modules),
         "not_represented": not_represented,
         "stored_form": {
             "state_bytes_words_padded": state_bytes,
-            "table_bytes": int(len(table) * 2),
+            "shared_table": shared.accounting(),
+            "table_allocations": "one canonical table + one f32 lookup buffer, shared by all modules (storage-sharing verified in receipt)",
             "note": "Stored footprint; peak execution memory reported separately below.",
         },
         "peak_gpu_bytes": {"reference": int(ref_peak), "sana": int(sana_peak)},

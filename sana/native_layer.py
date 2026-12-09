@@ -153,13 +153,18 @@ class StateAddressedLinear:
         expected = np.asarray(expected_codes, dtype=np.uint16)
         if expected.shape != (rows, cols):
             raise ValueError("shape mismatch in resolution check")
-        ranks = unpack_bits(self.packed_ranks, RANK_BITS, rows * cols)
-        ticks = (ranks + 1).astype(np.int64)
-        valid = (ticks >= 1) & (ticks <= len(self.table))
-        resolved = np.zeros(rows * cols, dtype=np.uint16)
-        resolved[valid] = self.table[ticks[valid] - 1]
-        mismatch = (resolved.reshape(rows, cols) != expected) | (~valid).reshape(rows, cols)
-        return int(mismatch.sum())
+        mismatches = 0
+        chunk_rows = max(1, (1 << 22) // cols)
+        for r0 in range(0, rows, chunk_rows):
+            r1 = min(r0 + chunk_rows, rows)
+            ranks = self._tile_ranks(r0 * cols, (r1 - r0) * cols)
+            valid = ranks < len(self.table)
+            resolved = np.zeros((r1 - r0) * cols, dtype=np.uint16)
+            resolved[valid] = self.table[ranks[valid].astype(np.intp)]
+            mismatch = (resolved.reshape(r1 - r0, cols) != expected[r0:r1]) \
+                | (~valid).reshape(r1 - r0, cols)
+            mismatches += int(mismatch.sum())
+        return mismatches
 
     def forward(self, x: np.ndarray, accumulation: str = "float32") -> np.ndarray:
         """Apply the original linear operator tile by tile.
