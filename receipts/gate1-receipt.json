@@ -1,0 +1,40 @@
+{
+  "commit": "0a3ae7445552a82422da9c40e1871d2522e46a1b",
+  "source_sha256": {
+    "model-00001-of-00001.safetensors": "c6781838e60447855dd8e56f5de8f887d7a574c1ed411b91a59306481f7c1ee9",
+    "model-frozen-shared-kv.safetensors": "d2bc44c8d46c59de46f8a6c8ecd1db734a7292e812e14cd066b478352b52148e"
+  },
+  "table_sha256": "2ca69123f46139c9577f1f103fa59ebfc4bd888f0a302cabda62b603ce7aa7b0",
+  "exact_bf16_values": 16633,
+  "scalar_forward_comparisons": 33266,
+  "tensor": "model.language_model.layers.0.mlp.gate_proj.weight",
+  "row_index": 0,
+  "row_width": 1536,
+  "row_forward_comparisons": 32,
+  "seed": 29,
+  "revisit": [
+    {
+      "position": 0.15965,
+      "weight": -1.0,
+      "output": 0.36586440898919936,
+      "authority": 0.8,
+      "scar": 0.0
+    },
+    {
+      "position": 0.07409,
+      "weight": 1.0,
+      "output": 0.740774899182154,
+      "authority": 0.8,
+      "scar": 0.0
+    },
+    {
+      "position": 0.15965,
+      "weight": -1.0,
+      "output": 0.36586440898919936,
+      "authority": 0.8,
+      "scar": 0.0
+    }
+  ],
+  "design": "Prototype stores the position in the standing weight belief value; weight authority is independent. Overridden _w resolves the shared table, inherited fire performs the native computation.",
+  "scope": "KTN outputs compared with direct-weight KTN. Row positions seeded from the checkpoint."
+}

@@ -1,0 +1,119 @@
+{
+  "gate": 2,
+  "spec": "docs/native-integration-math.md",
+  "tensor": "model.language_model.layers.0.mlp.gate_proj.weight",
+  "shape": [
+    6144,
+    1536
+  ],
+  "weights": 9437184,
+  "source_sha256": {
+    "model-00001-of-00001.safetensors": "c6781838e60447855dd8e56f5de8f887d7a574c1ed411b91a59306481f7c1ee9",
+    "model-frozen-shared-kv.safetensors": "d2bc44c8d46c59de46f8a6c8ecd1db734a7292e812e14cd066b478352b52148e"
+  },
+  "distinct_bf16_global": 16633,
+  "native_tensor_proof": {
+    "tile_rows": 64,
+    "tiles": 96,
+    "resolved_bf16_bit_mismatches": 0,
+    "bf16_bits_exact": true,
+    "vectors": 8,
+    "seed": 29,
+    "generator": "numpy.random.default_rng(29).uniform(-1,1) -> float32",
+    "accumulation": "float64 sequential over input dim, identical order tiled and dense",
+    "output_max_abs_diff": 0.0,
+    "output_exact_equality": true,
+    "blas_float32_variant_max_abs_diff": 0.0,
+    "dense_bf16_bytes": 18874368,
+    "tile_bf16_workspace_bytes_measured": 196608,
+    "tile_f32_workspace_bytes_measured": 393216,
+    "note": "Tile workspace reduction is temporary workspace only; algebraic equivalence is not floating-point parity in general. Under the pinned accumulation the tiled and dense outputs are compared exactly above; the BLAS variant diff is reported separately."
+  },
+  "state_accounting_measured_gate_proj": {
+    "marginal_entropy_bits_per_weight": 10.529959148211523,
+    "table_bytes": 33266,
+    "naive_15bit_rank_stream": {
+      "packed_bytes": 17694720,
+      "total_bytes": 17727986,
+      "effective_bits_per_weight": 15.028199937608507
+    },
+    "naive_17bit_tick_stream": {
+      "packed_bytes": 20054016,
+      "total_bytes": 20087282,
+      "effective_bits_per_weight": 17.028199937608505
+    },
+    "structured_block64": {
+      "block": 64,
+      "blocks_total": 147456,
+      "unique_patterns": 147456,
+      "pointer_bits": 18,
+      "pattern_table_bytes": 17694720,
+      "pointer_stream_bytes": 331776,
+      "table_bytes": 33266,
+      "total_bytes": 18059762,
+      "effective_bits_per_weight": 15.309449937608507,
+      "exact_reconstruction": true
+    },
+    "structured_block32": {
+      "block": 32,
+      "blocks_total": 294912,
+      "unique_patterns": 294912,
+      "pointer_bits": 19,
+      "pattern_table_bytes": 17694720,
+      "pointer_stream_bytes": 700416,
+      "table_bytes": 33266,
+      "total_bytes": 18428402,
+      "effective_bits_per_weight": 15.621949937608507,
+      "exact_reconstruction": true
+    },
+    "structured_block16": {
+      "block": 16,
+      "blocks_total": 589824,
+      "unique_patterns": 589824,
+      "pointer_bits": 20,
+      "pattern_table_bytes": 17694720,
+      "pointer_stream_bytes": 1474560,
+      "table_bytes": 33266,
+      "total_bytes": 19202546,
+      "effective_bits_per_weight": 16.278199937608505,
+      "exact_reconstruction": true
+    },
+    "delta_block64": {
+      "block": 64,
+      "delta_width_bits": 15,
+      "max_abs_delta": 11153,
+      "total_bytes": 18004466,
+      "effective_bits_per_weight": 15.262574937608507,
+      "exact_reconstruction": true
+    },
+    "zlib_packed_ranks": {
+      "input": "15-bit packed rank stream",
+      "compressed_bytes": 17372427,
+      "total_bytes": 17405693,
+      "effective_bits_per_weight": 14.754988776312935,
+      "exact_reconstruction": true
+    },
+    "zlib_raw_codes": {
+      "input": "raw uint16 BF16 codes",
+      "compressed_bytes": 15003459,
+      "total_bytes": 15036725,
+      "effective_bits_per_weight": 12.746789720323351,
+      "exact_reconstruction": true
+    },
+    "finding": "Exact block-pattern sharing on tick states measured zero shared patterns at blocks 16/32/64 (every block unique); tick deltas need the full 15-bit width. Entropy coding is the only measured reduction so far and lands near the marginal entropy, far from the 0.16 bits/weight target. Structure beyond marginal statistics is unproven on this tensor at these block sizes.",
+    "target_99pct": {
+      "full_model_budget_bytes": 102463579,
+      "effective_bits_per_weight_max": 0.16,
+      "gate_proj_budget_bytes_at_same_ratio": 188743
+    }
+  },
+  "full_model_projections": {
+    "kind": "projection with arithmetic shown; gate_proj ratios scaled by N_full/N_gate. Not a measurement.",
+    "N_full": 5123178979,
+    "naive_15bit_bytes": 9605993851,
+    "naive_17bit_bytes": 10886788596,
+    "structured_block64_scaled_bytes": 9804131512,
+    "delta_block64_scaled_bytes": 9774112885,
+    "budget_99pct_bytes": 102463579
+  }
+}
