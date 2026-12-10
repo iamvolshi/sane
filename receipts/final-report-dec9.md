@@ -245,6 +245,13 @@ attention in all arms.
   Darren's word.
 - Commits carry fix, harnesses, receipts (local; remote main
   remains 9d94d05 until the push on Darren's word).
+- Errata (Dec 10, 2026, after Neeraj Mishra's read): the two
+  sentences above describe the state at certification time and
+  are superseded. The push and rename completed Dec 9, 2026:
+  remote main is 00b9e39 at iamvolshi/sane, public. The
+  Certified Exact claim remains bound to c93a4e4 plus delta 11
+  PASS as recorded above; this errata changes no artifact,
+  receipt, or hash.
 
 ## Remaining limitations
 
