@@ -1,5 +1,7 @@
 # SANE — State-Addressed Neural Engineering
 
+SANE AI by VOLSHi is State-Addressed Neural Engineering: exact state-addressed execution with a certified record. It is not a learned weight autoencoder.
+
 (Renamed from SANA, State-Addressed Neural Architecture,
 Darren, Dec 9, 2026, 11:43 AM EST. Dec 8 scope text below
 keeps its original wording as historical record; the
