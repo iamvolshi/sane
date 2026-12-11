@@ -19,8 +19,12 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "package"))
 import roadmap_sealed as rs
 
-MANIFEST = json.load(open(REPO.parent / "sana-package-dec9"
-                          / "manifest.json"))
+MANIFEST_PATH = REPO.parent / "sana-package-dec9" / "manifest.json"
+if not MANIFEST_PATH.exists():
+    pytest.skip("sana-package-dec9/manifest.json not present "
+                "(record-side package; fresh clones skip)",
+                allow_module_level=True)
+MANIFEST = json.load(open(MANIFEST_PATH))
 KEY_FILE = REPO / ".run" / "wrapper_key.txt"
 
 

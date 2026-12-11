@@ -56,8 +56,11 @@ the only priority is Nemotron running inside SANE. No Vast spend.
 `scalar_forward_comparisons=33266`, `row_forward_comparisons=32`,
 `row_width=1536`, `seed=29`. Positions are 1-based ticks,
 position = tick/100000, tick 0 reserved for unaddressed zero, so ticks
-0..100000 give 100,001 positions. Tests: 54 passed
-(`~/workspace/.fwvenv/bin/python -m unittest discover -s tests`),
+0..100000 give 100,001 positions. Tests: run the full
+suite with `python -m pytest tests` (83 tests collected;
+80 passed, 3 skipped on a fresh clone with torch
+installed, measured Dec 11, 2026; torch and record-side
+tests skip cleanly when absent),
 including headline mutation discrimination (seated positions must
 resolve to the expected direct codes; the check fails on a mutated
 table entry and on off-grid positions, passes on the true table),

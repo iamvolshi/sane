@@ -59,6 +59,20 @@ b39a09c5...). This commit records the certification; it
 changes report text only. The push and repo rename wait
 for Darren's word.
 
+Errata (Dec 11, 2026): the manifest served with the
+published package (sha256 8554d809…) differs from the
+certified manifest above (c8da7617…) in metadata only.
+Verified by field-level diff Dec 11, 2026: all 2,011
+tensor entries (name, shape, values, offset, bytes,
+sha256) and all shared top-level fields are identical;
+the served manifest adds nine metadata fields
+(architecture_id, architecture_source, encoding_detail,
+encoding_id, format, format_version, seal,
+tokenizer_profile_id, tokenizer_profile_registry) and
+per-tensor dtype/kind. No tensor data, offset, size, or
+hash changed; states.bin (db76aa03…) and table hashes
+stand as certified.
+
 - 528 modules state-addressed (every Linear and Embedding in
   the model, tied lm_head seated from embed_tokens codes).
 - Gate A: 5.12 billion weights, 100% accurate
